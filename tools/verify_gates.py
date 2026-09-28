@@ -34,6 +34,7 @@ class Case:
     why: str
     trips: str           # must produce an error from `gate`
     passes: str          # must produce no error at all
+    path: str = "out/probe.md"   # which gates apply; see _errors
 
 
 CASES = [
@@ -82,12 +83,31 @@ CASES = [
          "a number absent from the claim register",
          "We hit a 7.4% reply rate.",
          "We hit a 2.3% reply rate."),
+    # The gate this harness could not see. `**Marathon check:** messaging` is
+    # the literal string the superseded version accepted, with the deck never
+    # opened, and it is the shape post 7 shipped under.
+    Case("GTM Marathon",
+         "a Marathon check that performs the ceremony without the reading",
+         "**Marathon check:** messaging"
+         "\n\n## CAPTION\n\nThe list was the problem.\n",
+         '**Marathon check:** messaging · p63 · "Use these six inputs to answer '
+         'the buyer\'s three questions."'
+         "\n\n## CAPTION\n\nThe list was the problem.\n",
+         "drafts/probe.md"),
 ]
 
 
-def _errors(text: str) -> list[L.Finding]:
+def _errors(text: str, path: str = "out/probe.md") -> list[L.Finding]:
+    """`path` decides which gates apply, because `marathon_check` only looks at
+    `drafts/`. The default deliberately is not a draft, so the cases above do not
+    each need a Marathon check line to stay clean.
+
+    That call is here because leaving it out is what let the weak gate survive:
+    this harness verifies `lint()` alone, so the one gate it could not see was
+    the one that had quietly been replaced by a string-presence test."""
     rules, register = L._load()
     return [f for f in L.lint(text, rules, register, TODAY)
+                      + L.marathon_check(path, text)
             if f.severity == "error"]
 
 
@@ -95,8 +115,8 @@ def run_cases() -> int:
     bad = 0
     print("Gate verification — each gate broken on purpose.\n")
     for c in CASES:
-        trips = _errors(c.trips)
-        passes = _errors(c.passes)
+        trips = _errors(c.trips, c.path)
+        passes = _errors(c.passes, c.path)
 
         fired = [f for f in trips if c.gate in f.rule]
         other = [f for f in trips if c.gate not in f.rule]
@@ -261,9 +281,69 @@ def run_doodles() -> int:
     return bad
 
 
+def run_marathon() -> int:
+    """The Marathon gate, on the axes a trips/passes pair cannot express.
+
+    `run_cases` proves the gate fires. These prove it fires for the right
+    reason — that the quote is checked against the page it claims, rather than
+    any well-formed line being waved through, which is the whole difference
+    between this gate and the one it replaced."""
+    import marathon_gate
+    print("\nThe Marathon gate — the quote is checked, not the ceremony.\n")
+    bad = 0
+
+    def probe(line: str) -> list[str]:
+        return [f.message for f in L.marathon_check(
+            "drafts/probe.md",
+            f"# Probe\n\n{line}\n\n## CAPTION\n\nThe list was the problem.\n")]
+
+    for why, line, needle in [
+        ("a page outside the section it is cited under",
+         'positioning · p60 · "a quote long enough to clear the twenty eight '
+         'character floor"', "not in the positioning section"),
+        ("a quote short enough to guess",
+         'messaging · p60 · "too short"', "floor"),
+        ("a verbatim quote that is on no such slide",
+         'messaging · p60 · "this sentence appears on no slide of the marathon '
+         'deck at all"', "not on p60"),
+    ]:
+        out = probe(f"**Marathon check:** {line}")
+        ok = any(needle in m for m in out)
+        bad += not ok
+        print(f"  {'PASS' if ok else 'FAIL'}  {why}")
+        if not ok:
+            print(f"        expected {needle!r}, got {out}")
+
+    drafts = sorted((pathlib.Path(L.ROOT) / "drafts").glob("*.md"))
+    dirty = {d.name: [f.message for f in
+                      L.marathon_check(f"drafts/{d.name}",
+                                       d.read_text(encoding="utf-8"))]
+             for d in drafts}
+    dirty = {k: v for k, v in dirty.items() if v}
+    bad += bool(dirty)
+    print(f"  {'PASS' if not dirty else 'FAIL'}  all {len(drafts)} shipping "
+          f"drafts cite the deck" + (f" — {list(dirty)[:3]}" if dirty else ""))
+
+    # A gate that cannot run must refuse. Erroring open is how the weak version
+    # went seven posts without anyone noticing it was the one in force.
+    real = marathon_gate.pages
+    try:
+        def boom(*_a, **_k):
+            raise RuntimeError("deck unreadable")
+        marathon_gate.pages = boom
+        out = probe("**Marathon check:** messaging")
+        ok = any("could not run" in m for m in out)
+    finally:
+        marathon_gate.pages = real
+    bad += not ok
+    print(f"  {'PASS' if ok else 'FAIL'}  a gate that cannot run errors closed")
+    return bad
+
+
 def main() -> int:
-    bad = run_cases() + run_drift() + run_series() + run_doodles()
-    total = len(CASES) + 3 + 4 + 5
+    bad = (run_cases() + run_drift() + run_series() + run_doodles()
+           + run_marathon())
+    total = len(CASES) + 3 + 4 + 5 + 5
     print(f"\n{total - bad}/{total} checks passed")
     if bad:
         print("\nA gate that does not fire is worse than no gate: it is a gate "

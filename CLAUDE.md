@@ -101,12 +101,54 @@ tells them.
 
 ---
 
+## The tools
+
+Twelve of these existed before any of them was written down here, and one
+consequence was that `marathon_gate.py` sat unreferenced for seven posts while
+the weaker check it was built to replace stayed in force. A tool nobody can
+find is a tool nobody runs, so this is the inventory.
+
+**Two run on their own.** `lint_draft.py` is a `PreToolUse` and `PostToolUse`
+hook on every write to `drafts/` and `out/`; it calls `marathon_gate.py` for the
+Marathon check. Nothing else fires unless you fire it.
+
+| Run it | When |
+|---|---|
+| `python tools/verify_gates.py` | **After touching any gate.** Breaks each one on purpose and fails if it does not notice. A green lint is equally consistent with gates that never fire — this is the difference. |
+| `python tools/lint_draft.py drafts/x.md` | By hand, same rules the hook enforces. `--selfcheck` alone checks the register against `rules.yml`. |
+| `python tools/marathon_gate.py` | Every draft plus the coverage sweep — `content/post-NN*.yml` and `out/post-NN*` must each trace to a draft that passes. The hook checks one file; only this checks the whole shipping surface. `--reseal` after replacing the deck. |
+| `python tools/gauntlet.py` | Grades the words: render → measure → judge → revision packet. |
+| `python tools/design_gauntlet.py content/post-NN.yml` | Grades the **picture**, same loop. `lint_draft` gates the words and `gauntlet` grades them; without this, every design defect waits for a human to open a PNG. Three shipped that way — a detached underline on eleven slides, damage dots inside the zones marked never-hit, and a layout script that had thrown `SyntaxError` at parse time and never run at all. `--rank` to compare variants, `--audit` to sweep. |
+| `python tools/design_gates.py` | The measurable half of the above: overflow, collision, ink outside its box, margins, WCAG contrast, type size at feed scale, orphans. A rule belongs here whenever it *can* — asking a model whether two boxes overlap pays for judgement and gets worse arithmetic. |
+| `python tools/doodle_gates.py` | Is the doodle catalogue usable at feed size — clipped, blank, or a blob. |
+| `python tools/contact_sheet.py` | Tiles a rendered deck into one image for review. |
+| `python tools/cover_variants.py` | Renders one cover several ways and tiles them to compare. |
+| `python tools/series_shelf.py` | The six Act jackets side by side. |
+| `python tools/refit_viewboxes.py` | Grows any viewBox clipping its own drawing, by measurement. |
+| `python tools/geo_recall_harness.py` | What regex-on-output actually recovers from a model's text. |
+
+`tools/rules.yml` is data, not a tool — the machine-readable half of the
+register, tied to it by `--selfcheck`.
+
+**The renderers in the root are the source of what shipped**, which is the only
+reason to keep a script nothing imports: delete one and its PNG can never be
+regenerated or corrected. `render_carousel.py` built `out/gtm-engineer-roles.pdf`
+and its five slides, `render_post3_draft3.py` built `out/post03/draft3`,
+`render_diary.py` and `render_doodle_sheet.py` are called from the doodle work,
+and `fetch_logos.py` filled `assets/logos/`. Each carries its slide copy inline,
+so the script *is* the source. When a post supersedes its own earlier layout,
+delete the superseded renderer rather than leaving both — two scripts for one
+post is how you edit the one that did not ship.
+
+---
+
 ## Related repos
 
-- `D:\PBX Code\linkedin-content-engine` — the renderer and the product pipeline.
-  Creatives for this account come from there (`kb/05-tool-stack-free.md` §2). It
-  needs a personal brand config first — `internal/open-questions.md` §3.
-- `D:\PBX Code\ivedha-kb` — employer. Its rulings outrank this repo. Nothing
+- `D:\Ivehda code\linkedin-content-engine` — the renderer and the product
+  pipeline. Creatives for this account come from there
+  (`kb/05-tool-stack-free.md` §2). It needs a personal brand config first —
+  `internal/open-questions.md` §3.
+- `D:\Ivehda code\ivedha-kb` — employer. Its rulings outrank this repo. Nothing
   from it is publishable here.
 - `D:\PBX Code\goodera-icp-classifier` — public, and the strongest proof asset.
   Source of eight queued posts.
