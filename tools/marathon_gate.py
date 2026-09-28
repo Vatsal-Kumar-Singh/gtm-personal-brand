@@ -120,8 +120,13 @@ def shipped_copy(text: str) -> str:
     return body + ("\n" + slides.group(1) if slides else "")
 
 
-def check_draft(path: pathlib.Path, pg: dict[int, str]) -> list[str]:
-    text = path.read_text(encoding="utf-8")
+def check_draft(path: pathlib.Path, pg: dict[int, str],
+                text: str | None = None) -> list[str]:
+    """`text` is supplied by the PreToolUse hook, where the draft being checked
+    is not on disk yet. Reading the path there would gate the previous version
+    and wave the new one through."""
+    if text is None:
+        text = path.read_text(encoding="utf-8")
     m = LINE.search(text)
     if not m:
         return ["no `**Marathon check:**` line. Format: "

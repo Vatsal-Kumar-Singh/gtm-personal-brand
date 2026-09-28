@@ -454,43 +454,44 @@ def _report(findings: list[Finding], label: str, stream) -> int:
 
 
 
-MARATHON_SECTIONS = ("positioning", "icp", "messaging", "motion", "ai gtm",
-                     "geo", "none")
+MARATHON_RULE = "kb/11 — GTM Marathon check"
 
 
 def marathon_check(path: str, text: str) -> list[Finding]:
-    """Every draft has to say which GTM Marathon section it was checked against.
+    """Delegates to tools/marathon_gate.py, which enforces by construction.
 
-    Post 7 was drafted as "the same ad does both jobs, only the reader changes".
-    That is wrong, it would have taught people to keep the creative and re-target
-    it, and the correct version is on slide 63 of a deck that was already on
-    disk. The fix is not "remember to read it" — it is that a draft without the
-    line does not lint.
-
-    `none` is a legitimate answer for a post that touches none of the five
-    sections, but it has to be written down, so the decision is visible rather
-    than skipped.
+    This function used to test that the string `**Marathon check:**` appeared in
+    the draft. That checks the ceremony, not the reading — `**Marathon check:**
+    messaging` passed without the deck ever being opened, which is the exact
+    failure the check exists to stop, and how post 7 shipped the opposite of
+    slide 63. `marathon_gate.py` replaced it with a verbatim quote validated
+    against the sealed slide text for the cited page, and was then never wired
+    into anything; the weak version kept running on every write. This is the
+    wiring.
     """
     if not path.replace("\\", "/").split("/")[-2:][0].startswith("draft"):
         return []
     if not path.lower().endswith(".md"):
         return []
-    low = text.lower()
-    if "**marathon check:**" not in low:
-        return [Finding("error", "kb/11 — GTM Marathon check", 1,
-                        path.split("/")[-1],
-                        "no `**Marathon check:**` line. Name the section of "
-                        "kb/11-gtm-marathon.md this post was checked against "
-                        "(positioning / ICP / messaging / motion / AI GTM), or "
-                        "`none` if it touches none of them. Drafting without "
-                        "it is how post 7 shipped the wrong mechanism.")]
-    line = next(l for l in text.splitlines() if "**Marathon check:**" in l)
-    if not any(s in line.lower() for s in MARATHON_SECTIONS):
-        return [Finding("error", "kb/11 — GTM Marathon check",
-                        text.splitlines().index(line) + 1, line.strip()[:70],
-                        "the Marathon check names no section. One of: "
-                        + " / ".join(MARATHON_SECTIONS))]
-    return []
+
+    lines = text.splitlines()
+    n = next((i + 1 for i, l in enumerate(lines) if "**Marathon check:**" in l), 1)
+    excerpt = lines[n - 1].strip()[:70] if lines else path.split("/")[-1]
+
+    try:
+        import marathon_gate
+        problems = (marathon_gate.check_seal()
+                    + marathon_gate.check_draft(Path(path),
+                                                marathon_gate.pages(), text))
+    except Exception as exc:
+        # A gate that cannot run must not wave the draft through. Erroring open
+        # is how the weak version survived unnoticed for seven posts.
+        return [Finding("error", MARATHON_RULE, 1, path.split("/")[-1],
+                        f"the Marathon gate could not run "
+                        f"({exc.__class__.__name__}: {exc}). Repair "
+                        f"tools/marathon_gate.py or its sources before drafting.")]
+
+    return [Finding("error", MARATHON_RULE, n, excerpt, p) for p in problems]
 
 
 def main(argv: list[str]) -> int:
