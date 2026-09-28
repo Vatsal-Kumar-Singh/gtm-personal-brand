@@ -1,0 +1,67 @@
+{
+  "n": 5,
+  "stamp": "2026-09-26T18:13:45",
+  "source": "content\\post-04.yml",
+  "text": "An LLC can't take a meeting\n\nWhat public filing\n\nis your ICP\n\nalready sitting in?\n\nMost of GTM engineering is this. Not picking a sequencer.\n\nWe needed franchise operators\n\nMulti-unit owners. 5 to 50 locations.\n\nApollo has the filters but barely any of the people.\n\nWide net. Almost nothing in it.\n\nThe data exists. Somebody sells it.\n\nFranchimp, FranchiseVerdict, FRANdata.\n\nFor our 22 brands, their own pricing pages\n\nput the same coverage near $855 to $2,000.\n\nBut the source is public\n\nEvery franchising brand files an FDD.\n\nLegally required. Publicly posted.\n\nThe vendors are reselling a free document.\n\nStep 1 &mdash; extract\n\nEvery FDD buries the franchisee list somewhere different,\n\nunder a different heading, in a different shape.\n\n22 brands in. 54,615 raw records out.\n\nStep 2 &mdash; the same operator, four times\n\nA multi-brand owner appears in every brand's FDD.\n\nCount the records and you count him four times.\n\nThat is the whole reason the list needs building, not buying.\n\nSo you resolve identity, not strings\n\nAbove 96% name similarity, merge.\n\nBelow the floor, reject. In between, an LLM rules.\n\n40,533 records collapsed. 14,082 real operators left.\n\nStep 3 &mdash; tier them\n\nTier A is 16 to 50 units. Tier B is 5 to 15.\n\n2,199 made ICP. Later ~4,000, once we widened it.\n\n11,878 were too small to sell to.\n\n84% did not qualify. Say so, or the funnel is a lie.\n\nStep 4 &mdash; verify who owns the entity\n\nThe FDD gives you an LLC, not a person.\n\nEvery Secretary of State publishes who registered it.\n\n\"Likely owner\" isn't owner\n\nIt's whoever registered the entity.\n\nUsually them. Sometimes their accountant.\n\nYou tier on that. You don't trust it.\n\nWhat it was worth\n\n20,000+ contacts found across the operator set.\n\nClose to $300K in pipeline, cold outbound alone.\n\n10+ enterprise deals at $4.5K ACV.\n\nData spend: nothing. It is all public record.\n\nAn LLC can't\n\ntake a meeting\n\nParse the filing. Resolve the identity. Verify the owner. All of it public.",
+  "gate_errors": [],
+  "gate_warnings": [
+    {
+      "slide": 6,
+      "check": "orphan",
+      "severity": "warn",
+      "message": "paragraph ends with a stranded fragment: \"rs in every brand's FDD.\"",
+      "value": "12%"
+    },
+    {
+      "slide": 6,
+      "check": "orphan",
+      "severity": "warn",
+      "message": "paragraph ends with a stranded fragment: \"ou count him four times.\"",
+      "value": "14%"
+    },
+    {
+      "slide": 7,
+      "check": "orphan",
+      "severity": "warn",
+      "message": "paragraph ends with a stranded fragment: \"n between, an LLM rules.\"",
+      "value": "11%"
+    },
+    {
+      "slide": 8,
+      "check": "orphan",
+      "severity": "warn",
+      "message": "paragraph ends with a stranded fragment: \" or the funnel is a lie.\"",
+      "value": "5%"
+    },
+    {
+      "slide": 8,
+      "check": "feed-legibility",
+      "severity": "warn",
+      "message": "text is 26px, which is 12.0px in the feed \u2014 under the 13.0px floor",
+      "value": "12.0px"
+    },
+    {
+      "slide": 10,
+      "check": "bottom-gap",
+      "severity": "warn",
+      "message": "253px of empty paper below the last ink \u2014 the slide stops early",
+      "value": "253"
+    },
+    {
+      "slide": 10,
+      "check": "feed-legibility",
+      "severity": "warn",
+      "message": "text is 21px, which is 9.7px in the feed \u2014 under the 13.0px floor",
+      "value": "9.7px"
+    },
+    {
+      "slide": 11,
+      "check": "orphan",
+      "severity": "warn",
+      "message": "paragraph ends with a stranded fragment: \"across the operator set.\"",
+      "value": "8%"
+    }
+  ],
+  "judge": {},
+  "independence": "UNJUDGED"
+}

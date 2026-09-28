@@ -1,0 +1,21 @@
+Most of GTM engineering is not picking a sequencer.
+
+It's parsing 22 franchise filings and proving that 40,533 of the 54,615 records were the same people counted twice.
+
+Our entire ICP list was LLCs, and an LLC can't take a meeting. Every franchising brand has to file a Franchise Disclosure Document. It's public, and inside it is the full list of that brand's operators. That list was our ICP. Problem is it's all holding companies, not people.
+
+Closing that gap is the actual job. Every state's Secretary of State runs a public registry of who registered that LLC. Entity name in, principal's name out. Free.
+
+FDD → entity name → state registry → a human being → enrich → sequence.
+
+20+ FDDs later that was 20,000+ ICP-tiered contacts, close to $300K in pipeline off cold outbound alone, and 10+ enterprise deals at $4.5K ACV. None of it started with a vendor list.
+
+Everyone buys the same database and then wonders why all the replies look the same.
+
+Now the honest part. On the stage I can measure cleanly, 5 states, 1,143 entities went in. 764 matched to a filed principal, and 475 of those gave me a name I'd actually put in a sequence. So 41% survived the whole way, for free. And "likely owner" still isn't owner, it's whoever registered the entity, usually them and sometimes their accountant. You tier on that, you don't trust it.
+
+Any vertical with a filing requirement has the same door. Liquor licences, medical practices, contractors. The signal is already sitting in a government database and the enrichment is a name lookup.
+
+What public filing is your ICP already sitting inside?
+
+#GTMEngineering

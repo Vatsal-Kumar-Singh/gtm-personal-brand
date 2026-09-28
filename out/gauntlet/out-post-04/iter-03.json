@@ -1,0 +1,12 @@
+{
+  "n": 3,
+  "stamp": "2026-09-20T23:20:30",
+  "source": "out\\post-04.txt",
+  "text": "Our entire ICP list was LLCs.\n\nAn LLC can't take a meeting.\n\nEvery franchising brand has to file a Franchise Disclosure Document. It's public, and inside it is the full list of that brand's operators. That list was our ICP. Problem is it's all holding companies, not people.\n\nClosing that gap is the actual job. Every state's Secretary of State runs a public registry of who registered that LLC. Entity name in, principal's name out. Free.\n\nFDD \u2192 entity name \u2192 state registry \u2192 a human being \u2192 enrich \u2192 sequence.\n\n20+ FDDs later that was 20,000+ ICP-tiered contacts, close to $300K in pipeline off cold outbound alone, and 10+ enterprise deals at $4.5K ACV. None of it started with a vendor list.\n\nEveryone buys the same database and then wonders why all the replies look the same.\n\nNow the honest part. On the stage I can measure cleanly, 5 states, 1,143 entities went in. 764 matched to a filed principal, and 475 of those gave me a name I'd actually put in a sequence. So 41% survived the whole way, for free. And \"likely owner\" still isn't owner, it's whoever registered the entity, usually them and sometimes their accountant. You tier on that, you don't trust it.\n\nAny vertical with a filing requirement has the same door. Liquor licences, medical practices, contractors. The signal is already sitting in a government database and the enrichment is a name lookup.\n\nNext post is where this breaks.\n\nWhat public filing is your ICP already sitting inside?\n\n#GTMEngineering\n",
+  "gate_errors": [],
+  "gate_warnings": [],
+  "judge": {
+    "error": "the claude CLI login has expired \u2014 run `claude` and sign in, then re-run. No draft was judged."
+  },
+  "independence": "UNJUDGED"
+}

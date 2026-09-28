@@ -1,0 +1,27 @@
+One fuzzy-match threshold. Wrong in both directions.
+
+Too loose for company names, too tight for people's.
+
+The job was collapsing 54,615 franchise records into real operators. Same person, four brands, four spellings of their name.
+
+Two different comparisons are happening and they don't sit on the same scale.
+
+Inside one brand you're comparing companies, and the same operator's entity turns up as a longer version of itself. The trading name, then the trading name with a principal's name tacked on. Those score in the 90s. Put the floor at 60 and you merge two real companies that share one word.
+
+Across brands you're comparing people. Mike and Michael. Bill and William. Same human, and the score falls into the 60s. Put the floor at 82 and you never merge them at all.
+
+So there are two floors. 82 inside a brand, 60 across brands. Above 96 it merges without asking, and everything in between goes to an LLM to rule on name variants and geography.
+
+The algorithm had to split too. Token set ratio inside a brand, because one name sits inside the other. Token sort ratio across brands, because people write their names in different orders.
+
+Now the part I got wrong on purpose.
+
+Comparing every cross-brand pair is 1.33 billion comparisons. The code only compares inside the same state, which takes it to about 25 million. Fifty times faster.
+
+It also means an operator running one brand in one state and another brand in a different state never gets matched. I know. I chose it. There's a comment in the source admitting it.
+
+That is the honest version of "we deduplicated the list."
+
+What is the trade-off in your pipeline that you know about and have never written down?
+
+#GTMEngineering

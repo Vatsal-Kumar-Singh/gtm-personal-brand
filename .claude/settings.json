@@ -1,0 +1,35 @@
+{
+  "$comment": [
+    "The register's rules are enforced here, not recommended in prose.",
+    "PreToolUse denies a Write to drafts/ or out/ that asserts a myth, uses banned",
+    "filler, breaks the slang rules, re-cuts a figure inside the 12-week window, or",
+    "carries a number that is not in internal/claim-register.md.",
+    "PostToolUse catches the same things after an Edit, since an edit only carries a",
+    "fragment and the whole-file rules need the file.",
+    "Run it by hand with: python tools/lint_draft.py drafts/your-post.md"
+  ],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/lint_draft.py\" --hook"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/lint_draft.py\" --hook"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+# Post 4 — the deck's copy, as data.
+#
+# Slide text ships to LinkedIn exactly like post copy does, so it lives here
+# where tools/lint_draft.py can gate it. It used to live inside render_diary.py,
+# which is how an invented "500 companies" reached a rendered slide.
+#
+# Rebuilt 2026-09-21 as a step-by-step teardown: problem, what the market sells,
+# the workaround, extraction, deduplication, tiering, verification, the caveat,
+# the outcome, the cost. The previous version was narrative and thin.
+#
+# `doodle` names come from the catalogue — browse with:
+#     python render_doodle_sheet.py
+
+post: 4
+title: An LLC can't take a meeting
+
+# Jacket colour comes from the Act, not from here — content/series.yml.
+act: 3
+
+
+slides:
+  # The question leads now: the cover is what the feed shows, and the 65% who
+  # never expand should still leave knowing what the work actually is.
+  - kind: cover
+    title: ["What public filing", "is your ICP", "already sitting in?"]
+    strap: Most of GTM engineering is this.<br>Not picking a sequencer.
+    # answers the title (where the name already is), not the strap. The old
+    # tool_vs_work art illustrated "not a sequencer" and left the headline
+    # question undrawn — and a filing cabinet reads as private records, which
+    # is the opposite of a public filing.
+    doodles: [filing_full_of_people]
+    widths: [480]
+
+  # --- the problem -------------------------------------------------------
+  - kind: page
+    heading: We needed franchise<br><u>operators</u>
+    lines:
+      - Multi-unit owners. 5 to 50 locations.
+      - Apollo has the filters but barely any of the people.
+      - <i>Wide net. Almost nothing in it.</i>
+    doodle: thin_catch
+    width: 340
+    place: centre
+    margin: {doodle: question, top: 352, width: 52, tilt: -6}
+
+  # --- what the market sells ---------------------------------------------
+  - kind: page
+    heading: The data exists.<br>Somebody <u>sells</u> it.
+    lines:
+      - Franchimp, FranchiseVerdict, FRANdata.
+      - For our 22 brands, their own pricing pages
+      - put the same coverage near $855 to $2,000.
+    doodle: price_tag
+    width: 290
+    place: centre
+
+  # --- the workaround ----------------------------------------------------
+  - kind: page
+    heading: But the source<br>is <u>public</u>
+    lines:
+      - Every franchising brand files an FDD.
+      - Legally required. Publicly posted.
+      - <i>The vendors are reselling a free document.</i>
+    doodle: filing_public
+    width: 390
+    place: centre
+    margin: {doodle: exclaim, top: 350, width: 34, tilt: 6}
+
+  # --- step 1: extract ---------------------------------------------------
+  - kind: page
+    heading: Step 1 &mdash; <u>extract</u>
+    lines:
+      - Every FDD buries the franchisee list somewhere different,
+      - under a different heading, in a different shape.
+      - 22 brands in. 54,615 raw records out.
+    doodle: pdf_to_table
+    width: 500
+    place: centre
+
+  # --- step 2: the duplicate problem -------------------------------------
+  - kind: page
+    heading: Step 2 &mdash; the same<br>operator, <u>four times</u>
+    lines:
+      - A multi-brand owner appears in every brand's FDD.
+      - Count the records and you count him four times.
+      - <i>That is the whole reason the list needs building, not buying.</i>
+    doodle: duplicates
+    width: 460
+    place: centre
+
+  # --- step 2b: how the dedup actually works ------------------------------
+  - kind: page
+    heading: So you resolve<br><u>identity</u>, not strings
+    lines:
+      - Above 96% name similarity, merge.
+      - Below the floor, reject. In between, an LLM rules.
+      - <i>40,533 records collapsed. 14,082 real operators left.</i>
+    doodle: merge_cards
+    width: 430
+    place: centre
+    margin: {doodle: star, top: 372, width: 60, tilt: -12}
+
+  # --- step 3: tiering ---------------------------------------------------
+  # --- step 3: tiering, with its honest half on the same page -------------
+  - kind: page
+    heading: Step 3 &mdash; <u>tier</u> them
+    lines:
+      - Tier A is 16 to 50 units. Tier B is 5 to 15.
+      - 2,199 made ICP. Later ~4,000, once we widened it.
+      - 11,878 were too small to sell to.
+      - <i>84% did not qualify. Say so, or the funnel is a lie.</i>
+    doodle: tier_bins
+    width: 520
+    place: centre
+
+  # --- step 4: SOS verification, carrying its own funnel ------------------
+  - kind: page
+    heading: Step 4 &mdash; <u>verify</u><br>who owns the entity
+    lines:
+      - The FDD gives you an LLC, not a person.
+      - Every Secretary of State publishes who registered it.
+    doodle: funnel_numbered
+    width: 620
+    place: centre
+
+  # --- the caveat --------------------------------------------------------
+  - kind: page
+    # quoted: a leading & opens a YAML anchor and breaks the parse
+    heading: "&ldquo;Likely owner&rdquo;<br>isn't <u>owner</u>"
+    lines:
+      - It's whoever registered the entity.
+      - Usually them. Sometimes their accountant.
+      - <i>You tier on that. You don't trust it.</i>
+    doodle: nametag
+    width: 360
+    place: centre
+    margin: {doodle: cross_out, top: 344, width: 74, tilt: -10}
+
+  # --- the outcome and the cost ------------------------------------------
+  - kind: page
+    heading: What it was <u>worth</u>
+    lines:
+      - 20,000+ contacts found across the operator set.
+      - Close to $300K in pipeline, cold outbound alone.
+      - 10+ enterprise deals at $4.5K ACV.
+      - <i>Data spend&#58; nothing. It is all public record.</i>
+    doodle: receipt_free
+    width: 260
+    place: right
+
+  # Closes on the hinge line. The old strap here ran 54,615 -> 475, which is a
+  # funnel that does not hold: 475 comes from a 1,143-entity subset in 5 states,
+  # not from all 54,615 records. Replaced with the process, which is true.
+  - kind: cover
+    title: ["An LLC can't", "take a meeting"]
+    strap: Parse the filing. Resolve the identity.<br>Verify the owner. All of it public.
+    doodles: [ask_the_box]
+    widths: [600]

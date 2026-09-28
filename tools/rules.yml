@@ -1,0 +1,326 @@
+# Enforceable rules for tools/lint_draft.py
+#
+# This file is the machine-readable half of kb/10-figurative-register.md.
+# It is NOT a second source of truth: `lint_draft.py --selfcheck` fails if the
+# register and this file disagree, so a figure cannot be added to one without
+# the other. Every lint run does the selfcheck first.
+#
+# severity: error blocks the write. warn reports and passes.
+
+version: 1
+
+register: kb/10-figurative-register.md
+claim_register: internal/claim-register.md
+
+# A match is only a violation if no hedge appears in the same sentence or the
+# sentence either side of it. Saying "the story goes that an apple hit his head"
+# is allowed; asserting it is not.
+hedges:
+  - 'the story goes'
+  - 'story has it'
+  - 'legend has it'
+  - 'the myth'
+  - 'mythical'
+  - 'apocryphal'
+  - 'supposedly'
+  - 'allegedly'
+  - 'reportedly'
+  - 'is said to'
+  - 'commonly told'
+  - 'commonly repeated'
+  - 'popular version'
+  - 'the version everyone'
+  - 'everyone repeats'
+  - 'misattributed'
+  - 'contested'
+  - 'disputed'
+  - 'did not'
+  - 'didn''t'
+  - 'never actually'
+  - 'in fact'
+  - 'actually'
+  - 'turns out'
+  - 'not true'
+  - 'is wrong'
+  - 'got it wrong'
+
+# --- Part IV: tales whose popular version is wrong -------------------------
+# `figure` must match a bolded first-column entry in Part IV of the register.
+
+myths:
+  - figure: "Newton's apple"
+    severity: error
+    patterns:
+      - 'apple\s+(?:fell|dropped|landed|hit|struck)[^.!?]{0,60}\bhead\b'
+      - '\bhead\b[^.!?]{0,40}\bapple\b'
+    correction: >-
+      He watched one fall, decades before the Principia, and told the story
+      himself late in life. Nothing hit his head.
+
+  - figure: "Franklin's kite"
+    severity: error
+    patterns:
+      - 'Franklin[^.!?]{0,80}(?:struck by lightning|lightning struck|hit by lightning)'
+      - 'kite[^.!?]{0,60}(?:struck by lightning|lightning struck)'
+      - 'Franklin[^.!?]{0,60}discovered electricity'
+    correction: >-
+      The kite gathered ambient charge from a storm. He caught the field, not
+      the bolt - and historians dispute whether he flew it at all.
+
+  - figure: "Edison and the bulb"
+    severity: error
+    patterns:
+      - 'Edison[^.!?]{0,40}invent\w*[^.!?]{0,30}(?:light\s*)?bulb'
+      - 'invent\w*\s+the\s+light\s*bulb'
+      - 'Edison[^.!?]{0,30}(?:invented|created)\s+the\s+(?:light|lamp)'
+    correction: >-
+      Over 20 incandescent lamps preceded him, and Joseph Swan developed one
+      independently. Edison built the first commercially viable one and the
+      distribution around it.
+
+  - figure: '"Good artists copy, great artists steal"'
+    severity: error
+    patterns:
+      - 'Picasso[^.!?]{0,80}(?:good artists copy|great artists steal)'
+      - '(?:good artists copy|great artists steal)[^.!?]{0,60}Picasso'
+    correction: >-
+      No solid attribution to Picasso. It traces through Stravinsky to T.S.
+      Eliot. The quote about stealing was itself stolen.
+
+  - figure: "Picasso's napkin"
+    severity: error
+    patterns:
+      - 'Picasso[^.!?]{0,60}napkin'
+      - 'napkin[^.!?]{0,80}(?:40 years|forty years)'
+    correction: >-
+      Apocryphal, no source. A pricing-consultant fable everyone has already
+      heard.
+
+  - figure: "The boiling frog"
+    severity: error
+    patterns:
+      - 'boil\w*\s+frog'
+      - 'frog[^.!?]{0,60}(?:slowly|gradually)[^.!?]{0,40}(?:heat|boil|water|temperature)'
+    correction: >-
+      Frogs jump out. The 19th-century experiments behind it are discredited.
+
+  - figure: "Kodak and the digital camera"
+    severity: error
+    patterns:
+      - 'Kodak[^.!?]{0,80}(?:buried|hid it|shelved|sat on|killed|suppressed)'
+      - 'Kodak[^.!?]{0,40}invent\w*[^.!?]{0,40}digital camera'
+    correction: >-
+      Sasson built it in December 1975, but Kodak patented the architecture,
+      kept funding electronic imaging and later sold digital cameras in volume.
+      Snopes rates the "hid it" framing an oversimplification.
+
+  - figure: "Jobs and Xerox PARC"
+    severity: error
+    patterns:
+      - '(?:Jobs|Apple)[^.!?]{0,60}sto(?:le|len)[^.!?]{0,40}(?:GUI|Xerox|PARC|mouse|interface|it)'
+      - '(?:Xerox|PARC)[^.!?]{0,60}(?:was stolen|got stolen|ripped off)'
+    correction: >-
+      He paid. Xerox took 100,000 Apple shares for $1m in exchange for the
+      demos - worth $17.6m by Apple's IPO a year later.
+
+  - figure: "Blockbuster and Netflix"
+    severity: error
+    patterns:
+      - 'Blockbuster[^.!?]{0,80}laugh'
+      - 'laugh\w*[^.!?]{0,60}(?:out of the room|Netflix out)'
+    correction: >-
+      One memoirist's detail. Randolph says Antioco was "struggling not to
+      laugh"; Hastings describes it as a picture in his own head after the
+      meeting.
+
+  - figure: "New Coke"
+    severity: error
+    patterns:
+      - 'New Coke[^.!?]{0,80}(?:ignored|skipped|no research|without research|didn''t test|did not test)'
+      - '(?:ignored|dismissed)[^.!?]{0,40}(?:the )?research[^.!?]{0,40}New Coke'
+    correction: >-
+      The research was enormous - roughly 200,000 people, 53% preferring the
+      new formula. Only about 20% of tests used the final recipe, and secrecy
+      meant nobody could ask what if this replaced Coke entirely. It was real,
+      rigorous, and answered the wrong question.
+
+# --- Part IV: effects that did not replicate -------------------------------
+# These need a hedge every time they are named at all.
+
+  - figure: "The Hawthorne effect"
+    severity: error
+    patterns:
+      - 'Hawthorne effect'
+    correction: >-
+      Levitt and List recovered the original data in 2011 and found only slight
+      long-run evidence. Nisbett called it "a glorified anecdote". Cite it as a
+      contested finding, not a law.
+
+  - figure: "The Zeigarnik effect"
+    severity: error
+    patterns:
+      - 'Zeigarnik'
+    correction: >-
+      Van Bergen's 1968 replications failed to find it, and a 2025 meta-analysis
+      concluded it "lacks universal validity". Useful as an idea about open
+      loops; not a finding to assert.
+
+# --- Part IV: attributions that are wrong ----------------------------------
+
+  - figure: '"Until the lions have their own historians…"'
+    severity: error
+    patterns:
+      - 'Achebe[^.!?]{0,60}(?:said|wrote|coined|quote)[^.!?]{0,80}lion'
+      - 'Achebe''s[^.!?]{0,40}(?:line|quote|proverb)[^.!?]{0,60}lion'
+    correction: >-
+      A traditional African proverb. Achebe popularised it and was explicit
+      that it was not his.
+
+  - figure: "Amara's law"
+    severity: error
+    patterns:
+      - 'Amara\s+(?:coined|named|came up with)'
+    correction: >-
+      He neither named it nor claimed it. Paul Saffo says the idea predates the
+      attribution and that Amara was uncomfortable with it.
+
+  - figure: "The streetlight effect"
+    severity: warn
+    patterns:
+      - 'streetlight effect[^.!?]{0,60}(?:behavioural|behavioral) (?:science|economics)'
+      - '(?:coined|named)[^.!?]{0,40}streetlight effect'
+    correction: >-
+      The oldest form is a Nasreddin Hodja story - he loses his ring indoors and
+      searches the courtyard "because there is much more light out here" -
+      centuries older than the research literature it gets credited to.
+
+  - figure: "Pandora's box"
+    severity: warn
+    patterns:
+      - "Pandora's box"
+    correction: >-
+      A pithos - a large storage jar. Erasmus mistranslated it as pyxis in the
+      16th century. "Pandora's box" is standard English, so this is a warning,
+      not a block - but the jar is the better line.
+
+  - figure: "Sturgeon's law"
+    severity: warn
+    patterns:
+      - 'Sturgeon''s law[^.!?]{0,80}(?:slop|garbage|attack|dismiss)'
+    correction: >-
+      Sturgeon coined it defending science fiction, not attacking it. The
+      defence is the useful half.
+
+# --- Part VI: banned filler ------------------------------------------------
+
+banned:
+  severity: error
+  phrases:
+    # The plain forms are what the register lists, so the selfcheck can match
+    # them; the inflected pattern is what actually catches "moved the needle",
+    # which walked straight through a list that only had the infinitive.
+    - 'moving the needle'
+    - 'mov(?:e|es|ed|ing) the needle'
+    - 'low-hanging fruit'
+    - 'low hanging fruit'
+    - 'boiling the ocean'
+    - 'boil(?:s|ed|ing)? the ocean'
+    - 'north star metric'
+    - '\b10x\b'
+    - 'secret sauce'
+    - 'game-changer'
+    - 'game changer'
+    - 'paradigm shift'
+    - '\bsynergy\b'
+    - '\bsynergies\b'
+    - '\bdisruptive\b'
+    - 'cutting-edge'
+    - 'cutting edge'
+    - 'the 80/20 of'
+    - '\bpassionate\b'
+    - 'results-driven'
+    - 'results driven'
+    - 'AI-powered'
+    - 'AI powered'
+    - 'innovative solution'
+  # "it's not X, it's Y" as a construction
+  constructions:
+    - "it'?s not\\s+[^,.]{2,40},\\s*it'?s\\s+"
+  soft:
+    severity: warn
+    phrases:
+      # "strategic as an adjective" cannot be separated from legitimate noun use
+      # by regex, so it warns rather than blocks and you look at the hit.
+      - '\bstrategic\b'
+
+# --- Part V: slang ---------------------------------------------------------
+
+slang:
+  # Dead or ironic-only. Using these straight dates you instantly.
+  dead:
+    severity: error
+    terms: ['bussin', 'periodt', 'vibe check', 'hits different', 'cheugy', 'on fleek']
+  # Current, but wrong register for this account.
+  wrong_register:
+    severity: error
+    terms: ['skibidi', 'gyatt', 'fanum tax', 'mewing', 'what the sigma', 'no cap', 'yeet', 'rizz', 'sus']
+    # Declared exceptions. The selfcheck demands a reason rather than silence.
+    skip:
+      - term: '6–7'
+        why: 'collides with ranges, dates and counts - "6-7 days", "6-7%"'
+      - term: 'bet'
+        why: 'ordinary English word; unmatchable without constant false positives'
+  # Current and low-risk. Max one per post, never in the first line.
+  allowed:
+    max_per_post: 1
+    not_in_first_line: true
+    terms:
+      - 'delulu'
+      - 'receipts'
+      - '\bmid\b'
+      - 'cooked'
+      - 'yapping'
+      - 'glazing'
+      - "it's giving"
+      - '\bate\b'
+      - 'touch grass'
+      - 'fumbled the bag'
+      - 'understood the assignment'
+      - 'locking in'
+      - 'negative aura'
+      - 'brain rot'
+      - 'canon event'
+      - 'beige flag'
+      - 'standing on business'
+
+# --- Part VI: the shipped log ----------------------------------------------
+
+reuse:
+  severity: error
+  window_weeks: 12
+  # Figures are read from the "In use so far" table in the register.
+
+# --- CLAUDE.md rule 1: no number reaches a draft unregistered --------------
+
+numbers:
+  severity: error
+  patterns:
+    - '\d+(?:\.\d+)?\s?%'
+    - '\$\s?\d[\d,]*(?:\.\d+)?\s?[KMB]?\b'
+    - '\b\d{1,3}(?:,\d{3})+\+?'
+    # Bare integers of three digits or more. Without this, 764 and 475
+    # were never checked against the register at all. Years are excluded.
+    - '\b(?!19\d{2}\b|20\d{2}\b)\d{3,}\b'
+    - '\b\d+[KMB]\+?\b'
+    - '\b\d+(?:\.\d+)?x\b'
+  # Every pattern above is already claim-shaped (percent, currency, K/M/B,
+  # comma-grouped, or an x-multiplier), so a bare year or slide number cannot
+  # match one. The one real exception is a draft measuring itself: "1,340
+  # characters" is editorial metadata, not a claim about the world. Declared
+  # narrowly on purpose - the unit has to follow the number immediately.
+  # A draft measuring itself ("1,340 characters, inside the 1,300-2,000 band")
+  # is editorial metadata, not a claim about the world. Such numbers are NOT
+  # silently dropped - they are downgraded to a warning, so nothing vanishes
+  # and a real claim hiding on a length line is still visible.
+  context_demote: '(?i)\b(?:characters?|chars?|word count|words|length|band|limit|target|ceiling|px|render|slide|viewport|aspect|ratio)\b'
+  escape_hatch: 'lint:allow-number'

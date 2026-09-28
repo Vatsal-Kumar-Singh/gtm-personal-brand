@@ -1,0 +1,120 @@
+# Profile SEO — the asset every post drives traffic to
+
+Content earns the click. The profile converts it or wastes it. Fix this first;
+it is a one-afternoon job and it compounds under every post you ever publish.
+
+## 1. Why the headline is the whole game
+
+The headline is indexed at roughly **5× the weight of any other profile field**,
+and the first **~45 characters** are what surface in LinkedIn search results,
+Google results, comment bylines and notifications. 🟡 (consistent across many
+sources; LinkedIn does not publish weights)
+
+Every comment you leave shows your name and headline. If you are commenting 15
+times a day, the headline is your highest-impression asset on the platform — it
+gets seen far more than any post.
+
+**Rule: the exact phrase recruiters type must be inside the first 45 characters.**
+That phrase is `GTM Engineer`.
+
+## 2. Headline drafts
+
+Three variants for different objectives. Character counts of the first segment
+are marked. LinkedIn allows 220 characters.
+
+**A — Job-seeking, keyword-maximal** *(recommended to start)*
+```
+GTM Engineer | Clay · n8n · Python — I build outbound data pipelines you can measure
+```
+First 45 chars: `GTM Engineer | Clay · n8n · Python — I build ` ✓ keyword front-loaded,
+two of the three highest-frequency tool keywords visible before truncation.
+
+**B — Contract/agency-seeking, outcome-led**
+```
+GTM Engineer — I make your ICP list provably correct | Clay · n8n · Python · signal engineering
+```
+Leads with the wedge. Weaker on tool keywords above the fold, stronger on
+differentiation. Use once you have inbound and want to filter it.
+
+**C — Proof-led**
+```
+GTM Engineer | Built an ICP classifier at 0.97 precision on a labeled holdout | Clay · n8n · Python
+```
+Highest-stopping-power for peers, and the number does the arguing. Slightly
+riskier: it invites "prove it," which is fine, because you can.
+
+Do not write "aspiring." It is the single most costly word available to you
+here — it removes you from every recruiter search for `GTM Engineer` while
+adding nothing a hiring manager wanted to know. You have shipped the work; the
+title describes the work, not the tenure.
+
+## 3. The keyword set
+
+Taken from what the postings actually filter on — 3,342 postings analysed. The
+percentage is the share of GTM engineer postings naming that tool. ✅
+
+| Keyword | % of postings | Place it in |
+|---|---|---|
+| **Clay** | 69% | Headline, About, Skills, ≥1 Experience bullet |
+| CRM (HubSpot / Salesforce) | 55% | About, Skills |
+| Outbound sequencing | 45% | About, Experience |
+| **Apollo** | ~40% | Skills, Experience (you have shipped against Apollo exports) |
+| HubSpot | 35% | Skills |
+| **Python / SQL** | 30% | Headline, Skills, Experience |
+| Instantly / Smartlead | ~25% | Skills |
+| API integration | 25% | About, Experience |
+| **n8n / Make / Zapier** | 20% | Headline, Skills, Experience |
+
+Plus the role and concept keywords recruiters search that are not tools:
+`GTM Engineer`, `Go-to-Market Engineer`, `RevOps`, `data enrichment`,
+`lead scoring`, `ICP`, `signal-based prospecting`, `outbound automation`,
+`web scraping`, `Playwright`, `LLM evaluation`, `sales engineering`.
+
+**Honesty gate:** only claim a tool you could be interviewed on tomorrow. Clay
+is in 69% of postings and it is the one keyword you cannot fake — if your
+hands-on Clay hours are thin, that is the highest-ROI weekend of your year, and
+"I rebuilt my Python classifier as a Clay table and here is where Clay won and
+where it lost" is a post nobody else can write. See `internal/open-questions.md`.
+
+## 4. About section — 2,600 characters of indexable copy
+
+Structure that works, in order:
+
+1. **Line 1–2 is a hook** — only ~2 lines show before "see more," same as a post.
+   Open with the wedge, not your biography.
+2. **What you build**, in plain nouns a hiring manager searches for.
+3. **Proof with numbers** — three specific outcomes, each with a figure.
+4. **How you work** — deterministic-first, measured, cost-capped. This is the
+   differentiator and it belongs in prose, not as a buzzword list.
+5. **Stack**, as a scannable line. This is the keyword block.
+6. **What you want** — one line, explicit. Full-time GTM engineering roles and
+   selective contract work.
+7. **How to reach you** — email in plain text.
+
+Rules: written in first person, no third-person "Vatsal is a…", no
+"passionate about," no paragraph longer than three lines on mobile. A draft
+lives in `drafts/profile-about.md`.
+
+## 5. The rest of the profile, ranked by payoff
+
+- **Featured section** — the highest-converting real estate on the page and the
+  most commonly left empty. Pin: the Goodera repo/README, one carousel, one
+  teardown post. This is where a hiring manager decides. Do it before anything below.
+- **Skills** — order matters; pin Clay, Python, n8n, data enrichment, RevOps to
+  the top three shown. Endorsements are near-worthless; the keyword indexing is not.
+- **Experience bullets** — each one gets a number and a tool name. "Built X that
+  did Y, measured at Z." Recently-updated sections rank above stale ones 🟡, so
+  editing your profile is itself a small ranking action.
+- **Banner image** — free real estate stating the wedge in six words. Render it
+  with your own engine.
+- **Custom URL** — `linkedin.com/in/vatsalkumarsingh` or similar. Takes 30 seconds.
+- **Open to work** (recruiters-only visibility) — on. It is invisible to your
+  network and it puts you in the recruiter-filtered pool.
+- **Creator tools / newsletter** — see `03-content-system.md` §6. Not yet.
+
+## 6. Sources
+
+- LinkedIn, Key LinkedIn Keywords for Your Industry — https://www.linkedin.com/top-content/marketing/keyword-research-for-seo/key-linkedin-keywords-for-your-industry/
+- GTME Pulse, GTM Engineer Job Market 2026 (3,342 postings) — https://gtmepulse.com/insights/job-market-2026/
+- LinkedInRank, LinkedIn SEO Checklist 2026 — https://linkedinrank.com/blogs/linkedin-seo-checklist-2026
+- Melanie Goodman, LinkedIn SEO 2026 — https://melaniegoodmanlinkedinconsultant.substack.com/p/linkedin-seo-strategy-2026

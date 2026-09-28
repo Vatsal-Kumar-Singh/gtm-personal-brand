@@ -1,0 +1,137 @@
+# Post 7 — the red margin line repurposed as a centre divider.
+#
+# The page's own red line stops being a margin and becomes the thing that
+# separates the sentence from the person it lands on. Same ink, same page,
+# doing a different job — which is also what the post argues, so the layout is
+# not decoration on top of the point.
+#
+# CHOSEN 2026-09-28 over a two-column ledger treatment, which put both sides of
+# the comparison on one slide. Rejected: the comparison belongs on separate
+# slides, one idea at a time. The ledger also measured worse — five of its ten
+# slides came in under the ink-density floor, because a table is terse by
+# nature and a deck of tables reads sparse.
+#
+# CORRECTED 2026-09-28. The first version showed the SAME ad twice and changed
+# only the reader, which taught the opposite of the intended lesson: that you
+# keep the creative and re-target it. The MESSAGE is the variable. What stays
+# constant is the product, the feed and the money. See the Marathon check in
+# drafts/post-07-same-ad-both-jobs.md — deck p63.
+
+post: 7
+title: Same jar, different sentence
+
+# Jacket colour comes from the Act, not from here — content/series.yml.
+act: 1
+
+slides:
+  - kind: cover
+    title:
+      - Same jar.
+      - Different sentence.
+    strap: Lead gen and demand creation are not channels. They are messages.
+    doodles: [envelope, person]
+    widths: [150, 130]
+
+  - kind: page
+    heading: Two teams,<br>one <u>argument</u>
+    lines:
+      - Demand gen books brand slots. Lead gen books search.
+      - They are arguing about where to buy the space.
+      - <i>The channel is not the variable.</i>
+    doodle: same_crowd
+    width: 420
+    place: centre
+
+  - kind: page
+    heading: What lead-gen<br>copy <u>assumes</u>
+    lines:
+      - That you already know you want the thing.
+      - So every word goes on offer, proof and urgency.
+      - <i>It answers "why us".</i>
+    doodle: price_tag
+    width: 240
+    place: right
+
+  - kind: page
+    heading: What demand<br>copy <u>assumes</u>
+    lines:
+      - That you have never named the problem.
+      - So every word goes on making the problem visible.
+      - <i>It answers "why this at all".</i>
+    doodle: person_eureka
+    width: 220
+    place: right
+
+  - kind: split
+    heading: One jar.<br>Two <u>sentences</u>.
+    left:
+      label: NEVER CHANGES
+      photo:
+        src: assets/images/ghee-jar.jpg
+        width: 240
+        tilt: -2.6
+    right:
+      label: ALSO NEVER CHANGES
+      lines:
+        - The same feed.
+        - The same slot.
+        - The same money.
+
+  - kind: split
+    heading: The <u>lead-gen</u> sentence
+    left:
+      label: THE AD SAYS
+      lines:
+        - <i>&ldquo;A2 ghee.<br>Free delivery on<br>your first jar.&rdquo;</i>
+    right:
+      label: WHO IT LANDS ON
+      lines:
+        - Already buys ghee.
+        - Comparing brands.
+        - It was happening
+        - anyway.
+
+  - kind: split
+    heading: The <u>demand</u> sentence
+    left:
+      label: THE AD SAYS
+      lines:
+        - <i>&ldquo;You have never<br>asked what your<br>oil is made of.&rdquo;</i>
+    right:
+      label: WHO IT LANDS ON
+      lines:
+        - Cooks in refined oil.
+        - Had no problem.
+        - Has one now.
+
+  - kind: split
+    heading: So what actually<br><u>changed</u>?
+    left:
+      label: NOT THIS
+      lines:
+        - The product.
+        - The feed.
+        - The budget.
+    right:
+      label: THIS
+      lines:
+        - <i>The sentence.</i>
+        - <i>Nothing else.</i>
+
+  - kind: page
+    heading: Which is why your<br>reporting <u>lies</u>
+    lines:
+      - Swap the two sentences and both campaigns look broken.
+      - The demand one has no reply to count.
+      - <i>The credit goes to whatever they clicked last.</i>
+    doodle: no_column_for_nothing
+    width: 400
+    place: centre
+
+  - kind: cover
+    title:
+      - The sentence
+      - picks the job
+    strap: The job picks the metric. Go and read your last ad out loud.
+    doodles: [scale, person_point]
+    widths: [150, 130]

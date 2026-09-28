@@ -1,0 +1,27 @@
+# Post 6 — a single image card, not a carousel.
+#
+# `gtm-post` §6: an argument goes text, anything with one chart goes text +
+# image. This post's argument is text; the one thing worth drawing is the
+# pipeline that has nowhere to put the deals that never moved.
+#
+# Renders one slide. `render_diary.py` skips its 8-12 slide warning for a
+# single card, which is a legitimate format rather than a short carousel.
+
+post: 6
+title: You are not losing to competitors
+
+# Jacket colour comes from the Act, not from here — content/series.yml.
+act: 1
+
+
+slides:
+  - kind: page
+    heading: Armour where they<br><u>aren't</u> hit
+    lines:
+      - Damage on the bombers that came home.
+      - Wald said armour everywhere else.
+      - <i>Your closed-lost report is the survivors.</i>
+      - <i>The status quo took the rest.</i>
+    doodle: walds_bomber
+    width: 380
+    place: centre

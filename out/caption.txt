@@ -1,0 +1,28 @@
+The actual responsibilities of a GTM Engineer, in the Indian context.
+
+They revolve around 3 pillars.
+
+(i) CRM Management
+The title Engineer may be fancy, but we are first and foremost marketers. Knowing the funnel in and out, how it works and where it breaks, it is all on your CRM. That is the absolute source of truth. Metric tracking, suppression lists, lead routing, SDR enablement, CRM workflows, UTM tracking, channel performance, plus dashboards your C-level can actually act on.
+
+And the point of all of it: my job is not to hand over MQLs, it is to hand over SQLs that close. A good GTM Engineer lives and breathes on their CRM.
+
+(ii) Automated Outbound
+This is what GTM Engineers started out as. Clay coined the term, and back then it simply meant anyone who could operate a Clay table. The role has extended far beyond that now. SPF, DKIM and DMARC, warming up inboxes, deliverability, proper ICP selection, sending at scale. Honestly, still the cheapest and most efficient way to get leads today, even after Clay's price rise this year.
+
+How can you call yourself a marketer if you cannot generate leads?
+
+(iii) AI Workflows
+Now comes the fun stuff. How I pitch myself: someone who reduces a 12 person marketing team to 3.
+
+Automations for creative content, website backlinks, blogs, articles and case studies, Google Ads optimisation. GEO/AEO, so you get cited by ChatGPT and Perplexity instead of sitting tenth on Google.
+
+Scrapers for the sources Apify cannot cover on its own, the Meta Ad Library and franchise disclosure filings, which cuts your waterfall enrichment spend.
+
+Signal engines for your specific ICP: job boards, LinkedIn engagement, RB2B. Paid tools do not cover everything, and often are not worth the overhead.
+
+The thing about the Indian market is that founders and recruiters do not actually know what they want. They want to jump on the GTM Engineer hype train, but their expectations are very different from what the role actually prepares you for. I have had my fair share of those conversations.
+
+This role will keep changing. This is just what I have seen so far. If I missed something, tell me in the comments.
+
+#GTMEngineering

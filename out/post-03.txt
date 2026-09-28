@@ -1,0 +1,21 @@
+Almost 5 months of sequences. Little to no responses.
+
+We had begun our outbound motion with the typical stack. Apollo for sourcing, Clay for personalisation, Instantly & Dripify for sending.
+
+It's because we were sending emails to "Theoretical ICPs". People who we thought would want our product, but didn't actually, for reasons unbeknownst to us.
+
+It was after a lot of trial and error, which is truly the essence of outbound, that we found our actual ICP. And that's how I closed 10+ enterprise deals at $4.5K ACV off a 2.3% reply rate, and built a list of 20,000+ ICP-tiered contacts out of public franchise filings.
+
+It was only after we hit our outbound goldmine that we were actually able to improve our pitch. Looking at the responses, the demo transcripts and the events our ICP went to, we finally understood what problem-language keywords and terminologies our ICP actually used.
+
+One major thing we noticed: the 3 pain points we had picked out didn't actually work. It was a sub-point of one of them that perked up ears. And it was sitting right in front of our noses the entire time.
+
+Only then were we able to improve our messaging and further enrich our ICP, by connecting Claude to Instantly and linking up our demo call transcripts via Whisper to Avoma, and sending those to our Claude.
+
+Our outbound engine became a self-sufficient virtuous cycle that just got better every campaign. We were even able to reuse the pain point on ICPs we had written off months earlier.
+
+The next post is on the MUF database builder, which is how that list of 20,000+ actually got built.
+
+What finally told you who your real ICP was?
+
+#GTMEngineering

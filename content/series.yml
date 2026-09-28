@@ -1,0 +1,64 @@
+# The series — one book per Act of the running order in kb/08-content-calendar.md.
+#
+# The motif is a book SERIES, so the shelf is the unit: a reader who follows the
+# account for five months sees six jackets, and posts from the same Act look
+# like the same book. That is the whole mechanism. Nobody has to notice it
+# consciously for it to work.
+#
+# A post declares `act:` and NOTHING ELSE about colour. The jacket, the spine
+# and the page wash are all derived from that one number, so a post cannot
+# declare a colour that contradicts its position in the calendar — the same
+# by-construction rule the number gate follows. A spec that hardcodes `series:`
+# is legacy and render_diary.py says so.
+#
+# HOW THESE SIX WERE CHOSEN
+# Version 1 spaced hues by hand and solved each for 6.0:1 contrast on paper, so
+# all six carried identical weight. It was rejected by eye: Acts 1 and 3 (both
+# warm) and 4 and 6 (both cool) were not separable on a shelf. Measured after
+# the fact, those pairs were dE 31 and dE 36 — which cleared a floor of 18 that
+# had been guessed at, never calibrated. The eye was right and the floor was
+# fiction.
+#
+# Version 2 solves the actual problem: maximise the MINIMUM separation across
+# all fifteen pairs, subject to
+#   * contrast on paper in [4.6, 8.2]  — the cream label reads on every jacket
+#   * Lab chroma in [30, 58]           — printed board, not a screen colour
+# Farthest-point seeding plus local swaps over ~6k candidate colours.
+#
+# Result: worst pair dE 30.5 -> 49.1. The rejected pairs went 31 -> 82 and
+# 36 -> 87. The cost is that weight is no longer identical — contrast now runs
+# 4.6 to 8.2 rather than sitting on 6.0. That trade is deliberate: a set you
+# cannot tell apart is not a set, and real series vary in jacket weight anyway.
+#
+# Acts are then assigned so consecutive books differ most, with Act 1 pinned to
+# red because book one of a series is always red.
+#
+# Verified by tools/design_gates.py and the mutation tests in verify_gates.py.
+
+name: NOTES OF A GTM ENGINEER
+
+acts:
+  1:
+    title: Where I came from
+    weeks: [1, 2]
+    colour: "#96122a"     # deep crimson - book one of a series is always red
+  2:
+    title: Learning to build, then learning to measure
+    weeks: [3, 4]
+    colour: "#366600"     # forest green
+  3:
+    title: Building the GTM machine
+    weeks: [5, 6, 7]
+    colour: "#0c5aa2"     # ink blue
+  4:
+    title: The correctness problem
+    weeks: [8, 9, 10]
+    colour: "#966000"     # amber
+  5:
+    title: Content engineering
+    weeks: [11, 12, 13]
+    colour: "#0c7e78"     # teal
+  6:
+    title: Now
+    weeks: [14, 15, 16, 17, 18, 19, 20]
+    colour: "#9c368a"     # plum

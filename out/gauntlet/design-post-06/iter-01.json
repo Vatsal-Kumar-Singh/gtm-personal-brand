@@ -1,0 +1,27 @@
+{
+  "n": 1,
+  "stamp": "2026-09-23T14:08:19",
+  "source": "content\\post-06.yml",
+  "text": "You are not losing to competitors\n\nArmour where they aren't hit\n\nThe dots are damage on bombers that came home.\n\nWald said armour everywhere else.\n\nYour closed-lost report is the ones that came home.\n\nThe status quo is the ones that didn't.",
+  "gate_errors": [],
+  "gate_warnings": [
+    {
+      "slide": 1,
+      "check": "orphan",
+      "severity": "warn",
+      "message": "paragraph ends with a stranded fragment: \" bombers that came home.\"",
+      "value": "12%"
+    },
+    {
+      "slide": 1,
+      "check": "orphan",
+      "severity": "warn",
+      "message": "paragraph ends with a stranded fragment: \"the ones that came home.\"",
+      "value": "12%"
+    }
+  ],
+  "judge": {
+    "error": "the claude CLI login has expired \u2014 run `claude` and sign in, then re-run. No design was judged."
+  },
+  "independence": "UNJUDGED"
+}
