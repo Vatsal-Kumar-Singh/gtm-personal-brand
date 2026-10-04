@@ -1,0 +1,8 @@
+# Normalise line endings in the repository, whatever the checkout does locally.
+#
+# Without this, `core.autocrlf=true` on Windows made `git status` report every
+# text file as modified — 156 files here and 257 in linkedin-content-engine, a
+# diff of 48,034 insertions against 48,034 deletions. Identical counts, because
+# it was a CRLF/LF flip and not work. Real uncommitted changes were invisible
+# inside the noise and any pull request showed every file rewritten.
+* text=auto
