@@ -1,8 +1,17 @@
-# Normalise line endings in the repository, whatever the checkout does locally.
+# Normalise line endings so this repo can move between machines without every
+# file showing as wholly rewritten. Git stores LF and checks out whatever the
+# platform wants.
 #
-# Without this, `core.autocrlf=true` on Windows made `git status` report every
-# text file as modified — 156 files here and 257 in linkedin-content-engine, a
-# diff of 48,034 insertions against 48,034 deletions. Identical counts, because
-# it was a CRLF/LF flip and not work. Real uncommitted changes were invisible
-# inside the noise and any pull request showed every file rewritten.
-* text=auto
+# Without this, the first commit from a second machine looks like a 500-file
+# diff and buries the actual change.
+* text=auto eol=lf
+
+# Binary. Never diff, never normalise — a "fixed" line ending inside a PDF or a
+# TTF corrupts it, and the font is base64-embedded into every render.
+*.pdf    binary
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.ttf    binary
+*.woff   binary
+*.woff2  binary

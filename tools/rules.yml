@@ -236,6 +236,24 @@ myths:
 banned:
   severity: error
   phrases:
+    # --- Confidentiality hard-stops, gated 2026-10-22.
+    #
+    # Every one of these is 🔴 in internal/claim-register.md under
+    # "Confidentiality — not a rating, a hard stop", and until today not one of
+    # them was enforced. The strictest rules in the register were the only ones
+    # with nothing checking them, which is the wrong way round: a 🟡 number got
+    # a gate and "never name the client" got a sentence in a table.
+    #
+    # Added when the three MOM PDFs moved into internal/mom/. The source can
+    # live in the private repo; what it must never do is reach a draft, and
+    # that is now a block rather than a memory.
+    - '\braunak\b'
+    - '\braunaq\b'
+    - '\bforcenex\b'
+    - '\bivedha\b'
+    - '\bayveda\b'
+    - 'mom[_ ]?\d{1,2}aug'
+    - 'for internal circulation'
     # --- Added 2026-10-14 from the human-voice skill. These were advice in a
     # markdown file, which is a recommendation. A phrase list in here is
     # enforced, because lint_draft blocks on it.

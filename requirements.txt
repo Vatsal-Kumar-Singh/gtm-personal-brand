@@ -1,5 +1,13 @@
-# Pinned to the versions the gates and the renderer were measured against.
-# Pillow does the doodle and diary raster work; Playwright renders the pages.
-pyyaml==6.0.3
-playwright==1.58.0
-pillow==11.3.0
+# Everything the gates and the renderer need. Three packages, no framework.
+#
+# After installing these, run ONE more command or every render fails with a
+# driver error that does not mention Playwright:
+#
+#     python -m playwright install chromium
+#
+# Chromium is what renders every slide and every drawing — the whole pipeline
+# is HTML and SVG screenshotted at 1080x1350, so there is no fallback path.
+
+playwright>=1.40
+PyYAML>=6.0
+Pillow>=10.0

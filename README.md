@@ -65,6 +65,36 @@ The niche is saturated with Clay screenshots and arrows. Almost nobody publishes
 the second half — *and here is the evidence it is correct*. That gap is the
 position, and it is defensible because it is already true of the work.
 
+## Working this from another machine
+
+```bash
+git clone https://github.com/Vatsal-Kumar-Singh/gtm-personal-brand.git
+cd gtm-personal-brand
+python -m venv .venv && .venv/Scripts/activate      # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python -m playwright install chromium               # easy to forget, breaks every render
+python tools/verify_gates.py                        # expect 41/41
+```
+
+`verify_gates` passing is the proof the clone is complete. It renders real
+slides, so it exercises Chromium, the font and every gate in one go.
+
+**Nothing here depends on this machine.** No absolute paths in any code, the
+Wimpy Kid font is vendored at `assets/fonts/` and base64-embedded into each
+render rather than read from the system, and the GTM Marathon deck ships with
+`sources/integrity.json` so `marathon_gate` can verify the extraction it seals.
+The only absolute paths in the repo are cross-references to sibling projects in
+`CLAUDE.md` and `kb/05`, and those are notes, not imports.
+
+Two things that will bite on a second machine:
+
+- **Open the session with the repo as the working directory.** The skills in
+  `.claude/skills/` and the agents in `.claude/agents/` stay silently dormant
+  otherwise, and `cd` mid-session does not fix it.
+- **Never run `verify_gates` twice at once.** It rewrites `content/post-07.yml`
+  and restores a snapshot; two runs corrupt the spec. It takes a lock now, so
+  the second run refuses rather than racing.
+
 ## Start here
 
 1. Paste the headline and About from `drafts/profile-about.md` — one afternoon,
