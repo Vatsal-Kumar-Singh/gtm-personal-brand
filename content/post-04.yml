@@ -18,6 +18,11 @@ title: An LLC can't take a meeting
 act: 3
 
 
+treatments_waived: >-
+  Built 2026-09-21, before the offer-options-first habit was agreed on
+  2026-09-28. No treatments were offered; the diary template was applied
+  directly. Recorded rather than back-filled.
+
 slides:
   # The question leads now: the cover is what the feed shows, and the 65% who
   # never expand should still leave knowing what the work actually is.
@@ -29,6 +34,13 @@ slides:
     # question undrawn — and a filing cabinet reads as private records, which
     # is the opposite of a public filing.
     doodles: [filing_full_of_people]
+    why: >-
+      A document stamped PUBLIC with people standing down its margin, one
+      entry each, is the answer to the question on the cover: the filing
+      your ICP is already sitting in. One entry is ringed in red, which is
+      the work the cover does not name — the filing is public, so the
+      finding is a search rather than a purchase. The drawing answers the
+      title; the title only asks.
     widths: [480]
 
   # --- the problem -------------------------------------------------------
@@ -39,6 +51,10 @@ slides:
       - Apollo has the filters but barely any of the people.
       - <i>Wide net. Almost nothing in it.</i>
     doodle: thin_catch
+    why: >-
+      A wide net with almost nothing in it is what Apollo gave us: the
+      filters were there, the multi-unit owners were not. The drawing
+      carries the ratio, which the line about filters does not.
     width: 340
     place: centre
     margin: {doodle: question, top: 352, width: 52, tilt: -6}
@@ -51,6 +67,11 @@ slides:
       - For our 22 brands, their own pricing pages
       - put the same coverage near $855 to $2,000.
     doodle: price_tag
+    why: >-
+      The price tag is the slide, and this is the one place in the deck
+      where the drawing being literal is right: the data exists and
+      somebody sells it, so the tag is the vendor pricing page rather than
+      a metaphor for it.
     width: 290
     place: centre
 
@@ -61,7 +82,11 @@ slides:
       - Every franchising brand files an FDD.
       - Legally required. Publicly posted.
       - <i>The vendors are reselling a free document.</i>
-    doodle: filing_public
+    doodle: stamp_public
+    why: >-
+      The stamp saying PUBLIC is the entire insight of this slide: the FDD is
+      legally required and publicly posted, and the vendors are reselling a free
+      document.
     width: 390
     place: centre
     margin: {doodle: exclaim, top: 350, width: 34, tilt: 6}
@@ -74,6 +99,11 @@ slides:
       - under a different heading, in a different shape.
       - 22 brands in. 54,615 raw records out.
     doodle: pdf_to_table
+    why: >-
+      Documents in, a structured table out is literally what this step does:
+      22 FDD documents go in and 54,615 records come out, each one in the same
+      shape. Nothing in the catalogue ranks for this slide because its copy
+      never uses the word document.
     width: 500
     place: centre
 
@@ -85,6 +115,11 @@ slides:
       - Count the records and you count him four times.
       - <i>That is the whole reason the list needs building, not buying.</i>
     doodle: duplicates
+    why: >-
+      The same operator counted four times is the whole slide, and the
+      drawing adds what the copy cannot: four figures that are visibly one
+      person, so the reader sees the double count rather than being told
+      the number.
     width: 460
     place: centre
 
@@ -96,6 +131,11 @@ slides:
       - Below the floor, reject. In between, an LLM rules.
       - <i>40,533 records collapsed. 14,082 real operators left.</i>
     doodle: merge_cards
+    why: >-
+      Two spellings resolving to one person, decided rather than guessed,
+      is what resolving identity instead of strings means. The drawing
+      shows the decision happening; the thresholds in the copy are how it
+      is made.
     width: 430
     place: centre
     margin: {doodle: star, top: 372, width: 60, tilt: -12}
@@ -110,6 +150,14 @@ slides:
       - 11,878 were too small to sell to.
       - <i>84% did not qualify. Say so, or the funnel is a lie.</i>
     doodle: tier_bins
+    why: >-
+      Three bins labelled A, B and out, carrying the slide's own numbers: the
+      625 and 1,574 written under A and B are the 2,199 that made ICP, and
+      11,878 sits under out exactly as the copy writes it. A is a sliver, B is
+      barely wet, out is nearly full — which is what "84% did not qualify"
+      looks like as a quantity instead of a percentage. The numbers are
+      already on the page; the bins are the only place the reader sees the
+      proportion between them.
     width: 520
     place: centre
 
@@ -119,7 +167,12 @@ slides:
     lines:
       - The FDD gives you an LLC, not a person.
       - Every Secretary of State publishes who registered it.
-    doodle: funnel_numbered
+    doodle: chain
+    why: >-
+      Filing to entity to registry to a person is this slide in one drawing:
+      the FDD gives you an LLC, and the Secretary of State publishes who
+      registered it. The previous pick was a funnel showing attrition, which is
+      a different slide's argument.
     width: 620
     place: centre
 
@@ -132,6 +185,10 @@ slides:
       - Usually them. Sometimes their accountant.
       - <i>You tier on that. You don't trust it.</i>
     doodle: nametag
+    why: >-
+      A badge that is probably right, with probably as the caveat, is what a
+      likely owner is. You tier on it, you do not trust it. Nothing outranks it
+      here because the slide never says badge.
     width: 360
     place: centre
     margin: {doodle: cross_out, top: 344, width: 74, tilt: -10}
@@ -145,6 +202,11 @@ slides:
       - 10+ enterprise deals at $4.5K ACV.
       - <i>Data spend&#58; nothing. It is all public record.</i>
     doodle: receipt_free
+    why: >-
+      The same dataset at no data spend is the worth of the thing. The
+      drawing is a receipt because the slide is about what it cost, and
+      the total being zero is what the pipeline figure is measured
+      against.
     width: 260
     place: right
 
@@ -154,5 +216,8 @@ slides:
   - kind: cover
     title: ["An LLC can't", "take a meeting"]
     strap: Parse the filing. Resolve the identity.<br>Verify the owner. All of it public.
+    why: >-
+      A person trying to talk to an entity that has no mouth is the title
+      drawn. An LLC cannot take a meeting.
     doodles: [ask_the_box]
     widths: [600]

@@ -1,0 +1,632 @@
+{
+  "pass": "B",
+  "half": "classical / fairy-tale figures",
+  "creator_agent": "creative-maker (doodles/figures.py, doodles/tales.py)",
+  "judge_agent": "creative-judge-passB-classical",
+  "benchmark": "same_crack_now_named",
+  "scope": "17 catalogue drawings judged standalone, not on a slide. No slide copy exists for any of them, so C1 is graded against the kb/10 figure each one registers, which is what the `figure=` field claims it draws.",
+  "method": "Each drawing rendered standalone with Playwright on the paper colour at 200px (the size tools/doodle_gates.py checks an unplaced drawing at) and at 900px, and looked at at both sizes. Path numbers read off the source and checked against the render for collisions, floor coincidence, strand terminations and accent placement. For rumpelstiltskin_named every accent pixel and every ink pixel in the 900px render was sampled to measure the minimum red-to-black distance (3.2 image px, landing on a hair tip). tools/doodle_gates.py: clean, 119/119 — so every finding below is one the mechanical gate cannot see.",
+  "standard": "The benchmark is THE DELTA: the same scene twice, exactly one mark changed, so what moved IS the argument. A single frame can only assert that a thing exists. Of these 17, two reach for it (rumpelstiltskin_named, three_little_pigs_under_load) and one gets the same effect from an odd-one-out grid (sleeping_beauty_spindle). The other fourteen are single frames that put the figure's PROPS on the page and leave its claim undrawn.",
+  "criteria": {
+    "C1": "argument — argues the figure's meaning, not merely its objects",
+    "C2": "depicts accuracy — every mark the registered sentence names exists, and nothing it names is absent",
+    "C3": "layman read — what someone who does not know the figure sees in the render",
+    "C4": "no stock icon",
+    "C5": "red discipline — accent (178,59,34) annotates only, never substance, and lands ON the black mark it judges",
+    "C6": "construction — accidental shapes, bowties, strands ending mid-air, marks straddling a boundary, floors that do not coincide"
+  },
+  "verdict_counts": {
+    "keep": 1,
+    "redraw": 16
+  },
+  "ranked_worst_first": [
+    "ugly_duckling_wrong_cohort",
+    "sisyphus",
+    "procrustes",
+    "emperors_clothes",
+    "damocles",
+    "gordian_knot",
+    "blind_elephant",
+    "golden_goose",
+    "humpty_all_the_kings_men",
+    "icarus",
+    "chicken_licken",
+    "belling_the_cat",
+    "cassandra",
+    "rumpelstiltskin_named",
+    "breadcrumbs_eaten",
+    "three_little_pigs_under_load"
+  ],
+  "cheapest_fixes": [
+    "three_little_pigs_under_load",
+    "breadcrumbs_eaten",
+    "rumpelstiltskin_named"
+  ],
+  "known_trap_large_read": {
+    "finding": "None of these 17 is placed on a slide, so doodle_gates checks them at a default 200px and passes them all. Three of them have a read that DEPENDS on being large and should never be sent to a 60px blob slot, and two more lose their distinguishing detail.",
+    "depends_on_being_large": {
+      "damocles": "The thread — the single mark that carries 'it could fall' — is a 46-unit dashed line at stroke-width 3 at the top of the frame. At 200px it reduces to two or three specks; below that it is gone, and what remains is a cross over a bench.",
+      "gordian_knot": "At 200px the knot plus the sword diagonal collapses into the international PROHIBITION sign. Smaller is worse, not just less legible.",
+      "rumpelstiltskin_named": "The right-hand imp is drawn at r=12 with `_head`'s absolute-constant features, so at 200px it is already a black knot; the word NAME at font-size 26 is on the edge of legibility at 200px and unreadable below it."
+    },
+    "loses_detail_when_small": {
+      "three_little_pigs_under_load": "straw hatch and stick hatch become indistinguishable below ~250px; only the brick house stays separable.",
+      "humpty_all_the_kings_men": "the three heads and their hair merge into one dark band at 200px and the shell fragments reduce to specks."
+    }
+  },
+  "cross_cutting_faults": {
+    "floating_floors": "Nine of the 17 have ink that does not meet its own ground line: humpty (wall 58 units up, figures 18, three fragments floating and one straddling), emperors_clothes (crowd 40), golden_goose (goose 18, axe 14), rumpelstiltskin_named (both figures 18), chicken_licken (all three birds 13-14), ugly_duckling_wrong_cohort (ducklings 10, swan 4 — two different floors), three_little_pigs_under_load (houses 10), belling_the_cat and blind_elephant (no ground line at all under figures that need one).",
+    "head_over_body_bowtie": "chicken_licken and ugly_duckling_wrong_cohort both draw a bird's head circle crossing its body ellipse with no paper knockout, closing a lens on every bird. `gordian_knot`'s `strand()` already shows the fix.",
+    "_head_does_not_scale": "`_head` hard-codes eye radius 3.5, eye offset +/-10, mouth span +/-13 and hair offsets +/-11/16 independent of `r`. At r=12 (rumpelstiltskin_named's right imp) the mouth is wider than the head and sits below the chin, and the eyes nearly fill the circle. At r=20-22 the sad mouth (icarus) pierces the chin. Any drawing calling `_head` below about r=16 is broken by construction.",
+    "dash_is_overloaded": "`_dash` and stroke-dasharray mean sight line (same_crack_now_named), causal arrow (cobra_effect), measuring mark (procrustes), speech (cassandra), scenery (red_queen), a route (belling_the_cat), wind (three_little_pigs_under_load), a thread (damocles) and a panel divider (rumpelstiltskin_named). Eight meanings for one mark is not a convention."
+  },
+  "summary": "One of 17 ships as drawn. The catalogue's classical half has the figures' props on the page and the figures' arguments missing: fourteen are single frames that assert a thing exists, and four of those (ugly_duckling_wrong_cohort, procrustes, sisyphus, emperors_clothes) draw something that contradicts their own registered sentence.",
+  "judged": 17,
+  "drawings": [
+    {
+      "name": "belling_the_cat",
+      "file": "doodles/figures.py:155",
+      "figure": "Belling the cat",
+      "depicts": "Everyone agrees the bell is the answer. Nobody is walking over there.",
+      "accent": false,
+      "C1": {
+        "pass": false,
+        "note": "The figure's meaning is that the plan is agreed and unexecutable. The drawing puts a cat, a bell and two mice in frame and asks one dashed line (M156 250 L282 250) to carry the whole argument. A dashed line is this catalogue's most overloaded mark — it is a sight line in same_crack_now_named, a causal arrow in cobra_effect, a measuring mark in procrustes, words in cassandra, scenery in red_queen. Here it reads as a sight line from the mice to the cat, which asserts only that the mice can see the cat. Nothing in the frame says anyone agreed, and nothing says anyone declined to move. This illustrates the fable's objects; it does not argue it."
+      },
+      "C2": {
+        "pass": false,
+        "note": "The sentence names two things that are not on the page. 'Everyone agrees' — there is no agreement mark: no raised paw, no nod, no second bell, no speech. Two mice is also a thin 'everyone'. 'Nobody is walking over there' — the mice are drawn as a closed blob with no legs at all (`M{x} 286 q-16 0 -16 -14 q0 -16 20 -16 q20 0 20 16 q0 14 -16 14 Z`), so there is no limb that could be shown not walking. This is the same severity that failed a pass A round 3 drawing over the single word 'a name'."
+      },
+      "C3": {
+        "pass": false,
+        "note": "At 900px and at 200px the two mice read as two beans, each with a small circle sitting inside its upper right that reads as an EYE, not as a head — so the pair read as two faces, or two commas, lying on the floor. No ears, no tails, no feet. A layman sees a bell hanging from nothing, a cat's head, a dotted line, and two blobs; the cat and the bell read, the protagonists do not."
+      },
+      "C4": {
+        "pass": true,
+        "note": "No stock icon. The cat is drawn as a specific animal, the bell has a clapper."
+      },
+      "C5": {
+        "pass": true,
+        "note": "No accent in this drawing (accent=False, verified: no ACCENT in the source)."
+      },
+      "C6": {
+        "pass": false,
+        "note": "The mouse head circle `cx={x+16} cy=262 r=6` sits on top of the body blob's upper-right arc rather than clear of it, so the two shapes merge into one closed outline with a dot in it — an accidental shape. The bell also floats with its stem (M220 120 L220 108) terminating in mid-air with nothing to hang from; the catalogue has no convention for a line that just stops in the sky. There is no ground line in this drawing while the mice and the cat sit at different baselines (mouse bottom y=286, cat bottom y=274), so the two parties do not share a floor."
+      },
+      "verdict": "redraw",
+      "fix": "Three changes. (1) Give the mice bodies that read: add a tail `M{x-16} 272 q-22 6 -30 -8` and an ear `<circle cx='{x+10}' cy='254' r='5'/>` on each, and move the head circle clear of the body outline — cy 254 instead of 262, so it sits above the blob rather than inside it. (2) Draw the agreement and the refusal instead of implying them: put the bell IN the near mouse's paws at (128, 250) and replace the dashed line with a line of footprints that stops one third of the way across — five small chevrons at x = 170, 190, 210 only, nothing after x=210. The crumb-trail-that-stops move already exists in this catalogue (breadcrumbs_eaten), so it is a known mark. (3) Add a ground line `M50 290 L430 290` so both parties stand on one floor, and drop the cat's baseline to it."
+    },
+    {
+      "name": "blind_elephant",
+      "file": "doodles/figures.py:136",
+      "figure": "The blind men and the elephant",
+      "depicts": "Three hands on three parts of the same animal, describing three animals.",
+      "accent": false,
+      "C1": {
+        "pass": false,
+        "note": "The figure's meaning is that three partial reports are each locally true and jointly wrong. The drawing shows an elephant with three objects touching it and nothing else. There is no second term — no three descriptions, no three differing accounts, no divergence of any kind. One frame asserting 'three things are touching an elephant' cannot argue that the reports disagree; the disagreement IS the figure, and it is not drawn. This is the single-frame failure the benchmark's note names: the claim is about what three observers CONCLUDE, which is a change in attention and belongs in a delta."
+      },
+      "C2": {
+        "pass": false,
+        "note": "Two of the three nouns in the sentence are absent from the artwork. 'Three HANDS' — what is drawn is `<circle r=17/>` plus a 29-unit stick, three times. There is no palm, no fingers, no wrist, no arm; a circle on a stick is a lollipop, a balloon or a pin, and at both sizes that is what it reads as. 'Describing three animals' — nothing depicts describing: no speech bubble, no word, no second drawing, no three shapes. Nothing on the page is a description. Fails on the same single-word severity that pass A round 3 applied to 'a name'."
+      },
+      "C3": {
+        "pass": false,
+        "note": "At 900px a layman sees a plump animal with a large egg-shaped thing overlapping its shoulder, one dot for an eye placed OUTSIDE that egg, four sticks hanging under the belly, and three lollipops stuck to it. At 200px the egg and the body fuse and the lollipops read as pins in a pincushion. The blind men — the entire human half of the fable — are not present in any form."
+      },
+      "C4": {
+        "pass": true,
+        "note": "No lightbulb, bolt or funnel."
+      },
+      "C5": {
+        "pass": true,
+        "note": "No accent (accent=False, no ACCENT in source)."
+      },
+      "C6": {
+        "pass": false,
+        "note": "Three separate construction faults, all visible in the render. (a) The ear `<ellipse cx=222 cy=172 rx=34 ry=42/>` is taller than it is wide and is centred 46 units right of the eye dot at (176,178), so it reads as a HEAD stuck on the body's shoulder rather than an ear, and the eye then reads as floating on the neck. (b) The top hand's stick runs M244 125 L244 154, which lands inside the ear ellipse (its interior spans y 130-214 at that x) — the strand terminates on the far side of a boundary it crosses. (c) The left hand `<circle cx=128 cy=300 r=17/>` overlaps the trunk path `M152 200 q-46 16 -40 66 q4 34 34 26`, whose lower arc passes through roughly (118,292)-(146,292); circle and trunk cross and close a small accidental lens. (d) Every one of the three sticks ends in mid-air (y=346, 154, 346) with no ground line anywhere in the drawing, and the four legs end at y 310-312 at four different heights with nothing under them."
+      },
+      "verdict": "redraw",
+      "fix": "Draw the men, not three abstract touch points — this is the whole fable and three circles on sticks cannot stand in for it. Replace each hand with a standing `_head(x, y, 18, 'flat')` plus a one-armed `_body` reaching to the elephant, at the trunk (x=96), the ear (x=250, above) and the tail/leg (x=392). Then add the second term the figure needs: a small dashed thought shape above each man containing the thing he reports — a rope above the trunk man, a fan above the ear man, a column above the leg man. Three nouns, three men, one animal. Separately, split the ear from the head read: make it `rx=42 ry=30` and move it to cx=200 cy=196 so it is wider than tall and sits behind the eye, not beside it; and add a ground line `M60 316 L450 316` with all four legs ending on it."
+    },
+    {
+      "name": "breadcrumbs_eaten",
+      "file": "doodles/tales.py:72",
+      "figure": "Hansel and Gretel's breadcrumbs",
+      "depicts": "A trail of crumbs that stops, and the birds that took the rest.",
+      "accent": false,
+      "C1": {
+        "pass": true,
+        "note": "This one does argue. A walker stands at the point where a trail has run out; the trail is solid behind and gone ahead. The claim 'the path back is unrecoverable' is carried by the relation between the figure and the gradient, not merely asserted by having a trail in frame. It is the closest of the 17 to a two-state reading inside one frame — the solid half and the vanished half are the two states, and the figure stands on the join."
+      },
+      "C2": {
+        "pass": false,
+        "note": "'the birds that TOOK the rest' is not drawn. The three birds are at y=150, 178 and 196 — between 100 and 146 units above the crumb line at y=296-302 — and every one of them is a plain two-arc gull mark flying level. None is on the ground, none is stooping, none has a beak near a crumb, and nothing connects any bird to any crumb. What the page actually shows is 'birds exist in the sky above a trail'. Causation is the entire second clause of the sentence and there is no mark for it."
+      },
+      "C3": {
+        "pass": true,
+        "note": "At 900px a layman reads it cleanly: a person standing at the end of a line of dots that fade out, birds overhead. The fade-to-hollow is legible as 'these are gone' without needing the tale. At 200px the hollow crumbs drop almost to invisible, which if anything strengthens the read."
+      },
+      "C4": {
+        "pass": false,
+        "note": "The bird mark `q14 -14 28 0 q14 -14 28 0` is the universal two-humped seagull — the single most generic bird glyph there is, and it does nothing here but sit in the sky. Three of them is three stock icons. A stock icon with nothing happening to it is exactly the C4 failure case."
+      },
+      "C5": {
+        "pass": true,
+        "note": "No accent (accent=False, no ACCENT in source)."
+      },
+      "C6": {
+        "pass": false,
+        "note": "The third bird collides with the walker's head. Bird 3 spans x 410-466, y 182-196; the head is `_head(452, 214, 22, 'flat')`, circle top at y=192 spanning x 430-474, with hair tufts reaching up to y=179. The bird's right hump therefore passes through the head's upper-left arc and through the hair — in the 900px render it reads as a brim or a fourth hair, not as a bird. Minor and correct elsewhere: both legs end at y=330 against a ground line at y=332, so the floor coincides."
+      },
+      "verdict": "redraw",
+      "fix": "Two edits, both small. (1) Make one bird do the eating: move bird 3 from (410,196) to (330,286) and replace its second hump with a head and down-pointing beak — `<path d=\"M330 286 q14 -14 28 0\"/><circle cx=\"362\" cy=\"288\" r=\"8\"/><path d=\"M370 294 L382 302 L368 302\"/>` — so its beak tip lands within 6 units of the hollow crumb at (366,296). That one mark converts 'birds exist' into 'the birds took it' and clears the head collision at the same time. (2) Keep the two remaining sky birds but drop the third's old slot entirely rather than reusing it, so nothing sits inside x 430-474 / y 179-200."
+    },
+    {
+      "name": "cassandra",
+      "file": "doodles/figures.py:422",
+      "figure": "Cassandra",
+      "depicts": "Right, early, and ignored. Those are three separate things.",
+      "accent": false,
+      "C1": {
+        "pass": false,
+        "note": "The sentence names three things and the artwork draws one of them. 'Ignored' is carried — the dashed word lines stop at x=266 and the nearest listener's head begins at x=298, so the words visibly fall 32 units short. 'Right' has no mark at all: nothing in frame shows that what she said was true, and a warning that turns out wrong is not Cassandra, it is noise. 'Early' has no mark either — no clock, no second panel, no later state. Being correct and being first are the two halves that make the third half hurt, and the drawing argues neither."
+      },
+      "C2": {
+        "pass": false,
+        "note": "Same failure read from the other side: 'right' and 'early' are named by the registered sentence and are absent from the artwork. Also 'those are three separate things' — there is no three-ness on the page except three dashed lines, which are one utterance drawn as three strokes, not three distinct claims."
+      },
+      "C3": {
+        "pass": false,
+        "note": "At 900px the two listeners are circles with a near-diameter bar straight across them and NO ARMS (`M{x} 198 L{x} 252` plus legs is the whole body). A layman reads those heads as blindfolded, or as closed eyes, or as two coin slots. Blindfold is the actively wrong read: Cassandra's audience could see and hear perfectly well and chose not to believe her, so a mark that locates the fault in their eyes contradicts the figure. The three dashed strokes read as motion lines or speed lines before they read as speech — there is no bubble, no tail, no punctuation."
+      },
+      "C4": {
+        "pass": true,
+        "note": "No stock icon."
+      },
+      "C5": {
+        "pass": true,
+        "note": "No accent (accent=False, no ACCENT in source)."
+      },
+      "C6": {
+        "pass": false,
+        "note": "The listener's bar `M{x-22} 172 L{x+22} 172` is drawn to the circle's full radius at a y 4 units above centre, where the circle's actual half-width is sqrt(22^2-4^2) = 21.6. Both ends therefore overshoot the outline by ~0.4 units before the WOBBLE=4.5 displacement, and after it the bar ends straddle the head boundary — visible at 900px as the bar poking through on both sides. Everything else is sound: speaker legs, both crowd figures' legs and the ground line all land on y=296, so the floor coincides exactly."
+      },
+      "verdict": "redraw",
+      "fix": "Draw 'right' and stop drawing a blindfold. (1) Replace the head bar with a turned back: keep the circle, delete the chord, and move each crowd figure's shoulders so the arms fold — `M{x} 206 L{x-20} 220 L{x+6} 228` and its mirror — which says refusal rather than blindness, and gives the two figures the arms they currently lack. (2) Put the thing she was right about in frame, small, behind the crowd where only the reader sees it: a wooden horse silhouette or a crack in the ground at around (396, 268), drawn at half scale. Now the frame holds a true prediction and an audience that will not take it, which is the figure. (3) Make the words read as words: wrap the three dashes in a single speech outline off the speaker's mouth, or add a quotation pair, so they stop reading as speed lines. (4) Pull the head chord ends to x±21 if it is kept anywhere."
+    },
+    {
+      "name": "chicken_licken",
+      "file": "doodles/tales.py:153",
+      "figure": "Chicken Licken",
+      "depicts": "One acorn, one bird certain the sky is falling, and the crowd already running.",
+      "accent": false,
+      "C1": {
+        "pass": false,
+        "note": "The figure is a misread signal propagating. Propagation needs a direction and a cause, and neither is drawn. The acorn sits at (96,238) with nothing linking it to any bird — no trajectory, no contact, no impact mark, no dent. The three birds are the same bird at scale 1.0, 0.85 and 0.7 in a row, which reads as perspective or a family, not as a signal passing from one to the next. Strip the title and the page asserts only 'an acorn and three birds exist in the same frame'."
+      },
+      "C2": {
+        "pass": false,
+        "note": "'the crowd already RUNNING' is not drawn. Every bird's legs are two parallel vertical strokes at identical length (`M{x-8} {y+24} L{x-8} {y+42}` and its mirror) — no stride, no bend, no lean, no lift. All three are standing. 'one bird CERTAIN' is not drawn either: the three birds are geometrically identical apart from scale, so no mark distinguishes the believer from the believers. Two of the sentence's three clauses have no corresponding mark."
+      },
+      "C3": {
+        "pass": false,
+        "note": "At 900px a layman sees three birds of decreasing size standing in a line with a pair of short backslash/slash strokes floating well above each one, and a small egg or seed off to the left. The '\\ /' strokes read as antennae or as quotation marks before they read as alarm — they are pinned at a fixed y=150 for all three birds regardless of each bird's size and position, so above the smallest bird at y=250 they float a full 100 units clear and detach entirely. At 200px the acorn reads as an egg, which inverts the joke: an egg beside birds is normal, and the whole figure depends on the thing being trivial and unrelated."
+      },
+      "C4": {
+        "pass": true,
+        "note": "No lightbulb, bolt or funnel. The alarm strokes are close to a stock surprise glyph but they are at least specific to each bird's position."
+      },
+      "C5": {
+        "pass": true,
+        "note": "No accent (accent=False, no ACCENT in source)."
+      },
+      "C6": {
+        "pass": false,
+        "note": "Two measured faults. (a) The floor does not coincide, for any bird. Feet end at y=278 (bird 1), 279 (bird 2) and 279 (bird 3); the ground line is at y=292. All three birds hover 13-14 units above the floor, clearly visible at 900px. The acorn's underside is at y=257, 35 units clear of the same line. (b) Each bird's head circle (`cx={x+22*s} cy={y-22*s} r={15*s}`) overlaps its body ellipse (`rx={30*s} ry={24*s}`) with no paper knockout, so head and body cross and close a lens-shaped accidental region on every bird — three identical bowties. The catalogue already has the fix: `gordian_knot` uses a PAPER-coloured under-stroke to make one shape sit over another."
+      },
+      "verdict": "redraw",
+      "fix": "Three edits. (1) Connect the acorn to the cause: move it to (196,150) with a short dashed arc falling onto bird 1's head and a two-stroke impact mark at the contact point, so the drawing says this object hit that bird. Keep it small — the acorn staying small is the joke and that part is right. (2) Draw the running: give birds 2 and 3 a stride — front leg forward and straight, back leg bent (`M{x-8} {y+24} L{x-18} {y+42}` and `M{x+10} {y+24} L{x+18} {y+34} L{x+8} {y+42}`) and lean each body 10 degrees forward. Bird 1 keeps both legs planted, which is then the mark that distinguishes the believer from the crowd. (3) Drop every bird 13 units so feet land on y=292, and put a PAPER-coloured stroke of the head circle's path under the body ellipse so the head sits over the body instead of crossing it."
+    },
+    {
+      "name": "damocles",
+      "file": "doodles/figures.py:534",
+      "figure": "The sword of Damocles",
+      "depicts": "The seat is excellent. Look up.",
+      "accent": false,
+      "C1": {
+        "pass": false,
+        "note": "The figure's meaning is that the person enjoying the position is the person under the blade. There is no person. The chair is empty, so nothing is at risk, and the drawing degrades to 'a pointed object hangs above some furniture'. The sentence's imperative 'Look up' is addressed to an occupant the artwork does not contain. Without a figure in the seat, no claim is argued."
+      },
+      "C2": {
+        "pass": false,
+        "note": "'The SEAT is excellent' — what is drawn is a plain box (84,330)-(260,358) with a bare upright on the left and two straight legs. There is not one mark of excellence: no cushion, no arm, no finial, no ornament, no height. It reads as a bench or a plank. The word 'excellent' is the half of the sentence that creates the irony, and nothing on the page supplies it. 'Look up' names an occupant who is absent."
+      },
+      "C3": {
+        "pass": false,
+        "note": "At 900px and at 200px the sword reads as a CRUCIFIX. The crossguard sits at y=100 on a blade running 70 to 250, i.e. 17 percent down a vertical — Latin cross proportions exactly. Combined with the V below it the whole mark reads as a cross over a down-arrow, or as a large downward arrow with a bar through it. A layman's first read of this drawing is religious, not perilous. Separately, the thread — the one mark that carries 'it could fall at any moment' — is `_dash(\"M172 24 L172 70\", 3)`, a 46-unit dashed line at stroke-width 3 at the very top of the frame. At 200px it reduces to two or three specks and effectively disappears. THIS DRAWING'S READ DEPENDS ON BEING LARGE, and even large the thread is the faintest thing on the page."
+      },
+      "C4": {
+        "pass": true,
+        "note": "No stock icon reached for, though the accidental crucifix read in C3 is worse than one."
+      },
+      "C5": {
+        "pass": true,
+        "note": "No accent (accent=False, no ACCENT in source)."
+      },
+      "C6": {
+        "pass": false,
+        "note": "The blade tip is detached. The blade is `M172 70 L172 250` at stroke-width 10; the point is `M156 250 L172 288 L188 250` at stroke-width 8, whose two arms begin at y=250 but at x=156 and x=188, which are 16 units either side of the blade's x=172. Nothing joins them, so at 900px there is a visible paper gap between the blade's round cap and the apex of the V, and the V reads as a separate arrowhead floating under a bar-crossed pole. There is also no ground line anywhere: the two chair legs terminate in mid-air at y=420 inside a viewBox that runs to y=440, so the chair stands on nothing. And the chair back's right upright (x=106, y 234-330) crosses the seat box's top edge (y=330) and terminates exactly on it, leaving a T-junction the turbulence filter smears into a straddle."
+      },
+      "verdict": "redraw",
+      "fix": "Four edits. (1) Put somebody in the chair — a `_head(172, 300, 24, 'happy')` with a short seated body, knees forward, so there is a person under the blade and 'Look up' has an addressee. (2) Kill the crucifix: move the crossguard from y=100 down to y=84 and shorten it from 104 units wide to 64 (M140 84 L204 84), and join the point to the blade by starting the V's arms at the blade's own tip — `M158 246 L172 290 L186 246` with the blade running to y=252 so the three strokes meet. A sword's guard is near the hilt; at 30 units below the top on a 180-unit blade it is a cross. (3) Make the thread solid and long: `M172 10 L172 70` at stroke-width 2 solid, not dashed, so it survives the 200px downscale, and hang it from a visible ceiling anchor at the top edge. (4) Give the seat one mark of excellence — a curved back rail and a cushion line across the seat box — and add a ground line at y=424 with both legs ending on it."
+    },
+    {
+      "name": "emperors_clothes",
+      "file": "doodles/figures.py:603",
+      "figure": "The emperor's new clothes",
+      "depicts": "A full room agreeing, and one person who has not learned to yet.",
+      "accent": false,
+      "C1": {
+        "pass": false,
+        "note": "The figure requires the emperor to be visibly wearing nothing while the room praises the garment. A stick figure is already unclothed by default, so nakedness cannot be the variable — and the drawing then adds `M198 242 L242 242 L242 268 L198 268 Z`, a solid-ink rectangle on the emperor's torso, which asserts he IS wearing something. That contradicts the figure outright. The one thing the child is supposed to see is drawn as present."
+      },
+      "C2": {
+        "pass": false,
+        "note": "'A full ROOM' — there is no room. No wall, no floor plane, no ceiling, no door: a single ground line at y=336 and empty paper. 'Agreeing' is carried only by three raised-arm Vs, which do not read as arms (see C3). 'One person who has not learned to yet' — the child at (304,262) has no face, so there is no expression of candour; the only mark distinguishing the child is being smaller and having one arm pointing left."
+      },
+      "C3": {
+        "pass": false,
+        "note": "The three crowd figures read as GOBLETS at both sizes. This is the exact failure already recorded in `doodles/catalogue.py`: `_body`'s 'up' arms land outside the head circle and 'made head-plus-arms read as a goblet at 200px'. Here the arms run from (x,258) to (x±24,240) while the head is cy=230 r=18, whose half-width at y=240 is 14.97 — so each arm tip ends 9 units outside the head, pointing up at it, forming the bowl. The figures have NO LEGS at all (the body is one stroke `M{x} 248 L{x} 296` plus the two arms), so the stem completes the wine glass. The known fix exists in the codebase (`_body`'s 'out' arms, shoulder height) and was not used."
+      },
+      "C4": {
+        "pass": true,
+        "note": "No stock icon."
+      },
+      "C5": {
+        "pass": true,
+        "note": "No accent (accent=False, no ACCENT in source)."
+      },
+      "C6": {
+        "pass": false,
+        "note": "All three crowd figures float. Their single body stroke ends at y=296; the ground line is at y=336. Three figures hang 40 units above the floor, plainly visible at 900px, while the child's legs (ending at y=336) and the emperor's legs (ending at y=296 on the dais top at y=296) both land correctly — so the drawing has two different floors and the majority of its cast is on neither. The crowd also has no legs to land with."
+      },
+      "verdict": "redraw",
+      "fix": "Four edits. (1) Delete the torso rectangle entirely. The emperor must carry nothing; instead draw the invisible garment as a dashed outline a few units clear of his body — `_dash(\"M196 236 q24 -10 48 0 L246 274 q-26 10 -52 0 Z\", 3)` — which is the catalogue's own convention for a thing asserted but not there, and makes the child's point about something visible to the reader. (2) Give the crowd legs and shoulder-height arms: body `M{x} 248 L{x} 300`, legs `M{x} 300 L{x-14} 336 M{x} 300 L{x+14} 336`, arms `M{x} 262 L{x-26} 256 M{x} 262 L{x+26} 256`. That kills the goblet and lands them on the ground line in one change. (3) Give the child a face — `_head(304, 262, 15, 'ok')` instead of a bare circle — so the one honest person has an expression. (4) If 'a full room' is to stay in the depicts, add two wall lines and a floor corner; otherwise change the depicts to 'A full dais agreeing'."
+    },
+    {
+      "name": "golden_goose",
+      "file": "doodles/figures.py:237",
+      "figure": "The goose and the golden eggs",
+      "depicts": "One egg a day was not a fast enough roadmap.",
+      "accent": false,
+      "C1": {
+        "pass": false,
+        "note": "The figure's meaning is that the output was taken by destroying its source. Nothing in the frame destroys anything. The goose stands intact, the egg sits intact, and the axe is unheld, motionless, planted at 65 degrees several hundred units away with no hand, no arm, no swing arc and no contact. Three objects coexisting is an inventory, not an argument. This is precisely the case the benchmark note describes: the claim is about a decision — take the rate or take the bird — and a decision needs two states."
+      },
+      "C2": {
+        "pass": true,
+        "note": "The sentence names one egg; one egg is drawn, at (88,284). The rate claim ('a day', 'roadmap') is figurative and carries no required mark. Nothing the sentence names is absent."
+      },
+      "C3": {
+        "pass": false,
+        "note": "The axe reads as a FLAG ON A POLE, which is the exact failure the source comment at figures.py:242 says was already fixed once ('The axe read as a flag on a pole... Wedge head on a short haft'). It was not fixed. The haft M330 300 L398 150 is 165 units long and dead straight; the bit hangs off one side as a single closed leaf shape. At 900px it reads as a leaf or a tulip on a stem; at 200px it is unambiguously a pennant. A layman therefore sees a bird, an egg and a flag — no threat anywhere in frame."
+      },
+      "C4": {
+        "pass": true,
+        "note": "No stock icon reached for deliberately."
+      },
+      "C5": {
+        "pass": true,
+        "note": "No accent (accent=False, no ACCENT in source)."
+      },
+      "C6": {
+        "pass": false,
+        "note": "Three faults, all visible at 900px. (a) A strand ends inside another shape: the neck path begins at (216,188), which is in the interior of the body blob (the body spans roughly x 114-250, y 164-266), so the neck stroke crosses the body outline and simply stops in the middle of the goose, leaving a stray tick inside the body. (b) The floor does not coincide. Both goose legs end at y=296 and the axe haft's foot is at (330,300), while the ground line is at y=314 — the goose hovers 18 units and the axe 14 units above it. The egg is the only object touching the floor (bottom y=314). (c) There is a paper gap between the end of the neck curve near (270,142) and the start of the beak at (292,142); the head is a hook that does not close."
+      },
+      "verdict": "redraw",
+      "fix": "Four edits. (1) Draw the decision, not the inventory — use the delta. Two panels of the same goose with a dashed divider: left panel, goose standing with one egg at its feet; right panel, the identical goose outline redrawn from the same helper with the egg gone and the axe through it. One mark changed, and what moved is the argument. (2) If a single frame is kept, the axe must be held and in motion: add a figure at x=330 gripping the haft with both hands, shorten the haft to 90 units, and widen the bit into a quarter-moon that is wider than it is long (currently it is a 60x40 leaf) with the cutting edge facing the goose. (3) Start the neck at the body OUTLINE, not inside it — move the path origin from (216,188) to about (238,196) where the body's upper-right arc actually runs, and close the beak onto the head curve so there is no gap. (4) Drop the goose 18 units and the axe 14 so everything stands on y=314."
+    },
+    {
+      "name": "gordian_knot",
+      "file": "doodles/figures.py:514",
+      "figure": "The Gordian knot",
+      "depicts": "The knot had a rule. The sword did not care.",
+      "accent": false,
+      "C1": {
+        "pass": false,
+        "note": "Nothing is cut. The sword's PAPER under-stroke at width 20 erases a band through the knot, which is the convention for 'this passes in FRONT of that' — the sword lies over an intact knot. A cut needs severed ends springing apart, two halves, slack. There is none, so the drawing asserts 'a sword is positioned across a tangle', not 'the sword resolved it'. The source comment correctly identified that a knot needs over-and-under crossings, and that part is well done; the argument is the half that is missing."
+      },
+      "C2": {
+        "pass": false,
+        "note": "'The sword did not CARE' is the operative clause and has no mark. Nothing in the artwork distinguishes this sword from a line laid over the knot. The knot's 'rule' is present as the over/under crossings — but the sword's own 20-unit knockout destroys those crossings everywhere along its diagonal, so the one thing the sentence's first clause names is partly erased by the second clause's object."
+      },
+      "C3": {
+        "pass": false,
+        "note": "At 200px this reads as the international PROHIBITION SIGN — a roughly circular tangle with a bold diagonal stroke through it. That is not an adjacent read, it is a different sign entirely, and it is the read a feed-size viewer gets. At 900px it reads as an abstract swirl with a line through it. Neither read contains a knot or a sword: the sword has no blade taper, no point, and only 20 units of haft past the guard crossing at (57,347), so there is nothing a layman can identify as a weapon."
+      },
+      "C4": {
+        "pass": false,
+        "note": "Not by intent but by result: the shape the page actually produces at feed size IS a stock icon — the no-entry/forbidden glyph — and nothing is happening to it."
+      },
+      "C5": {
+        "pass": true,
+        "note": "No accent (accent=False, no ACCENT in source)."
+      },
+      "C6": {
+        "pass": false,
+        "note": "Free ends everywhere. The knot is four open `strand()` paths, so eight ends before the sword, and the sword's knockout then chops each strand again wherever it crosses — at 900px I count at least eight separate arc terminations floating in mid-air with nothing continuing them, including the stub remnant of strand 4 (`M162 130 q-40 60 6 108`) which survives as a lone 30-unit hook near (300,470) connected to nothing. A knot is a continuous rope; this is a pile of disconnected arcs."
+      },
+      "verdict": "redraw",
+      "fix": "Three edits. (1) Make it one continuous rope, not four open strands: route a single path that leaves and re-enters the frame once at each end, so the drawing has exactly two free ends instead of eight, and the eye can follow it. (2) Draw the cut, not the overlay. Sever the rope on the sword's line: end the strands on each side of the diagonal with a short frayed splay (two 10-unit ticks at each cut end) and pull the right-hand halves 14 units clear along the cut normal, so the gap is slack rather than a knockout band. (3) Make the sword a sword: taper the blade to a point at (286,106), set the guard perpendicular and CENTRED on the blade at the 15 percent mark, and give it 50 units of grip plus a pommel circle below the guard. Without a grip the diagonal is a slash, and a circular tangle plus a slash is the no-entry sign."
+    },
+    {
+      "name": "humpty_all_the_kings_men",
+      "file": "doodles/tales.py:21",
+      "figure": "Humpty Dumpty as an egg",
+      "depicts": "A wall, a scatter of shell, and a queue of helpers waiting their turn at something already finished.",
+      "accent": false,
+      "correction_check": {
+        "pass": true,
+        "note": "COMPLIES with the kb/10 Part IV correction and tools/rules.yml. No egg is drawn: the fragments are four lens shapes `q14 -16 28 0 q-14 10 -28 0 Z`, which carry no egg silhouette, no yolk and no oval, and there is no intact ovoid anywhere in the frame. The drawing does not assert the Tenniel version. Noted though: the compliance is accidental rather than designed — the fragments do not read as shell either (see C3) — and the `figure=` field points at the Part IV CORRECTION row ('Humpty Dumpty as an egg', kb/10 line 522) rather than the usable figure row ('Humpty Dumpty', kb/10 line 306), so `figure_index()` maps the myth entry to this drawing and an exact lookup of the real figure returns nothing."
+      },
+      "C1": {
+        "pass": false,
+        "note": "The docstring's claim is 'Resources are the joke, not the fall... throwing everything you have at breakage that does not repair.' Neither half is argued. The three figures stand abreast, facing the viewer, arms hanging straight down, holding nothing — no tool, no kit, no reaching, no direction of travel. Nothing is being thrown at anything. And nothing marks the breakage as unrepairable: no cross, no give-up mark, no failed attempt. The page asserts 'a wall, some fragments and three people exist'."
+      },
+      "C2": {
+        "pass": false,
+        "note": "Four of the sentence's terms have no mark. 'A QUEUE' — a queue is single file toward a thing; these three are shoulder to shoulder at 48-unit spacing, all facing front, which is a lineup, not a queue, and their order implies no turn. 'HELPERS' — nothing identifies them as helpers; they carry nothing and their arms are down. 'WAITING THEIR TURN' — no mark. 'SOMETHING ALREADY FINISHED' — no mark. This is the severity pass A round 3 applied to the single word 'a name'; here four separate terms are missing."
+      },
+      "C3": {
+        "pass": false,
+        "note": "At 900px a layman sees a brick rectangle hanging in the air, four small leaf or lip shapes near a horizon line, and three stick people standing in a row. The fragments do not read as shell — they read as leaves, petals or closed eyes. At 200px the three heads and their hair merge into a single dark band and the fragments reduce to specks. Nothing in either read says a fall happened."
+      },
+      "C4": {
+        "pass": true,
+        "note": "No stock icon. The brick bond is drawn with real courses rather than a generic hatch."
+      },
+      "C5": {
+        "pass": true,
+        "note": "No accent (accent=False, no ACCENT in source)."
+      },
+      "C6": {
+        "pass": false,
+        "note": "Nothing in this drawing stands on its floor. The ground line is at y=318. The wall's base is y=260 — it hovers 58 units in the air, which is the most conspicuous fault in the frame at 900px. All three figures' legs end at y=300, floating 18 units. Three of the four fragments (bottoms at y~298, 306, 302) float as well. The fourth, at (250,316), STRADDLES the ground line — its body spans y 300 to 326 across a line at y=318, so it sits half above and half below the floor."
+      },
+      "verdict": "redraw",
+      "fix": "Five edits. (1) Sit the wall on the ground: move the wall box from y=150 to y=208 (height 110, base y=318) and shift its courses by +58. A wall floating in the sky is the first thing the eye catches. (2) Drop all three figures 18 units so legs end at y=318, and drop the floating fragments to rest on the line (bottoms at y=318, none crossing it). (3) Make it a queue: put the three figures in single file running away to the right at x=356, 410, 468 with each one 6 units smaller than the last, all turned toward the wall, and give the nearest one a raised arm holding something — a bucket outline at (330,250) or a trowel — so 'helpers' has a mark. (4) Mark 'already finished': an unused pile of the same tools stacked behind the queue, or the nearest helper's arms dropped while the two behind still hold theirs. (5) Repoint `figure=` at 'Humpty Dumpty' (kb/10 line 306) rather than the Part IV correction row."
+    },
+    {
+      "name": "icarus",
+      "file": "doodles/figures.py:305",
+      "figure": "Icarus",
+      "depicts": "The wings worked. That was the problem.",
+      "accent": false,
+      "C1": {
+        "pass": false,
+        "note": "The figure's meaning is that success caused the failure. Causation needs the two to touch and nothing in this frame does. The sun's lowest ray ends at y=150 and the figure's wings top out around y=210 — a 60-unit gap of empty paper. The wings are intact, spread and symmetrical; no wax runs, nothing is coming apart, nothing is descending. The page asserts 'a sad winged person is in the air below a sun', which is an inventory of Icarus's props, not his point."
+      },
+      "C2": {
+        "pass": false,
+        "note": "'That was the problem' has no mark. The only candidate is three small hooks `q10 12 -4 22` at (186,290), (212,254) and (96,300) — presumably shed feathers — and they are 10x22 unit comma shapes with no trail, no fall line, no orientation relative to gravity and no connection to either wing. One of them sits at (96,300), below and OUTSIDE the left wing entirely. At both sizes they read as apostrophes or parentheses scattered round the figure, not as anything leaving the wings."
+      },
+      "C3": {
+        "pass": false,
+        "note": "At 900px a layman reads an angel or a fairy: a sad stick figure with two symmetrical leaf-shaped wings, floating, under a cartoon sun, with some punctuation marks around it. At 200px the hooks vanish entirely and the read is simply 'winged person, sun'. Nothing suggests danger, altitude, or that the wings are failing."
+      },
+      "C4": {
+        "pass": false,
+        "note": "The sun is the stock icon, drawn exactly as the weather-app glyph: `<circle r=40/>` plus eight evenly spaced radial ticks at pi/4 intervals. Nothing happens to it — no heat shimmer, no melting, no face, no proximity. This is the 'generic funnel with nothing happening to it' case verbatim, and it is also the radiating-lines habit the kb/12 cost table already records ('Use the lightbulb for eureka / Drew radiating lines')."
+      },
+      "C5": {
+        "pass": true,
+        "note": "No accent (accent=False, no ACCENT in source)."
+      },
+      "C6": {
+        "pass": false,
+        "note": "(a) The sad mouth straddles the chin. `_head(140, 214, 20, 'sad')` draws the mouth as `M127 232 q13 -11 26 0`, spanning x 127-153 at y=232, where the r=20 head circle's half-width is only sqrt(400-324) = 8.7 — so both mouth ends sit 4.3 units outside the head outline before the WOBBLE=4.5 displacement, and at 900px the mouth visibly pierces the chin on both sides. (b) All three feather hooks terminate in mid-air attached to nothing. (c) The figure has no arms at all; the wings spring straight off the torso at y=244, which is what makes them read as a cape."
+      },
+      "verdict": "redraw",
+      "fix": "Four edits. (1) Delete the eight radial ticks. Replace the stock sun with a plain heavy circle at (236,80) and three horizontal heat-shimmer waves between it and the wings at y=150, 166, 182 — the shimmer is what connects sun to wing and the ticks are what makes it a weather icon. (2) Close the gap: raise the figure so the right wingtip at (218,238) reaches y=170, inside the shimmer. Causation needs contact. (3) Make the wings fail asymmetrically — this is the one mark that would carry the whole figure. Leave the left wing whole and break the right one: shorten its upper arc by 30 units and splay four feathers off its trailing edge at (200,250), (208,276), (214,302), (218,330) in a straight falling column under it, so they read as shed, not scattered. (4) Pull the sad mouth to x 132-148 so it stays inside the chin."
+    },
+    {
+      "name": "procrustes",
+      "file": "doodles/figures.py:385",
+      "figure": "Procrustes' bed",
+      "depicts": "The bed is correct. The guest is adjusted to fit it.",
+      "accent": false,
+      "C1": {
+        "pass": false,
+        "note": "MEASURED, and the geometry contradicts the figure. The bed frame runs x=90 to x=390, 300 units. The guest runs from the head circle's left edge at x=126 to the feet at x=376, 250 units. The guest is 50 units SHORTER than the bed and lies entirely within it — there is no overhang anywhere. Procrustes only works if the guest does not fit. As drawn, nothing needs adjusting, and the dashed cut line at x=352 sits 24 units INBOARD of the feet, so the saw would be amputating a guest who already fits with room to spare. The drawing argues the opposite of its own sentence."
+      },
+      "C2": {
+        "pass": false,
+        "note": "'The guest is ADJUSTED to fit it' names a mismatch and a correction; the artwork contains neither. There is no overhang to remove, no stretch, no rack, no severed part, no before state. The saw at (372-412, 104) is 36 units above the bed's right post and touches nothing. 'The bed is correct' is the only clause with a mark, and that mark is just a bed."
+      },
+      "C3": {
+        "pass": false,
+        "note": "At 900px the guest does not read as a person. The body is one horizontal stroke from (166,178) to (352,178) terminating in `M352 178 L376 166 M352 178 L376 190` — two strokes converging to a point at the left — which is an ARROWHEAD, and a long line with an arrowhead plus a dashed vertical at x=352 reads as an engineering DIMENSION LINE against a datum. The saw reads as a comb or a rake floating in the corner; at 200px it is an unreadable scribble. A layman sees a bench, a ball, a measurement arrow and a comb."
+      },
+      "C4": {
+        "pass": true,
+        "note": "No stock icon reached for."
+      },
+      "C5": {
+        "pass": true,
+        "note": "No accent (accent=False, no ACCENT in source)."
+      },
+      "C6": {
+        "pass": false,
+        "note": "(a) The guest floats. The body line is at y=178 while the mattress top is y=190 — the guest lies 12 units above the bed, visible as a clear paper gap at 900px, and only the head circle (bottom y=188) comes near it. (b) The dashed mark `M352 132 L352 232` crosses both bed edges and overshoots the mattress bottom (y=214) by 18 units, straddling the frame rather than stopping on it. (c) Both bed legs terminate in mid-air at y=268 with no ground line anywhere in a viewBox that runs to y=316. (d) The saw is a free-floating object with no hand, no arm and no owner."
+      },
+      "verdict": "redraw",
+      "fix": "Four edits, the first of which is the whole drawing. (1) Make the guest too long. Extend the body line to x=448 and move the feet V to (448,178)-(472,166)/(472,190), so 58 units of guest hang past the bed's right post at x=390. The overhang IS the figure; without it there is nothing to argue. (2) Move the dashed cut line to x=390, flush with the post, so it reads as 'everything past the frame comes off' and not as an arbitrary amputation 24 units inside the body. Clip it to y 160-200 so it stops on the frame instead of overshooting it. (3) Put the saw in a hand: add a `_head(470, 90, 18, 'flat')` with one arm down to a saw held at (420,130) angled onto the overhang, so somebody is doing this. (4) Lower the body line to y=186 so the guest rests on the mattress, turn the feet V around so it opens away from the body (`M448 178 L424 166 M448 178 L424 190` is an arrowhead; `M448 166 L448 190` with two short toe ticks is a pair of feet), and add a ground line at y=272 with both bed legs landing on it."
+    },
+    {
+      "name": "rumpelstiltskin_named",
+      "file": "doodles/tales.py:124",
+      "figure": "Rumpelstiltskin",
+      "depicts": "A figure that cannot be argued with until the word is written down, and shrinks once it is.",
+      "accent": true,
+      "C1": {
+        "pass": true,
+        "note": "This is one of only three in the 17 that argues rather than illustrates. Two panels, same figure, divider between: the right-hand imp is at scale 0.58 and carries a word the left one does not. The reader does the work of spotting what moved. Strictly it is not the pure delta — TWO marks change, the word and the size — but the second is the consequence of the first, which is the claim, so the device holds."
+      },
+      "C2": {
+        "pass": false,
+        "note": "'the WORD is written down' — what is written is 'NAME', which is the category, not a name. The drawing labels the act instead of performing it. Compare the benchmark, which writes 'CRACK' — the actual name of the actual thing in frame. Also 'cannot be ARGUED with' has no mark in the left panel: the imp stands alone with nothing to be unarguable against — no second party, no scale comparison, no refusal. Only the shrink is delivered."
+      },
+      "C3": {
+        "pass": false,
+        "note": "The right-hand imp does not read as a figure at all. At 900px, zoomed, its head is a congested black knot: `_head`'s eye dots are hard-coded at r=3.5 with x offsets of +/-10 and its mouth at `M{x-13} {y+15} L{x+13} {y+15}` regardless of head radius, so on a r=12 head the two eyes nearly fill the circle and the mouth is 26 units wide on a 24-unit head and sits 3 units BELOW the chin. Add the arms at y=191 — also inside the circle, since the head spans 174 to 198 — and the result is a ring with a black blob in it and two horizontal bars under it. It reads as a key, an ankh, or a face in a muzzle. The same arms-inside-the-head fault applies to the LEFT imp: its arms are at y=174 and its head spans 138 to 182, so both arms leave the figure from inside the face and fuse with the flat mouth at y=175 into one bar across the chin — clearly visible at 900px."
+      },
+      "C4": {
+        "pass": true,
+        "note": "No stock icon."
+      },
+      "C5": {
+        "pass": false,
+        "note": "Two separate failures, measured off the 900px render. (a) The red stroke `M372 148 L410 178` annotates nothing. I sampled every accent pixel and every ink pixel: the closest approach between red and black is 3.2 image px — about 1.7 viewBox units — and it occurs at the TIP of the third hair tuft (which ends at 388,162). The red line otherwise runs through empty paper and terminates at (410,178), 28 units clear of the head's right edge at x=382. Red grazing one hair tip at its extremity and ending in blank space is the 'red floating near something' case, not red landing on the mark it judges. (b) Worse, what it does land on, it reads as cancelling. A heavy red diagonal bar struck across a figure's head is this deck's own X-through-the-discarded-one convention. On a drawing whose whole claim is that naming SOLVES the thing, the accent says 'crossed out'. The mark means one thing here and the opposite three slides later, which the mark-consistency rule names as a defect even when each reading is fine alone. The benchmark's `naming` block does this correctly: a red shaft PLUS a two-stroke arrowhead that lands on the crack. Here there is no arrowhead at all, so the red is a slash, not a pointer."
+      },
+      "C6": {
+        "pass": false,
+        "note": "(a) Both figures' arms originate inside the head circle (left: arms at y=174, head 138-182; right: arms at y=191, head 174-198), producing the fused bar-through-the-face described in C3. (b) The right imp's mouth is drawn 3 units below its own chin and 2 units wider than its head's diameter. (c) The floor does not coincide: both figures' legs end at y=262 while the ground line is at y=280 — everybody hovers 18 units. (d) `_head`'s eye radius, eye offset, mouth span and hair offsets are all absolute constants, so calling it at r=12 is outside the range it works at; the `scale` parameter scales the body and not the head."
+      },
+      "verdict": "redraw",
+      "fix": "Five edits; the device is right, the execution is not. (1) Make the red an arrow that lands: run it `M424 150 L392 174` ending ON the head outline (head centre 370,186 r=12, so the rim at that bearing is about 379,177), and add the benchmark's two-stroke head `M386 166 L390 178 L400 172` in ACCENT. Nothing red may extend past the mark it points at. (2) Angle it so it does not cross the head — come in from the upper right at a shallow angle and stop at the rim; a bar THROUGH the head is the discard convention. (3) Replace the word 'NAME' with an actual name — the benchmark writes the thing's name, not the word 'name'. 'RUMPELSTILTSKIN' in 16pt, or the deck's own problem word, does the job 'NAME' cannot. (4) Fix the head at small scale: pass eye radius, eye offset and mouth span through the scale factor, or simply draw the right imp at r=16 minimum. (5) Raise the arms out of the face — set them at `220 - int(60*scale) + r + 12` instead of `214 - int(40*scale)` so they leave the torso, and drop both figures 18 units so the feet land on y=280."
+    },
+    {
+      "name": "sisyphus",
+      "file": "doodles/figures.py:551",
+      "figure": "Sisyphus",
+      "depicts": "The slope is the job. There is no top.",
+      "accent": false,
+      "C1": {
+        "pass": false,
+        "note": "'There is no top' is contradicted by the artwork. The slope is `M50 300 L360 90` inside a viewBox of '13 60 385 276', whose top-right corner is (398,60): the line stops 38 units short of the right edge and 30 units short of the top, so it has a visible, drawn terminus with clear paper beyond it. A slope that ends in frame says there IS a top, and it is right there. The one claim the sentence makes is the one the geometry denies."
+      },
+      "C2": {
+        "pass": false,
+        "note": "'The slope is the job' requires the figure to be working against the slope, and the figure is not on the slope — it is impaled by it (see C6). There is also no repetition mark of any kind: no second rock, no track, no return arc, nothing saying this happens again. The dashed `M240 128 q40 -14 58 -28` floats detached in the upper right touching nothing and reads as a stray swoosh; whatever it is for, it names nothing in the sentence."
+      },
+      "C3": {
+        "pass": false,
+        "note": "At 900px a layman sees a long diagonal line that passes straight THROUGH a circle and straight THROUGH a stick figure's face, with the figure's body hanging below the line and its head above it. The first read is that the drawing is broken. At 200px it is a scribble with a ball in it. Nobody reads 'a man pushing a boulder uphill' from this, because nothing is on top of anything."
+      },
+      "C4": {
+        "pass": true,
+        "note": "No stock icon."
+      },
+      "C5": {
+        "pass": true,
+        "note": "No accent (accent=False, no ACCENT in source)."
+      },
+      "C6": {
+        "pass": false,
+        "note": "The ground passes through both bodies, measured. The slope has gradient -210/310 = -0.677 from (50,300). At the rock's centre x=222 it is at y=183.5; the rock is `<circle cx=222 cy=176 r=46/>`, so the line crosses 7.5 units below centre and BISECTS the rock. At the head's centre x=158 it is at y=226.9; the head is r=22 at cy=214, spanning y 192-236, so the line cuts through the lower face. Both are unmistakable at 900px. Separately: both arms (`L192 214` and `L190 232`) terminate inside the rock circle with nothing to push against; the two feet end at (114,314) and (170,320) — different heights, in mid-air, with no ground line anywhere; and those feet sit 13 and 101 units BELOW the slope line respectively, so the figure straddles its own ground."
+      },
+      "verdict": "redraw",
+      "fix": "Three edits. (1) Put the rock and the man ON the slope, not through it. For a line of gradient -0.677 through (50,300), the surface at x=222 is y=183.5, so the rock's centre must be at (222, 183.5 - 46*cos(theta)) with theta=34.1 degrees — about (196,145) with its tangent on the line — and the figure's feet must both land on the slope: at x=114 the surface is y=256.6, at x=138 it is y=240.4, so place the feet at those exact points rather than at a flat y. (2) Delete the top. Run the slope off the frame: `M20 320 L404 54` so both ends leave the viewBox and no terminus is visible. That single change is what 'there is no top' means. (3) Delete the floating dashed arc at (240,128) and replace it with the repetition the figure needs: a faint second rock, half size, at the bottom of the slope near (80,286), so the reader sees that this has already happened once."
+    },
+    {
+      "name": "sleeping_beauty_spindle",
+      "file": "doodles/tales.py:183",
+      "figure": "Sleeping Beauty's spindle",
+      "depicts": "Every spindle in the kingdom destroyed, and the one nobody found.",
+      "accent": true,
+      "C1": {
+        "pass": true,
+        "note": "It argues. The grid is the delta's cousin — not two frames but eight identical ones with exactly one mark missing from one of them, which is the same mechanism: the reader does the work of spotting what did not move. 'Coverage that is complete except where it is not' is carried entirely by the composition, and the drawing would still say it with the caption removed. Of the 17 this is the cleanest argument on the page."
+      },
+      "C2": {
+        "pass": true,
+        "note": "Counted. `not (r == 1 and c == 3)` over r in range(2), c in range(4) gives 8 spindles, 7 crossed and 1 clean, at (324,236). 'Every... destroyed' = 7 Xs; 'the one nobody found' = the single uncrossed one. The numbers in the sentence and the numbers on the page agree. One tension worth recording but not failing: the uncrossed spindle is the one thing on the page wearing a bright red ring, which is literally finding it — defensible only because red in this deck is the author's annotation layer, not a character's action."
+      },
+      "C3": {
+        "pass": true,
+        "note": "At 900px and at 200px a layman reads 'eight of a thing, seven struck out, one circled in red' without needing the tale at all, and that read is the point. What they will NOT read is what the objects are — a shaft through a small ellipse reads as a plumb bob or a key, and once the X is over it the composite reads as an asterisk. That costs the tale, not the argument, so it passes, but it is the one place this drawing is thin."
+      },
+      "C4": {
+        "pass": true,
+        "note": "No stock icon. The crossed spindles come close to reading as asterisks (see C3) but nothing generic was reached for."
+      },
+      "C5": {
+        "pass": true,
+        "note": "Clean, and the only clean accent of the three accented drawings in this half. The ring is `<ellipse cx=324 cy=266 rx=40 ry=52 stroke=ACCENT/>` and the spindle it marks spans x 309-339, y 236-290, centre (324,263) — so the ring is concentric on its target to within 3 units and encloses it on all sides with 22-28 units of clearance. 'A ring round the chosen one' is the named convention in kb/12, red draws no substance anywhere in the drawing, and the ring touches nothing else."
+      },
+      "C6": {
+        "pass": true,
+        "note": "Nothing floats, because nothing needs a floor — this is an inventory grid, not a scene, so the absence of a ground line is correct rather than a fault. The X strokes run y-4 to y+58 against a shaft of y to y+54, overshooting 4 units at each end, which reads as a deliberate strike-through rather than a miss. No crossed paths close into a bowtie, no strand ends in mid-air, and the X crossing the whorl ellipse is intended. Grid spacing (78 across, 86 down) leaves clear paper between every cell."
+      },
+      "verdict": "keep",
+      "fix": ""
+    },
+    {
+      "name": "three_little_pigs_under_load",
+      "file": "doodles/tales.py:96",
+      "figure": "The three little pigs",
+      "depicts": "Three houses of the same shape in straw, sticks and brick. Only the wind tells them apart.",
+      "accent": false,
+      "C1": {
+        "pass": true,
+        "note": "It argues, and it uses the right device. The three outlines are generated from one expression with identical numbers (`M{x} 280 L{x} 196 L{x+44} 162 L{x+88} 196 L{x+88} 280 Z`), so the silhouette is provably constant and only the fill varies — the delta, three ways. The claim 'before the load, all three are a house' is carried by the construction itself rather than asserted in the caption. Verified: the three house paths are byte-identical apart from the x offset."
+      },
+      "C2": {
+        "pass": false,
+        "note": "'Only the WIND tells them apart' is not delivered. Two dashed arcs blow at house 1 only, from x=20 to x=112; houses 2 and 3 at x=212 and x=354 get no wind at all, so the wind cannot be telling anything apart — it is only reaching one of the three. And nothing happens to any house: no straw lifting, no lean, no gap opening, no collapse. The sentence names the discriminating force and then draws it having no effect, which leaves the page asserting only 'three houses and some wind exist'."
+      },
+      "C3": {
+        "pass": true,
+        "note": "At 900px a layman reads three same-shaped houses with different wall treatments — slanted hatch, vertical bars, brick courses — and some wind. That is the right read and it does not need the tale. At 200px it is thinner than it should be: the straw hatch (stroke-width 2, opacity 0.55, slanted about 7 degrees) and the stick hatch (stroke-width 3, opacity 0.7, vertical) collapse into each other, so what survives the downscale is 'two hatched houses and one brick one'. The materials are also distinguished partly by INK WEIGHT rather than by pattern, which at feed size reads as the third house being drawn more boldly, not as it being made of something different."
+      },
+      "C4": {
+        "pass": true,
+        "note": "No stock icon. The brick bond is drawn with staggered courses rather than a generic hatch fill."
+      },
+      "C5": {
+        "pass": true,
+        "note": "No accent (accent=False, no ACCENT in source)."
+      },
+      "C6": {
+        "pass": false,
+        "note": "(a) All three houses float. Their base line is y=280 and the ground line is `M20 290 L470 290` — a 10-unit gap under every house, visible at 900px as clear paper between each wall foot and the floor. (b) The lower wind arc terminates inside house 1. It runs `M20 172 q46 -12 92 0`, ending at (112,172); house 1's left roof slope at x=112 is at y=163.5, so the arc's end sits 8.5 units below the roof line and therefore inside the building's outline. At 900px it reads as a hook snagged on the roof apex, or as a chimney."
+      },
+      "verdict": "redraw",
+      "fix": "The cheapest fix in this half — three numbers and one addition. (1) Drop the ground line from y=290 to y=280, or raise all three houses by 10, so the walls stand on the floor. (2) End the wind arcs clear of the building: change the second arc to `M20 172 q40 -12 80 0` so it stops at x=100, 14 units left of house 1's wall, and nothing crosses the roof line. (3) Deliver the wind. Give it the one mark the sentence promises: lift four straw strokes off house 1's roof and scatter them in the air above it at (120,140), (138,128), (156,136), (174,122), leaving its roof line short by the same amount. Houses 2 and 3 stay whole. That one change makes the wind the discriminator the caption says it is, and keeps the identical-outline device intact. (4) If 200px matters for this drawing, steepen the straw hatch from 7 degrees to about 25 so it cannot be confused with the vertical sticks, and set all three fills to the same opacity so the difference is pattern, not ink weight."
+    },
+    {
+      "name": "ugly_duckling_wrong_cohort",
+      "file": "doodles/tales.py:45",
+      "figure": "The ugly duckling",
+      "depicts": "A swan measured against a row of ducklings, and found short.",
+      "accent": true,
+      "C1": {
+        "pass": false,
+        "note": "MEASURED, and the drawing argues the inverse of its own caption. The red rule is at y=206. Every duckling's head circle is `cx={x+18} cy=232 r=15`, so the tallest duckling tops out at y=217 — 11 units BELOW the rule. The swan's neck runs up to about y=132 and its eye sits at (384,136) — 70 units ABOVE it. So the one bird that clears the bar is the swan, and the three that fall under it are the ducklings. The page says the swan exceeded the measure; the sentence says it was found short. Worse, the rule marks nothing: it is not the duckling standard (no duckling reaches it) and not the swan's height, so it is an arbitrary datum at a height only the swan's neck intersects."
+      },
+      "C2": {
+        "pass": false,
+        "note": "'found SHORT' is contradicted by the geometry above — the sentence's operative word has no mark and its opposite is drawn. 'Measured' also has no scorer, no scale, no tick values, no reject mark and no second reading; a bare dashed horizontal is a datum, not a measurement. Nothing names a cohort either: four birds in a row with no pen, no label, no heading."
+      },
+      "C3": {
+        "pass": false,
+        "note": "The swan has no head. The neck path `M424 224 q16 -72 -6 -92 q-20 -18 -34 4` terminates at (400,136) as a blunt open stroke; the eye dot floats at (384,136), 16 units away in blank paper; the beak `M372 134 L352 142 L370 150` floats a further 28 units left. Three disconnected marks with visible paper between them, clearly so at 900px. A layman reads the swan as a long hook with a stray less-than sign beside it, and at 200px the beak reads as a tick or a caret with no owner."
+      },
+      "C4": {
+        "pass": true,
+        "note": "No stock icon."
+      },
+      "C5": {
+        "pass": false,
+        "note": "Two failures. (a) Red crosses substance. The rule spans `M60 206 L470 206`, the full 410-unit width of the frame, and the swan's neck passes through y=206 at about x=427 — so the accent runs straight across a black structural mark instead of stopping at it. (b) It lands on nothing. The rule's two endpoints are in empty paper at x=60 and x=470, 36 units left of the first duckling and 34 right of the swan; it does not terminate on, touch, or bracket any of the four birds it is supposed to judge. This is the same class of finding as the pass A round that failed a red bracket sitting 11px clear of its subject, except here the red neither touches its subject nor stops."
+      },
+      "C6": {
+        "pass": false,
+        "note": "(a) Each duckling's head circle (r=15 at cy=232) overlaps its body ellipse (ry=22 at cy=262) with no paper knockout, so head and body cross and close a lens on all three — the same accidental bowtie as `chicken_licken`, and the fix already exists in `gordian_knot`. (b) Two different floors: duckling legs end at y=300 and swan legs at y=306 against a ground line at y=310, so the ducklings hover 10 units and the swan 4. (c) The swan's head is three detached marks, per C3."
+      },
+      "verdict": "redraw",
+      "fix": "Four edits, the first of which is the whole argument. (1) Decide which way the measure runs and draw it. If the caption stays as 'found short', the rule must be the DUCKLING standard and the swan must fail it in some respect a duckling passes — move the rule to y=217 so it touches the ducklings' crowns, and mark the swan with a red X on the duckling-shaped criterion it misses, not on the bird. If instead the point is the wrong-cohort error, change the depicts to 'A swan measured against a row of ducklings, on the ducklings' scale' and keep the swan over the line — but then the rule must stop at the swan, not pass through it. (2) Either way, end the red at x=446 and start it at x=70, inside the frame, and break it where it would cross the neck so no accent runs over black. (3) Give the swan a head: close the neck into a circle at (392,136) r=14, put the eye inside it at (386,132), and attach the beak to its left rim at (378,138) with no gap. (4) Put a paper-coloured under-stroke of each duckling's head circle beneath its body ellipse, and drop everything onto one floor at y=310."
+    }
+  ]
+}

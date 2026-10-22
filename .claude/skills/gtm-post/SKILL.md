@@ -88,6 +88,11 @@ examples in `kb/03-content-system.md` §2.
 
 ## 4b. Bylines go through the register first
 
+**Before the draft ships, run the `human-voice` skill.** The captions were
+flagged as high-AI on 2026-10-14 and `lint_draft.py` now blocks on it — the
+biggest tell is not vocabulary, it is how many lines in the post could be
+screenshotted on their own.
+
 Any supporting line, kicker or slide caption: run `byline` before writing it. The
 rule there is that a figure — an idiom, a fable, a named effect — beats a
 restatement, and `kb/10-figurative-register.md` is indexed by what you are trying

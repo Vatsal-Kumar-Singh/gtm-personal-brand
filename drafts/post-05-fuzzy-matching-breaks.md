@@ -3,6 +3,9 @@
 
 **Marathon check:** none · an engineering post about identity-resolution thresholds in a matching script. It touches no framework in the deck, and recording that is the point of the check.
 
+**Figure check:** none · kb/10 §6. The two-floors structure is already the
+shape of the argument and a figure would compete with it.
+
 **Why this and not the calendar's row 5.** Originally because post 4's caption
 promised *"next post is where this breaks"* — but that line was cut before
 publishing, so the promise no longer exists and the choice has to stand on its

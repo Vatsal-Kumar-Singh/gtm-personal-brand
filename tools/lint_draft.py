@@ -494,6 +494,62 @@ def marathon_check(path: str, text: str) -> list[Finding]:
     return [Finding("error", MARATHON_RULE, n, excerpt, p) for p in problems]
 
 
+
+def figure_check(path: str, text: str) -> list[Finding]:
+    """Every draft records which kb/10 figure it considered.
+
+    The byline skill says look for a figure before writing a plain sentence.
+    That was advice, so it got skipped. `none` is a legitimate answer — plain is
+    a real outcome — but it has to be written down, which makes skipping a
+    visible decision rather than an omission.
+    """
+    parts = path.replace("\\", "/").split("/")
+    if len(parts) < 2 or not parts[-2].startswith("draft") \
+            or not path.lower().endswith(".md"):
+        return []
+    if "**figure check:**" not in text.lower():
+        return [Finding("error", "kb/10 — figurative register", 1,
+                        parts[-1],
+                        "no `**Figure check:**` line. Name the kb/10 figure "
+                        "this post considered and whether it was used or "
+                        "rejected on fit, or `none · <why plain is right "
+                        "here>`.")]
+    line = next(l for l in text.splitlines() if "**Figure check:**" in l)
+    if len(line.split("**Figure check:**")[1].strip()) < 25:
+        return [Finding("error", "kb/10 — figurative register",
+                        text.splitlines().index(line) + 1, line.strip()[:70],
+                        "the figure check names nothing. Say which figure and "
+                        "why it was used or rejected.")]
+    return []
+
+
+def voice(path: str, text: str) -> list[Finding]:
+    """Does the shipped copy read like him, or like a language model?
+
+    Flagged by Vatsal 2026-10-14: the captions were scoring high on AI
+    detection and risk being suppressed. The thresholds live in
+    `tools/voice_check.py` and are measured against his own shipped post 3
+    caption, not chosen by taste. Run `voice_check.py --calibrate` to see the
+    numbers they came from.
+
+    An error, not a warning. A post that gets throttled was not published.
+    """
+    if "## FINAL" not in text:
+        return []
+    body = text.split("## FINAL", 1)[1].split("\n---", 1)[0]
+    body = body.split("\n", 1)[1] if "\n" in body else body
+    import pathlib as _pl
+    sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+    import voice_check
+    probs = voice_check.check(body)
+    return [Finding("error", "voice — reads machine-written", 0, prob,
+                    "Measured against his own post 3 caption, not chosen by "
+                    "taste. `python tools/voice_check.py --calibrate` shows "
+                    "the numbers. Contractions and one long winding sentence "
+                    "are the two cheapest fixes.")
+            for prob in probs]
+
+
 def main(argv: list[str]) -> int:
     rules, register = _load()
 
@@ -533,6 +589,8 @@ def main(argv: list[str]) -> int:
             return 0
         findings = lint(copy_of(path, text), rules, register, today)
         findings += marathon_check(path, text)
+        findings += figure_check(path, text)
+        findings += voice(path, text)
         if not any(f.severity == "error" for f in findings):
             return 0
         _report(findings, f"BLOCKED — {path} fails the register's rules:", sys.stderr)
@@ -555,8 +613,14 @@ def main(argv: list[str]) -> int:
             rc = 1
             continue
         raw = p.read_text(encoding="utf-8")
+        # voice() belongs on BOTH paths. It was wired into the hook branch
+        # only, so every CLI run reported clean while the gate sat there
+        # working perfectly and never being called. A gate reachable by one
+        # caller is a gate that passes for the other.
         rc |= _report(lint(copy_of(arg, raw), rules, register, today)
-                      + marathon_check(arg, raw), f"{arg}:", sys.stdout)
+                      + marathon_check(arg, raw)
+                      + figure_check(arg, raw)
+                      + voice(arg, raw), f"{arg}:", sys.stdout)
     return rc
 
 

@@ -340,10 +340,201 @@ def run_marathon() -> int:
     return bad
 
 
+def run_verdict() -> int:
+    """The independent verdict cannot be skipped or gone stale on.
+
+    A judge you choose to run is a recommendation. The property that makes it
+    construction is the fingerprint: a verdict is bound to the exact spec bytes
+    and slide PNGs it saw, so editing anything afterwards stops the old pass
+    counting. That is the only thing standing between "an agent looked once" and
+    "an agent looked at THIS".
+    """
+    import json as _j, shutil, subprocess as _s, sys as _y
+    R = pathlib.Path(__file__).resolve().parent.parent
+    spec = R / "content" / "post-07.yml"
+    if not spec.exists():
+        print("  SKIP  no post-07.yml to check the verdict gate against")
+        return 0
+    real = spec.read_text(encoding="utf-8")
+    jdir = R / "out" / "gauntlet" / "judge"
+    keep = jdir.exists() and list(jdir.glob("*.json"))
+    backup = {f: f.read_bytes() for f in (keep or [])}
+    tmp = R / "out" / "_verdict_check.json"
+    run = lambda: _s.run([_y.executable, "tools/design_gauntlet.py",
+                          "content/post-07.yml", "--judge-model", ""],
+                         capture_output=True, text=True, cwd=R)
+    rec = lambda: _s.run([_y.executable, "tools/design_gauntlet.py",
+                          "content/post-07.yml", "--record", str(tmp)],
+                         capture_output=True, cwd=R)
+    bad = 0
+    try:
+        shutil.rmtree(jdir, ignore_errors=True)
+        cases = []
+        cases.append(("an unjudged deck is not shippable", run().returncode == 1))
+        # Every DRAWN slide, derived — a hand-written list of one was fine when
+        # a single verdict covered the whole deck, and became unpassable the
+        # moment verdicts went per-slide.
+        import design_gauntlet as _dg
+        drawn = sorted(_dg.slide_fingerprints(spec))
+        # Every C-criterion answered: a bare {"verdict": "keep"} is exactly the
+        # rubber stamp the completeness gate exists to refuse, so the fixture
+        # has to look like a real verdict.
+        cs = {c.id: {"pass": True, "note": ""} for c in _dg.RUBRIC
+              if c.id.startswith("C")}
+        ok_v = {"creator_agent": "maker", "judge_agent": "critic",
+                "slides": [{"slide": n, "verdict": "keep", **cs} for n in drawn]}
+        tmp.write_text(_j.dumps(ok_v), encoding="utf-8"); rec()
+        cases.append(("a recorded passing verdict ships", run().returncode == 0))
+        tmp.write_text(_j.dumps({**ok_v, "judge_agent": "maker"}),
+                       encoding="utf-8"); rec()
+        r = run()
+        cases.append(("one entity that both made and judged is refused",
+                      r.returncode == 1 and "both created and judged" in r.stdout))
+        tmp.write_text(_j.dumps({"slides": ok_v["slides"]}),
+                       encoding="utf-8"); rec()
+        r = run()
+        cases.append(("a verdict naming no entities is refused",
+                      r.returncode == 1 and "does not name both" in r.stdout))
+        tmp.write_text(_j.dumps(ok_v), encoding="utf-8"); rec()
+        # Must mutate inside a SLIDE block: the fingerprint is per slide, so a
+        # top-level key like `act:` correctly does not invalidate anything.
+        m = re.search(r"\n    width: (\d+)", real)
+        spec.write_text(real[:m.start()]
+                        + "\n    width: " + str(int(m.group(1)) + 1)
+                        + real[m.end():], encoding="utf-8")
+        r = run()
+        cases.append(("editing the deck invalidates the verdict",
+                      r.returncode == 1 and "earlier versions" in r.stdout))
+        spec.write_text(real, encoding="utf-8")
+        tmp.write_text(_j.dumps({**ok_v,
+                                 "slides": [{**s, "verdict": "replace"}
+                                            if s["slide"] == drawn[0] else s
+                                            for s in ok_v["slides"]]}),
+                       encoding="utf-8")
+        rec()
+        r = run()
+        cases.append(("a rejecting verdict blocks the ship",
+                      r.returncode == 1 and "rejected" in r.stdout))
+        for name, ok in cases:
+            bad += not ok
+            print(f"  {'PASS' if ok else 'FAIL'}  {name}")
+    finally:
+        spec.write_text(real, encoding="utf-8")
+        tmp.unlink(missing_ok=True)
+        shutil.rmtree(jdir, ignore_errors=True)
+        for f, b in backup.items():
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(b)
+    return bad
+
+
+def run_construction() -> int:
+    """The three habits that were prose in an agent definition until now.
+
+    An agent can ignore a markdown file. These cannot be ignored: a deck with no
+    recorded design options does not render clean, a draft with no figure check
+    does not lint, and a verdict that answers no criterion is a rubber stamp and
+    is refused.
+    """
+    import re as _re, subprocess as _s, sys as _y
+    R = pathlib.Path(__file__).resolve().parent.parent
+    bad = 0
+
+    spec = R / "content" / "post-07.yml"
+    # Restore from a side file, not just from memory. A timeout kills the
+    # process mid-test, the `finally` never runs, and the repo is left holding
+    # a deliberately broken spec — which is how post-07 ended up shipping
+    # `chosen: Never offered`. Belt as well as braces.
+    keep = R / "out" / "_verify_backup_post-07.yml"
+    if keep.exists():
+        spec.write_text(keep.read_text(encoding="utf-8"), encoding="utf-8")
+        keep.unlink()
+    real = spec.read_text(encoding="utf-8")
+    keep.parent.mkdir(parents=True, exist_ok=True)
+    keep.write_text(real, encoding="utf-8")
+    gate = lambda: _s.run([_y.executable, "tools/design_gates.py",
+                           "content/post-07.yml"], capture_output=True,
+                          text=True, cwd=R).stdout
+    try:
+        spec.write_text(real.replace("chosen: Red-line split",
+                                     "chosen: Never offered"), encoding="utf-8")
+        ok = "not one of the treatments" in gate()
+        bad += not ok
+        print(f"  {'PASS' if ok else 'FAIL'}  a creative pick that was never "
+              f"offered is refused")
+        spec.write_text(_re.sub(r"\ntreatments:\n(?:  - .*\n)+", "\n", real),
+                        encoding="utf-8")
+        ok = "fewer than 3 design treatments" in gate()
+        bad += not ok
+        print(f"  {'PASS' if ok else 'FAIL'}  a deck with no recorded design "
+              f"options is refused")
+    finally:
+        spec.write_text(real, encoding="utf-8")
+        keep.unlink(missing_ok=True)
+
+    d = R / "drafts" / "post-07-same-ad-both-jobs.md"
+    draft = d.read_text(encoding="utf-8")
+    try:
+        d.write_text(draft.replace("**Figure check:**", "**Figure:**"),
+                     encoding="utf-8")
+        r = _s.run([_y.executable, "tools/lint_draft.py", str(d)],
+                   capture_output=True, text=True, cwd=R)
+        ok = "figurative register" in r.stdout
+        bad += not ok
+        print(f"  {'PASS' if ok else 'FAIL'}  a draft that never consulted the "
+              f"figurative register is refused")
+    finally:
+        d.write_text(draft, encoding="utf-8")
+    return bad
+
+
+def _lock():
+    """This suite EDITS content/post-07.yml in place and restores a snapshot.
+
+    Two runs at once therefore corrupt the spec: the second takes its snapshot
+    while the first has the file deliberately broken, then restores that. It is
+    how post-07 once ended up shipping `chosen: Never offered`, and it happened
+    again during the round-4 pass. "Do not run it concurrently" is a note in a
+    report nobody reads at the moment it matters, so the file enforces it.
+
+    A killed run leaves the lock behind, and a lock that blocks the suite for
+    ever is a worse failure than the one it prevents — so it goes stale.
+    """
+    import os, time
+    R = pathlib.Path(__file__).resolve().parent.parent
+    lk = R / "out" / "_verify_gates.lock"
+    lk.parent.mkdir(parents=True, exist_ok=True)
+    if lk.exists() and time.time() - lk.stat().st_mtime > 1800:
+        lk.unlink()                      # stale: a run was killed
+    try:
+        fd = os.open(lk, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        print(f"  REFUSED  another verify_gates run holds {lk.name}.\n"
+              f"           It rewrites content/post-07.yml; running two at "
+              f"once corrupts the spec.\n"
+              f"           Delete the lock only if you are sure no run is "
+              f"live.", file=sys.stderr)
+        return None
+    os.write(fd, str(os.getpid()).encode())
+    os.close(fd)
+    return lk
+
+
 def main() -> int:
+    lk = _lock()
+    if lk is None:
+        return 1
+    try:
+        return _run_all()
+    finally:
+        lk.unlink(missing_ok=True)
+
+
+def _run_all() -> int:
     bad = (run_cases() + run_drift() + run_series() + run_doodles()
-           + run_marathon())
-    total = len(CASES) + 3 + 4 + 5 + 5
+           + run_marathon() + run_verdict()
+           + run_construction())
+    total = len(CASES) + 3 + 4 + 5 + 4 + 5 + 6 + 3
     print(f"\n{total - bad}/{total} checks passed")
     if bad:
         print("\nA gate that does not fire is worse than no gate: it is a gate "

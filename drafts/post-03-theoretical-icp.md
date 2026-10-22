@@ -3,6 +3,9 @@
 
 **Marathon check:** icp · p45 · "A customer pays you. A best-fit customer pays, stays, uses, expands and refers." The post is the deck's TAM -> ICP -> Persona -> Trigger progression, and p44 is the harder line it must not soften: a friend saying they would use it is not evidence. Consistent.
 
+**Figure check:** a broken clock is right twice a day (kb/10 §2) · used on
+slide 2. Accidental correctness is exactly the claim about spray-and-pray.
+
 Ends on a teaser for post 4, placed **before** the question so the comment driver
 stays last.
 

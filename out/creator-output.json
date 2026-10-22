@@ -1,0 +1,40 @@
+{
+  "slides": [
+    {
+      "slide": 1,
+      "doodles": ["two_ads_one_shape"],
+      "width": 400,
+      "why": "The drawing is one card outline forking into two unlike outputs: a short line with a button on one, a longer line with a question mark on the other. Identical shape, different writing, and the writing decides which of the two jobs the ad is doing. The cover says the same jar carries a different sentence and that lead gen and demand creation are messages rather than channels; the fork is the beat the words leave out, because it shows that one ad can be either and that nothing but the sentence separates them. Kept over a jar drawing on purpose: two jars belong to slide 3, where the red ring means the buyer is choosing, and repeating jars here would cross the two meanings."
+    },
+    {
+      "slide": 2,
+      "doodles": ["arguing_over_channel"],
+      "width": 360,
+      "why": "Two people argue across a signpost while a large card covered in writing lies face up on the ground between their feet, the biggest object in the frame and the only one nobody is looking at. The slide says the two teams are arguing about where to buy the space and that the channel is not the variable. The signpost is that argument drawn; the ignored card is the answer the slide withholds until the next two pages, since a card with lines on it means the message throughout this deck. The copy names what is not the variable, the drawing names what is."
+    },
+    {
+      "slide": 3,
+      "doodles": ["already_choosing"],
+      "width": 340,
+      "why": "Two identical jars stand on a shelf, the right one circled in red, a hand going for it. The buyer is not deciding whether to buy, only which. That is precisely what lead-gen copy assumes, and the drawing supplies the half the slide leaves implicit: the two options are the same kind of thing, so the category question was settled before the ad was ever seen, which is why every word is free to go on offer, proof and urgency. The red ring lands on the jar it judges."
+    },
+    {
+      "slide": 4,
+      "doodles": ["same_crack_now_named"],
+      "width": 380,
+      "why": "Two panels of one floor. The same black crack runs jagged under the figure's feet and opens into a gap in both panels, drawn from identical numbers; what changes is that on the left the figure's sight line runs level and straight past it, and on the right that sight line has dropped into the gap with a red arrow striking the crack and the word CRACK written beside it. The slide claims demand copy assumes you have never named the problem, so every word goes on making the problem visible. The unchanged crack is the whole argument: it was there in panel one, nothing about it is different in panel two, so the only thing that arrived is the label - and a label is what naming is. Earlier drafts drew a leaking vessel, which says 'there is a problem', a word already sitting in the copy line above the drawing. Red draws no substance here, only the arrow and the word, so it keeps the annotating role it has on slides 3 and 10."
+    },
+    {
+      "slide": 9,
+      "doodles": ["one_row_for_two_ads"],
+      "width": 380,
+      "why": "Two message cards, the offer one on top and the problem one below, each with a solid arrow running into the same row of a report table. That row is ringed in red, and the only thing written in it is the button, which is the top card's own glyph. The slide says both campaigns did the work, the demand one has no reply to count, and the credit goes to whatever was clicked last. Two arrows landing in one row is the part the copy never states: that row was fed by both cards and credited to one, which is a lie rather than a gap. An earlier draft struck the demand route with a red X, but an X on a route says the route was cut, which is omission; the red now rings the row it judges instead of marking either route."
+    },
+    {
+      "slide": 10,
+      "doodles": ["sentence_lands_on_a_job"],
+      "width": 400,
+      "why": "An ad card carrying a short line and a button, one arrow leaving it and landing inside a box of tally marks, and below that a second box with a face in it that nothing points at. The heading is that the sentence picks the job, and the strap that the job picks the metric. Because the card's sentence is visibly an offer sentence, the arrow can name which job it went to instead of pointing at a blank, and the tally inside the box is that job's metric, which is how the drawing reaches the second half of the strap. Nothing is crossed out and neither box is marked better than the other: the face is simply the other job, the one this particular sentence did not assign itself. It is also no longer slide 1's fork with the contents deleted, since both boxes carry their own content and only one card is in the frame."
+    }
+  ]
+}

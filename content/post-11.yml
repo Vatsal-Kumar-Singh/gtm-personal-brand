@@ -1,0 +1,137 @@
+# Post 11 — carousel, six slides.
+#
+# The spine is one delta: the same panel on slides 1, 4 and 6, and the only
+# thing that ever changes is whether a hand is reaching into it. Both panel
+# drawings come out of one `_panel()` helper with a boolean, so the sameness
+# is by construction rather than by care.
+
+post: 11
+title: My first agent project shipped with no evals
+
+# Jacket colour comes from the Act, not from here — content/series.yml.
+# Act II opens here, forest green.
+act: 2
+
+length_waived: >-
+  Six slides, against the 8-12 gtm-post §6 asks for. Vatsal's call,
+  2026-10-14. The post is a confession with one reframe in it; six covers the
+  admission, the reframe and the cost without padding. Going to eight would
+  mean inventing beats the argument does not have, which is the failure the
+  slide-count rule exists to prevent.
+
+treatments:
+  - Missing instrument panel — a machine running with every dial blank
+  - Empty box on the checklist — every line ticked except evals
+  - Whoever last touched the prompt — the edit nobody saw
+  - Dusty DO NOT TOUCH — the thing nobody dares edit
+chosen: Missing instrument panel
+chosen_note: >-
+  Chosen by Vatsal on 2026-10-14. It is the only one of the four that argues
+  the post's hardest line — "it worked, that was the problem" — because a
+  gauge with a pivot and no needle is unmistakably an instrument that is
+  saying nothing. The DO NOT TOUCH idea was not wasted: it carries slide 5,
+  where it is the end state rather than the thesis.
+
+slides:
+  - kind: cover
+    title:
+      - It worked.
+      - That was the problem.
+    strap: My first agent project shipped with no evals.
+    doodles: [panel_no_needles]
+    widths: [620]
+    why: >-
+      A machine with its RUNNING lamp lit and three gauges that have tick
+      marks, a centre pivot and no needles. The cover says it worked and that
+      this was the problem. The drawing is the only place that contradiction
+      sits in one frame: the lamp says the thing is alive, and every
+      instrument on it is incapable of telling you whether it is right. The
+      pivot is doing the work — it is what a needle mounts on, so its presence
+      makes the missing needle legible instead of merely absent.
+
+  - kind: page
+    heading: Not light on tests.<br><u>None</u>.
+    lines:
+      - No set of cases it had to pass.
+      - No score.
+      - <i>Nothing that would have told me</i>
+      - <i>if a change made it worse.</i>
+    place: centre
+    doodle: no_evals
+    width: 300
+    why: >-
+      Shipped, with the box where the tests would have gone left empty. The
+      slide says there was no set of cases, no score, and nothing that would
+      have caught a regression. The empty box is the specific claim rather
+      than the general one: the work was not deferred or done badly, the place
+      it belonged was never filled in, which is why the slide says None rather
+      than light.
+
+  - kind: page
+    heading: 'Here is the part<br>nobody says: I <u>knew</u>'
+    lines:
+      - I was not ignorant of evals.
+      - I decided they could come later.
+      - <i>Later arrived with a backlog attached.</i>
+    place: centre
+    doodle: clock
+    width: 240
+    why: >-
+      Time spent, and usually too much of it. The slide's admission is that
+      the decision was not ignorance but deferral, and that later arrived
+      carrying a backlog. A clock is the only mark here that is about WHEN
+      rather than what — the failure on this slide is a scheduling decision,
+      not a technical one, and nothing else in the frame should suggest
+      otherwise.
+
+  - kind: page
+    heading: Not unmeasured.<br><u>Undefined</u>.
+    lines:
+      - An agent without evals is not an agent
+      - you have not measured yet.
+      - <i>It is an agent whose behaviour is now defined</i>
+      - <i>by whoever last touched the prompt.</i>
+    place: centre
+    doodle: panel_last_hand
+    width: 620
+    why: >-
+      The same panel, still with no needles, and one hand reaching in from
+      off-frame to turn a dial. The slide says the behaviour is now defined by
+      whoever last touched the prompt. Every line is shared with the cover by
+      construction, so across the deck the only mark that has changed is the
+      hand — and the instruments still say nothing about what it did. The edit
+      happened and nothing on the machine recorded it, which is the whole
+      argument.
+
+  - kind: page
+    heading: The cost is not<br>the <u>bug</u>
+    lines:
+      - You cannot change it with confidence.
+      - So you stop changing it.
+      - <i>A thing nobody dares edit is dead,</i>
+      - <i>whether or not it still runs.</i>
+    place: centre
+    doodle: do_not_touch_sign
+    width: 340
+    why: >-
+      A sign taped across the machine reading DO NOT TOUCH. The slide says you
+      stop changing it and that a thing nobody dares edit is dead whether or
+      not it still runs. The tape and the tilt are the argument: the sign was
+      stuck on afterwards by someone, it is not part of the machine, and that
+      is the moment the system stopped being maintained while continuing to
+      run.
+
+  - kind: cover
+    title:
+      - What did you ship
+      - without measuring?
+    strap: And are you still running it?
+    doodles: [panel_no_needles]
+    widths: [580]
+    why: >-
+      The same panel, hand withdrawn, lamp still lit. The end card asks what
+      the reader shipped without measuring and whether it is still running.
+      Returning to the untouched drawing is the device: the hand came and
+      went, the sign went up and came down, and the machine looks exactly as
+      it did on slide one — which is what makes the second question land
+      harder than the first.

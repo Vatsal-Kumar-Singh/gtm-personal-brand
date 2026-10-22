@@ -288,13 +288,13 @@ def _independence(judge_model: str, drafted_by: str) -> str:
     return "PARTIAL"   # INDEPENDENT needs a non-Claude family; not reachable here
 
 
-def judge(text: str, model: str, drafted_by: str) -> tuple[dict, str]:
-    """Grade the draft in a fresh CLI session. It sees the draft and the rubric
-    and nothing else — no generator reasoning, no gate findings. Anchoring the
-    judge on what the validator already found destroys the second opinion."""
-    rubric = "\n\n".join(f"{c.id}: {c.ask}\n    fails_when: {c.fails_when}"
-                         for c in RUBRIC)
-    prompt = JUDGE_PROMPT.format(rubric=rubric, draft=text)
+def run_judge(prompt: str, model: str, drafted_by: str,
+              rubric=None) -> tuple[dict, str]:
+    """Run one judging prompt through the CLI and parse what comes back.
+
+    Shared with `design_gauntlet`, which carried a verbatim copy of the
+    subprocess call, the auth-failure detection and the JSON extraction. Two
+    copies of "tell a failed login from an answer" is one copy too many."""
     cmd = ["claude", "-p", prompt]
     if model:
         cmd[1:1] = ["--model", model]
@@ -325,10 +325,20 @@ def judge(text: str, model: str, drafted_by: str) -> tuple[dict, str]:
         return {"error": f"bad JSON: {e}", "raw": r.stdout[:300]}, "UNJUDGED"
     # A judge that silently drops criteria looks like a better score. Say so.
     seen = {c.get("id") for c in parsed.get("criteria", [])}
-    missing = [c.id for c in RUBRIC if c.id not in seen]
+    missing = [c.id for c in (rubric or RUBRIC) if c.id not in seen]
     if missing:
         parsed["unscored"] = missing
     return parsed, _independence(model, drafted_by)
+
+
+def judge(text: str, model: str, drafted_by: str) -> tuple[dict, str]:
+    """Grade the draft in a fresh CLI session. It sees the draft and the rubric
+    and nothing else — no generator reasoning, no gate findings. Anchoring the
+    judge on what the validator already found destroys the second opinion."""
+    rubric = "\n\n".join(f"{c.id}: {c.ask}\n    fails_when: {c.fails_when}"
+                         for c in RUBRIC)
+    return run_judge(JUDGE_PROMPT.format(rubric=rubric, draft=text),
+                     model, drafted_by)
 
 
 def packet(it: Iteration) -> str:

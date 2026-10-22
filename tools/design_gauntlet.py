@@ -113,6 +113,66 @@ RUBRIC: list[Criterion] = [
               "'Notes on data enrichment' names the subject and withholds the "
               "claim."),
 
+    # --- doodle coherence -------------------------------------------------
+    # A separate pass, because the drawing choice is where this deck goes wrong
+    # most often and a deterministic gate can only check lexical overlap.
+    # design_gates.py constrains the CHOICE (top 3 of a ranking over the whole
+    # catalogue, or a written bridge). These judge whether the bridge holds.
+    Criterion("C1",
+              "The drawing depicts the slide's actual claim, not one adjacent "
+              "to it.",
+              "A slide about what lead-gen copy assumes, illustrated with a "
+              "price tag whose catalogue entry reads 'The data exists. Somebody "
+              "already sells it.' Adjacent, and about a different thing."),
+    Criterion("C2",
+              "A reader who has never seen the catalogue would read the drawing "
+              "the way the slide's `why:` says they will.",
+              "A bike shed standing for 'arguing about the wrong variable'. The "
+              "author knows the figure; the reader sees a shed."),
+    Criterion("C3",
+              "The `why:` gives a REASON, not a restatement of the slide with "
+              "the drawing's name appended.",
+              "'The funnel is here because this slide is about the funnel.'"),
+    Criterion("C4",
+              "Nothing in the drawing contradicts the slide.",
+              "A cold-email envelope on the cover of a post about advertising."),
+    Criterion("C5",
+              "The drawing carries something the words do not already say. If "
+              "the heading states it, the drawing is a duplicate.",
+              "A heading reading 'Two options' next to a drawing of two "
+              "options."),
+    Criterion("C6",
+              "A figure was looked for before a plain line was written. If the "
+              "slide's proposition has a semblance in kb/10 — metaphorical, "
+              "anecdotal, or a named effect of the same shape — it was "
+              "considered and either used or rejected on the fit, not skipped.",
+              "A slide about attribution shipped with an arrow between two "
+              "boxes, while 'Hansel and Gretel's breadcrumbs' sat in the "
+              "register saying exactly that."),
+    Criterion("C7",
+              "Where nothing in the catalogue fitted, a new drawing was made "
+              "rather than the nearest miss forced.",
+              "A price tag registered as 'The data exists. Somebody already "
+              "sells it.' used on a slide about what copy assumes, because it "
+              "ranked and nothing better did."),
+    Criterion("C8",
+              "Marks are consistent across the whole deck: red only ever "
+              "annotates and never draws substance, a card with lines always "
+              "means the message, and positional conventions hold.",
+              "A red S-curve inside a vessel drawing the liquid, in the same "
+              "ink that means 'the reviewer's mark' on every other slide."),
+    Criterion("C9",
+              "The registered `depicts` describes what is actually on the page.",
+              "A depicts claiming 'a ring drawn round the leak' when no ring "
+              "was drawn, and 'two people arguing' when one figure was."),
+    Criterion("C10",
+              "Covers and closing slides are held to the same standard as body "
+              "pages, including that nothing reads as endorsing one side of an "
+              "argument the post says has no wrong side.",
+              "A closing card that arrowed into the lead-gen box and crossed "
+              "out the demand box, on a post whose thesis is that neither job "
+              "is the wrong job."),
+
     # --- register ---------------------------------------------------------
     Criterion("D11",
               "The hand-drawn register is consistent. Nothing looks like it "
@@ -175,38 +235,96 @@ def judge(paths: list[pathlib.Path], copy: str, model: str,
 
 
 def _run(prompt: str, model: str, drafted_by: str) -> tuple[dict, str]:
-    import re
-    import subprocess
-    cmd = ["claude", "-p", prompt]
-    if model:
-        cmd[1:1] = ["--model", model]
-    try:
-        r = subprocess.run(cmd, capture_output=True, text=True,
-                           encoding="utf-8", errors="replace", timeout=600)
-    except FileNotFoundError:
-        return {"error": "claude CLI not found"}, "UNJUDGED"
-    except subprocess.TimeoutExpired:
-        return {"error": "judge timed out"}, "UNJUDGED"
-    blob = ((r.stdout or "") + "\n" + (r.stderr or "")).strip()
-    if re.search(r"failed to authenticate|oauth session expired|/login",
-                 blob, re.I):
-        return {"error": "the claude CLI login has expired — run `claude` and "
-                         "sign in, then re-run. No design was judged."}, "UNJUDGED"
-    if r.returncode != 0:
-        return {"error": f"claude CLI exited {r.returncode}: "
-                         f"{blob[:280] or '(no output)'}"}, "UNJUDGED"
-    m = re.search(r"\{.*\}", r.stdout or "", re.S)
-    if not m:
-        return {"error": "judge returned no JSON", "raw": blob[:300]}, "UNJUDGED"
-    try:
-        parsed = json.loads(m.group(0))
-    except json.JSONDecodeError as e:
-        return {"error": f"bad JSON: {e}", "raw": r.stdout[:300]}, "UNJUDGED"
-    seen = {c.get("id") for c in parsed.get("criteria", [])}
-    missing = [c.id for c in RUBRIC if c.id not in seen]
+    """The CLI call, its auth-failure detection and its JSON extraction all live
+    in `gauntlet.judge`. This used to be a verbatim copy of them."""
+    return G.run_judge(prompt, model, drafted_by, RUBRIC)
+
+
+# --- the independent verdict, required ------------------------------------
+# A judge you choose to run is a recommendation. This makes it construction:
+# the deck is UNJUDGED until a separate agent's verdict is on disk AND that
+# verdict is bound to the exact bytes it saw. Change one word of copy or one
+# line of a drawing and the fingerprint moves, so the old pass stops counting.
+# There is no flag to skip it.
+
+JUDGED = ROOT / "out" / "gauntlet" / "judge"
+
+
+def slide_fingerprints(spec_path: pathlib.Path) -> dict[int, str]:
+    """One fingerprint per drawn slide, not one for the deck.
+
+    A whole-deck hash meant every round re-judged every slide, including the
+    four that had already passed twice. Six rounds of that is most of the token
+    cost of this loop. A slide's verdict now carries forward until THAT slide's
+    drawing or claim changes, so a round judges only what moved.
+
+    The hash covers the rendered PNG (the drawing), the doodle names, and the
+    `why` (the claim). Change any of them and that slide needs re-judging;
+    change a neighbour and it does not.
+    """
+    import hashlib
+    import yaml as _y
+    spec = _y.safe_load(spec_path.read_text(encoding="utf-8"))
+    folder = (f"post{spec['post']:02d}"
+              if spec_path.stem == f"post-{spec['post']:02d}" else spec_path.stem)
+    out = {}
+    for i, s in enumerate(spec["slides"], 1):
+        names = ([s["doodle"]] if s.get("doodle") else list(s.get("doodles", [])))
+        if not names:
+            continue
+        h = hashlib.sha256()
+        # The slide's whole spec block, not just the doodle names and the why:
+        # hashing the PNG alone let a spec edit slip through until someone
+        # happened to re-render, so the verdict could outlive the claim it
+        # judged. The PNG still goes in, to catch a change in the drawing CODE
+        # that leaves the spec untouched.
+        h.update(_y.safe_dump(s, sort_keys=True).encode())
+        png = ROOT / "out" / folder / f"slide-{i:02d}.png"
+        if png.exists():
+            h.update(png.read_bytes())
+        out[i] = h.hexdigest()[:12]
+    return out
+
+
+def verdict_for(spec_path: pathlib.Path) -> tuple[dict | None, str]:
+    """Assemble a deck verdict from per-slide ones, carrying forward passes."""
+    fps = slide_fingerprints(spec_path)
+    d = JUDGED / spec_path.stem
+    slides, missing = [], []
+    for n, fp in sorted(fps.items()):
+        f = d / f"slide-{n:02d}-{fp}.json"
+        if f.exists():
+            slides.append(json.loads(f.read_text(encoding="utf-8")))
+        else:
+            missing.append(n)
     if missing:
-        parsed["unscored"] = missing
-    return parsed, G._independence(model, drafted_by)
+        stale = len(list(d.glob("slide-*.json"))) if d.exists() else 0
+        return None, (f"slide(s) {', '.join(map(str, missing))} have no current "
+                      f"verdict" + (f"; {stale} verdict(s) on file are for "
+                                    f"earlier versions" if stale else ""))
+    return ({"slides": slides,
+             "creator_agent": slides[0].get("creator_agent"),
+             "judge_agent": slides[0].get("judge_agent")},
+            ",".join(f"{n}:{fp}" for n, fp in sorted(fps.items())))
+
+
+def record_verdict(spec_path: pathlib.Path, src: pathlib.Path) -> str:
+    """Store each slide's verdict under that slide's own fingerprint."""
+    v = json.loads(src.read_text(encoding="utf-8"))
+    fps = slide_fingerprints(spec_path)
+    d = JUDGED / spec_path.stem
+    d.mkdir(parents=True, exist_ok=True)
+    n_written = 0
+    for s in v.get("slides", []):
+        n = s.get("slide")
+        if n not in fps:
+            continue
+        s = {**s, "creator_agent": v.get("creator_agent"),
+             "judge_agent": v.get("judge_agent")}
+        (d / f"slide-{n:02d}-{fps[n]}.json").write_text(
+            json.dumps(s, indent=2), encoding="utf-8")
+        n_written += 1
+    return f"{n_written} slide verdict(s) -> {d.relative_to(ROOT)}"
 
 
 def packet(it: G.Iteration, findings: list[D.Finding]) -> str:
@@ -251,10 +369,18 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--calibrate", action="store_true")
     ap.add_argument("--judge-model", default="haiku")
     ap.add_argument("--drafted-by", default="opus")
+    ap.add_argument("--record", metavar="JSON",
+                    help="store an independent judge verdict against "
+                         "this deck's current fingerprint")
     a = ap.parse_args(argv)
 
     if a.audit:
         print(G.audit())
+        return 0
+    if a.record:
+        src = pathlib.Path(a.spec if pathlib.Path(a.spec).is_absolute()
+                           else ROOT / a.spec)
+        print(f"  recorded {record_verdict(src, pathlib.Path(a.record))}")
         return 0
     if a.rank:
         its = G.load_all(a.rank)
@@ -322,9 +448,44 @@ def main(argv: list[str]) -> int:
     if err:
         print(f"\n  {len(err)} measured error(s). Not shippable.")
         return 1
-    print("\n  measured gates clean"
-          + (f", judge {it.judged_pass}/{it.judged_total} ({indep})"
-             if it.judged_total else ""))
+    # Measured-clean is NOT shippable. An independent agent has to have looked
+    # at these exact bytes. There is no flag to skip this.
+    v, note = verdict_for(src)
+    if v is None:
+        print(f"\n  measured gates clean, but UNJUDGED — {note}.")
+        print("  Run the doodle-coherence judge as a separate agent, then:")
+        print(f"    python tools/design_gauntlet.py {a.spec} --record <its.json>")
+        return 1
+    # Separate entities, checked. A verdict signed by whoever made the drawings
+    # is self-grading with extra steps, which is the whole failure this loop
+    # exists to prevent.
+    creator, judge_id = v.get("creator_agent"), v.get("judge_agent")
+    if not creator or not judge_id:
+        print(f"\n  measured gates clean, but the verdict does not name both "
+              f"entities (creator_agent={creator!r}, judge_agent={judge_id!r}). "
+              f"Not shippable.")
+        return 1
+    if creator == judge_id:
+        print(f"\n  measured gates clean, but {creator!r} both created and "
+              f"judged this deck. Not shippable.")
+        return 1
+    # A verdict that carries a bare "keep" is a rubber stamp. Every criterion
+    # has to have been answered, per slide, or the judge did not judge.
+    need = {c.id for c in RUBRIC if c.id.startswith("C")}
+    for s in v.get("slides", []):
+        missing = need - {k for k in s if k in need}
+        if missing:
+            print(f"\n  measured gates clean, but slide {s.get('slide')}'s "
+                  f"verdict answers no criterion {', '.join(sorted(missing))}. "
+                  f"A bare keep is a rubber stamp. Not shippable.")
+            return 1
+    bad = [s for s in v.get("slides", []) if s.get("verdict") == "replace"]
+    if bad:
+        print(f"\n  measured gates clean, but the independent judge rejected "
+              f"slide(s) {', '.join(str(s['slide']) for s in bad)}. Not shippable.")
+        return 1
+    print(f"\n  measured gates clean; independent judge passed all "
+          f"{len(v.get('slides', []))} drawn slide(s) at fingerprint {note}")
     return 0
 
 

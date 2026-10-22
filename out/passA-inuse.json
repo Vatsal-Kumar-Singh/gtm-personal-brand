@@ -1,0 +1,285 @@
+[
+  {
+    "name": "arguing_over_channel",
+    "depicts": "Two people arguing across a signpost while the thing they are arguing about lies on the ground between them.",
+    "tags": [
+      "scene",
+      "person",
+      "failure",
+      "diagram"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-07 s02: Two teams, one <u>argument</u>"
+    ]
+  },
+  {
+    "name": "ask_the_box",
+    "depicts": "A person trying to talk to an entity. It has no mouth.",
+    "tags": [
+      "scene",
+      "person",
+      "failure"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-04 s12: An LLC can't / take a meeting"
+    ]
+  },
+  {
+    "name": "chain",
+    "depicts": "Filing to entity to registry to a person.",
+    "tags": [
+      "diagram",
+      "signal"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-04 s09: Step 4 &mdash; <u>verify</u> who owns the entity"
+    ]
+  },
+  {
+    "name": "cross_out",
+    "depicts": "Tried it. Did not work.",
+    "tags": [
+      "marginalia",
+      "failure"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-04 s10: &ldquo;Likely owner&rdquo; isn't <u>owner</u>"
+    ]
+  },
+  {
+    "name": "duplicates",
+    "depicts": "The same operator, counted four times.",
+    "tags": [
+      "scene",
+      "person",
+      "failure"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-04 s06: Step 2 &mdash; the same operator, <u>four times</u"
+    ]
+  },
+  {
+    "name": "exclaim",
+    "depicts": "The bit that surprised me.",
+    "tags": [
+      "marginalia"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-04 s04: But the source is <u>public</u>"
+    ]
+  },
+  {
+    "name": "filing_full_of_people",
+    "depicts": "A public document whose lines of text are the people themselves.",
+    "tags": [
+      "scene",
+      "person",
+      "signal"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-04 s01: What public filing / is your ICP / already sitting"
+    ]
+  },
+  {
+    "name": "merge_cards",
+    "depicts": "Two spellings, one person \u2014 decided, not guessed.",
+    "tags": [
+      "diagram",
+      "signal"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-04 s07: So you resolve <u>identity</u>, not strings"
+    ]
+  },
+  {
+    "name": "nametag",
+    "depicts": "A badge that is probably right. Probably is the caveat.",
+    "tags": [
+      "object",
+      "data"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-04 s10: &ldquo;Likely owner&rdquo; isn't <u>owner</u>"
+    ]
+  },
+  {
+    "name": "one_row_for_two_ads",
+    "depicts": "Two message cards, one carrying a button and one a question mark, each with an arrow running into the same row of a report table. That row is ringed in red, and the only thing written in it is the button.",
+    "tags": [
+      "diagram",
+      "data",
+      "failure",
+      "signal"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-07 s09: Which is why your reporting <u>lies</u>"
+    ]
+  },
+  {
+    "name": "pdf_to_table",
+    "depicts": "Documents in, a structured table out.",
+    "tags": [
+      "diagram",
+      "signal"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-04 s05: Step 1 &mdash; <u>extract</u>"
+    ]
+  },
+  {
+    "name": "person_eureka",
+    "depicts": "The moment it lands.",
+    "tags": [
+      "person"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-07 s03: What lead-gen copy <u>assumes</u>"
+    ]
+  },
+  {
+    "name": "price_tag",
+    "depicts": "The data exists. Somebody already sells it.",
+    "tags": [
+      "object",
+      "data"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-04 s03: The data exists. Somebody <u>sells</u> it."
+    ]
+  },
+  {
+    "name": "question",
+    "depicts": "Nobody had asked this.",
+    "tags": [
+      "marginalia"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-04 s02: We needed franchise <u>operators</u>"
+    ]
+  },
+  {
+    "name": "receipt_free",
+    "depicts": "The same dataset, at no data spend.",
+    "tags": [
+      "object",
+      "data"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-04 s11: What it was <u>worth</u>"
+    ]
+  },
+  {
+    "name": "same_crack_now_named",
+    "depicts": "Two panels of the same floor. In both, a black crack runs jagged under the figure's feet and opens into a gap. On the left the figure's sight line runs level, straight past it; on the right the same sight line has dropped into the gap, and a red arrow and the word CRACK sit beside it. The crack is unchanged between the two panels.",
+    "tags": [
+      "diagram",
+      "scene",
+      "person",
+      "signal"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-07 s04: What demand copy <u>assumes</u>"
+    ]
+  },
+  {
+    "name": "sentence_lands_on_a_job",
+    "depicts": "An ad card carrying a short line and a button, with one arrow leaving it and landing inside a box of tally marks. Below that box is a second box with a face in it, which nothing points at.",
+    "tags": [
+      "diagram",
+      "signal"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-07 s10: The sentence / picks the job"
+    ]
+  },
+  {
+    "name": "stamp_public",
+    "depicts": "PUBLIC. That is the entire insight.",
+    "tags": [
+      "object",
+      "signal"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-04 s04: But the source is <u>public</u>"
+    ]
+  },
+  {
+    "name": "star",
+    "depicts": "Worth coming back to.",
+    "tags": [
+      "marginalia"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-04 s07: So you resolve <u>identity</u>, not strings"
+    ]
+  },
+  {
+    "name": "thin_catch",
+    "depicts": "A wide net and almost nothing in it.",
+    "tags": [
+      "scene",
+      "failure",
+      "data"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-04 s02: We needed franchise <u>operators</u>"
+    ]
+  },
+  {
+    "name": "tier_bins",
+    "depicts": "Sorted by size. Most of it does not qualify.",
+    "tags": [
+      "diagram",
+      "data"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-04 s08: Step 3 &mdash; <u>tier</u> them"
+    ]
+  },
+  {
+    "name": "two_ads_one_shape",
+    "depicts": "One ad, and the two jobs it can do. What is written on it decides which.",
+    "tags": [
+      "diagram",
+      "signal"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-07 s01: Same jar. / Different sentence."
+    ]
+  },
+  {
+    "name": "walds_bomber",
+    "depicts": "Where the returning planes were hit \u2014 and the two places they weren't.",
+    "tags": [
+      "diagram",
+      "data",
+      "failure"
+    ],
+    "figure": null,
+    "used_on": [
+      "post-06 s01: Armour where they <u>aren't</u> hit"
+    ]
+  }
+]

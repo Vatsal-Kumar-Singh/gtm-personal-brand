@@ -1,0 +1,81 @@
+{
+  "creator_agent": "adb4a9396c527bef1",
+  "judge_agent": "round6-judge",
+  "slides": [
+    {
+      "slide": 1,
+      "doodle": "two_ads_one_shape",
+      "verdict": "PASS",
+      "C1": "pass",
+      "C2": "pass",
+      "C3": "pass",
+      "C4": "pass",
+      "C5": "pass",
+      "notes": "Measured: source card x392-533/y985-1102 with three lines; top output x623-741 with one line plus a rounded button rect; bottom output x623-741 with two lines and a '?'. The two outputs are the same outline at the same width, so the only difference a reader can see is the writing - which is exactly the claim that the sentence, not the channel, is the variable. Offer card sits above problem card, matching slide 9. The 'why' phrase 'a longer line with a question mark on the other' undercounts the bottom card's two lines, but the registered depicts makes no line claim, so C4 is untouched."
+    },
+    {
+      "slide": 2,
+      "doodle": "arguing_over_channel",
+      "verdict": "PASS",
+      "C1": "pass",
+      "C2": "pass",
+      "C3": "pass",
+      "C4": "pass",
+      "C5": "pass",
+      "notes": "Two figures gesture at a two-bladed signpost (blades pointing opposite ways, x480-689); a tilted card with two written lines lies on the ground line at x520-690, its footprint the largest solid object in the frame, and the right figure's leg passes behind it. Both arms point up at the signpost, neither at the card. Card-with-lines reads as the message here exactly as on 1, 9 and 10. Copy names what is not the variable; the drawing names what is, which the words withhold."
+    },
+    {
+      "slide": 3,
+      "doodle": "already_choosing",
+      "verdict": "PASS",
+      "C1": "pass",
+      "C2": "pass",
+      "C3": "pass",
+      "C4": "pass",
+      "C5": "pass",
+      "notes": "Two jars of identical outline on one shelf line, right one inside a red ellipse, a crude two-pronged arm curving up from below the shelf toward the ringed jar. Zoomed 10x on the arm: it is legible as a reaching hand, not a stray squiggle. Red draws nothing - the ring is annotation on the jar it judges, same role as the ring on 9. The 'same kind of thing, already on the shelf' is the half the copy leaves implicit, so C5 holds."
+    },
+    {
+      "slide": 4,
+      "doodle": "same_crack_now_named",
+      "verdict": "PASS",
+      "C1": "pass",
+      "C2": "pass",
+      "C3": "pass",
+      "C4": "pass",
+      "C5": "pass",
+      "notes": "Re-verified numerically after the round-5 pass. Panel divider at x744. Masking both cracks (y1026-1076) and cross-correlating gives best alignment at a 2px offset with IoU 0.73 on 3px-wide strokes; per-row column extents agree within 1-2px down the whole crack (e.g. y1038 L(85,184) R(84,183); y1053 L(85,184) R(85,183); y1065 L(89,108) R(89,110)). The crack really is unchanged. Only three things differ: the sight line, level in panel one, drops into the gap in panel two; the mouth flips; and a red arrow plus the word CRACK arrive. Red annotates and draws no substance - the crack itself stays black. The red arrow is a pointer, not a flow arrow; the black/red split keeps it out of the flow-arrow grammar used on 1, 9 and 10. The drawing supplies the beat the copy omits: nothing about the problem changed, only the label."
+    },
+    {
+      "slide": 9,
+      "doodle": "one_row_for_two_ads",
+      "verdict": "PASS",
+      "C1": "pass",
+      "C2": "pass",
+      "C3": "pass",
+      "C4": "pass",
+      "C5": "pass",
+      "notes": "The round-5 defect is gone: no X anywhere, both routes solid and both arrowheaded. Table measured at x611-735 with rules at y929/955/981/1007/1031 and a column divider at x686 running only through the three body rows. Ringed row is y981-1007; red ellipse bbox y968-1019, x599-748, centred on that row. Upper arrow tip (606,979) and lower arrow tip (606,1009) sit on that row's top and bottom rules, 2-3px outside a 26px row and both inside the ellipse's vertical span - at render size they read as one convergence into the ringed band. Scanned every cell: the whole table is empty except the ringed row's left cell, which holds the button rect (x636-678, y984-1004), the top card's own glyph. Two feeds, one row, one glyph credited - a lie, not a gap, which is the thing the copy never states. No contradiction with 'the demand one has no reply to count': the '?' route arrives but leaves no mark in the row, which is that line drawn. Red rings the row it judges, same role as the ring on 3."
+    },
+    {
+      "slide": 10,
+      "doodle": "sentence_lands_on_a_job",
+      "verdict": "FAIL",
+      "C1": "fail",
+      "C2": "fail",
+      "C3": "pass",
+      "C4": "fail",
+      "C5": "fail",
+      "C1_note": "The strap is two clauses - 'The sentence picks the job. The job picks the metric.' - and only one job in the drawing is given a metric. Top box (x622-745, y900-991) holds a tally of five. Bottom box (x622-745, y1006-1096) holds a face: a circle with three hair spikes, two dot eyes and a smile. A face is not a metric, so the second clause is drawn for one job and left blank for the other. What is actually depicted is the adjacent claim 'an offer sentence produces countable replies, and there is another box over there' - not 'each job selects its own metric'.",
+      "C2_note": "A layman sees a card with a button and an arrow to a box scored five, next to an unconnected box holding a smiling person. The available reading is the ad-industry cliche 'numbers versus people' - clicks counted, the human ignored - or simply 'this one produced results, that one produced nothing'. Nothing on the page tells a first-time reader that a smiley face denotes the demand-creation job. The 'why' asks them to read 'the face is simply the other job'; no mark supports that step.",
+      "C4_note": "Three failures. (a) Glyph collision: the head drawn in the bottom box - circle, three hair spikes, two dot eyes, smile - is pixel-for-pixel the same head glyph used for the two arguing marketers on slide 2 and for the prospect on slide 4, where it means 'a person'. Here it is asked to mean 'the demand-creation job'. One mark, two meanings across slides. (b) Thesis: the post's critical constraint is that neither job may read as the wrong job, yet the top box is connected, labelled and carries a visible score of five while the bottom box is orphaned and carries no measurement at all. Not crossing it out is not enough - giving one branch a score and the other nothing is scoring them, and it reads as endorsing lead gen. (c) The registered depicts does not describe what is drawn: it says 'An ad card carrying a short line and a button' when the card carries TWO written lines (y969-973 and y989-994) above the button rect (x417-481, y1006-1035) - i.e. the problem card's line count wearing the offer card's button, off-pattern from the one-line-plus-button offer card on slides 1 and 9. It also says the arrow lands 'inside a box of tally marks' when the arrow tip stops at x618-620, against the box's left border at x621-624, never entering it. Supporting, not decisive: the right-hand stack sits in the same x column as slide 1's pair (622-745 vs 623-741), two boxes stacked with a card feeding them from the left, so at a flick-through the page still rhymes with slide 1's fork with the lower arrow removed - and a removed arrow says the lower branch did not fire, which is the same omission reading that sank the round-5 slide 9.",
+      "C5_note": "The copy already says 'The sentence picks the job. The job picks the metric.' The drawing is that sentence rendered once: offer sentence, arrow, count. It specifies an instance rather than supplying a beat the words leave out - compare slide 1 (the two outputs keep one outline), slide 4 (the crack is unchanged), slide 9 (one row for two feeds), each of which carries a structural fact absent from its copy. The one element that could have added something, the second box, is undecodable, so it adds nothing."
+    }
+  ],
+  "regressions": [
+    "Slide 10: the replacement drawing introduces the head glyph (circle, three hair spikes, dot eyes, smile) that slides 2 and 4 already use to mean 'a person', and repurposes it to mean 'the demand-creation job'. The rejected round-5 version contained no face, so this cross-slide collision is new damage created by the fix."
+  ],
+  "worst": 10,
+  "ruling_on_creator_uncertainty": "The inference holds; the glyph does not have to match literally. Button on the card to tally in the box is a single everyday step - an offer ad gets replies you count - and a drawing is allowed that. That is not why slide 10 fails. It fails on the other box. If the tally is 'this job's metric', the strap's pairing only composes when the second box holds the other job's metric - something readable as a measurement a demand job would use. A face is not a measurement, so the drawing reaches the metric clause for one job and abandons it for the other, and the face additionally collides with the person glyph on slides 2 and 4. Keep the tally; replace the face with the other job's metric, and keep the two boxes symmetrical in connection and in weight.",
+  "summary": "Slides 1, 2, 3, 4 and the redrawn 9 pass - slide 9's two routes now both arrive solid at the single ringed row whose only content is the top card's button - but slide 10 fails on four criteria: the smiley-face box is not a metric, repeats the person glyph from slides 2 and 4, and leaves one job scored five while the other is orphaned and unmeasured, which reads as endorsing lead gen."
+}

@@ -25,6 +25,15 @@ Drawing rules, so the set stays coherent as it grows:
     a notebook.
   * No fill except solid dots for eyes and a paper-coloured knockout where one
     shape must sit over another.
+  * THE DELTA DEVICE — the strongest thing in this catalogue so far. Draw the
+    same scene twice and change exactly one mark. The reader does the work of
+    spotting what moved, and what moved IS the argument. `same_crack_now_named`
+    is the worked example: identical crack in both panels, generated from one
+    helper so it is provably byte-identical, and the only difference is that
+    the second panel has a word next to it. Three single-frame attempts at that
+    slide failed, because one frame can only assert that a problem exists; the
+    delta between two frames is the noticing. Reach for this whenever the claim
+    is about a CHANGE IN ATTENTION rather than a change in the world.
   * Draw the joke, not the object. A filing cabinet is furniture; a filing
     cabinet with a name coming out of the drawer is a point.
   * The hand is applied for you. `svg()` wraps every drawing in a turbulence
@@ -79,17 +88,28 @@ class Doodle:
     # reach for a figure; without this link there was no way to get from the
     # figure it picked to a drawing of it.
     figure: str = ""
+    # What the FORM was checked against before it was drawn, and when.
+    #
+    # Rule set by Vatsal 2026-10-06 after the straw bundle was drawn twice from
+    # imagination and looked like neither straw nor a bundle: search the object
+    # (plus "doodle") and look at how it is actually drawn before drawing it.
+    # `tools/doodle_gates.py` refuses any drawing added after that date with
+    # this empty, so the search is a precondition rather than good advice. The
+    # 129 drawings that predate the rule are listed in tools/doodle_baseline.txt
+    # and are exempt; nothing new is.
+    ref: str = ""
 
     def __call__(self, w: int | None = None) -> str:
         return self.fn(w) if w else self.fn()
 
 
 def doodle(name: str, depicts: str, tags: tuple[str, ...] = (),
-           ratio: float = 1.0, accent: bool = False, figure: str = ""):
+           ratio: float = 1.0, accent: bool = False, figure: str = "",
+           ref: str = ""):
     """Register a drawing under a name."""
     def wrap(fn: Callable[..., str]) -> Doodle:
         d = Doodle(name=name, fn=fn, depicts=depicts, tags=tuple(tags),
-                   ratio=ratio, accent=accent, figure=figure)
+                   ratio=ratio, accent=accent, figure=figure, ref=ref)
         if name in _REGISTRY:
             raise ValueError(f"duplicate doodle name: {name!r}")
         _REGISTRY[name] = d
@@ -130,7 +150,22 @@ def svg(body: str, w: int, ratio: float, vb: str) -> str:
     _SEED = (_SEED + 1) % 97          # a different grain per drawing
     uid = f"hand{_SEED}"
     inner = f'<g filter="url(#{uid})">{body}</g>' if WOBBLE else body
-    return (f'<svg width="{w}" height="{int(w * ratio)}" viewBox="{vb}" '
+    # Height comes from the VIEWBOX, not from `ratio`. The artwork's own bounds
+    # are the only honest source for the element's aspect: when the two
+    # disagree the browser fits the viewBox inside the element and the
+    # difference is blank paper, which is how 67 of 120 drawings were
+    # letterboxing — `damocles` by 31%, `dead_end` by 40%.
+    #
+    # The first attempt at this fixed the @doodle decorator to match the
+    # viewBox and left every svg() call passing its old literal, which changed
+    # nothing on screen and only stopped the gate complaining. A gate that
+    # passes a broken drawing is worse than no gate, so the mismatch is now
+    # unrepresentable rather than merely checked: `ratio` no longer reaches the
+    # height at all.
+    _vb = vb.split()
+    _asp = (float(_vb[3]) / float(_vb[2])
+            if len(_vb) == 4 and float(_vb[2]) else ratio)
+    return (f'<svg width="{w}" height="{int(w * _asp)}" viewBox="{vb}" '
             f'fill="none" xmlns="http://www.w3.org/2000/svg" stroke="{INK}" '
             f'stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'
             f'{_hand(uid) if WOBBLE else ""}{inner}</svg>')
@@ -188,3 +223,4 @@ def tags() -> dict[str, int]:
 from . import catalogue  # noqa: E402,F401  (populates the registry)
 from . import figures  # noqa: E402,F401
 from . import machine  # noqa: E402,F401
+from . import tales  # noqa: E402,F401

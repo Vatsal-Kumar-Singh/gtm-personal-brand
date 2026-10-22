@@ -3,6 +3,9 @@
 
 **Marathon check:** motion · p75 · "Three answers that signal channel noise" — the deck lists "outbound isn't working for us" there as no clear test, rather than a verdict. This post is the opposite case and says so: the campaign WAS a clear test, run to completion, and it still failed. A stated difference, not a silent one.
 
+**Figure check:** none · the post is a measured failure with its own numbers.
+A figure would soften a result that should land flat.
+
 **1,462 characters. Hook 8 words, 57 characters. Zero em dashes.**
 
 ---

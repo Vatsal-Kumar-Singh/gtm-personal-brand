@@ -1,0 +1,334 @@
+{
+  "round": 4,
+  "pass": "A",
+  "benchmark": "same_crack_now_named",
+  "creator_agent": "creative-maker-passA",
+  "judge_agent": "creative-judge-r4-twocases",
+  "scope": "The rebuilt `person_eureka` and post-07 slide 3's rewritten `why:`; `filing_full_of_people`'s depicts-only correction; post-07 cover and slide 2 `why:` edits; the unrequested edits to `sentence_lands_on_a_job`'s depicts and post-07 slide 10's `why:`; and a ruling on the two advisories the creator declined on the closed `arguing_over_channel`. Slide 4 (`same_crack_now_named`) and slide 9 (`one_row_for_two_ads`) were not re-opened except where slide 3 shares a mark with them.",
+  "method": "Every changed drawing rendered standalone at 200px and 900px and looked at; post-07 re-rendered with render_diary.py and slides 1/3/4/9/10 looked at whole, then down-sampled to a 500px card (what LinkedIn actually serves) and the doodle region upscaled with NEAREST so the real pixels are what is judged, not an interpolation. SVG strings re-emitted and parsed for rects, paths, dasharray and <text>. Arm-reach, bulb clearance, card geometry and feed-scale doodle widths computed from the source numbers and checked against the render. tools/doodle_gates.py: clean, 119/119. tools/design_gates.py content/post-07.yml: 0 errors, 11 warnings. tools/design_gates.py content/post-04.yml: 0 errors, 19 warnings. render_diary.py content/post-07.yml: 10 slides, PDF written.",
+
+  "independence_note": "I did not draw any of this, I did not write round 3's verdict, and I am not bound by round 3's prescription. I graded the drawing against slide 3's copy and the scorecard, not against whether the creator followed instructions. Where I agree with round 3 I say so and why; the key question (does vertical stacking actually cure the time read?) I re-tested from the render rather than assuming the prescribed cure worked.",
+
+  "ruling_on_the_prescription": "Round 3's prescription was RIGHT, and for a reason round 3 did not state. It argued vertical stacking cures the time read because the deck already uses two rows for two cases. That is true but weak on its own — webcomics read vertical panels as time all day. The thing that actually does the work is the ORDER OF THE BULB. Round 3 put the lit bulb in the FIRST row, and a lit bulb is a state with no reverse: cartoon grammar has a beat for a bulb switching on and no beat at all for one going out. So a sequence read of this drawing has to invent an event that removes an idea, finds none, and falls back to the two-cases read. Round 3's own version (flat on the left, bulb on the right) handed the reader the canonical eureka beat in the canonical direction and was therefore unrecoverable. Had the prescription kept the bulb in the second position and merely stacked the rows, it would have produced exactly the wrong argument the brief warns about — 'he had the idea, then he walked away.' Two independent things had to change and both did. Two further marks the prescription did not ask for also help and I credit them: the card is byte-identical in both rows, so the one object that could have caused the bulb is held constant and the bulb still varies, which actively DISCONFIRMS 'the ad produced the want' rather than merely declining to assert it; and the lower figure exits the frame rather than standing in it, so it reads as a passer-by rather than a later moment of the same scene. The creator's one substitution — striding away instead of the prescribed `shrug` — is an improvement, not a deviation: a shrug is a reaction to the ad, which still couples the figure to it, while walking past is non-engagement, which is what the slide claims.",
+
+  "drawings": [
+    {
+      "name": "person_eureka",
+      "slide": 3,
+      "post": 7,
+      "C1": {
+        "pass": true,
+        "note": "The slide claims the copy ASSUMES the want already exists — that it inherits a converted reader and does nothing to anybody else. The drawing now argues exactly that, and argues it structurally: the ad is provably constant (two <rect> pairs identical but for the +262 row offset, verified by re-emitting the SVG) and the bulb is the variable. Same cause, two outcomes, therefore the cause is not the ad. That is the inverse of round 3's finding, where the ad was the only available cause for a bulb that lit."
+      },
+      "C2": {
+        "pass": true,
+        "note": "Judged at the size the feed actually serves, not at the gate's 200px. The 1080px slide down-sampled to a 500px card puts this doodle at 111 device px wide; crops upscaled NEAREST from those real pixels still carry every load-bearing mark — the bulb and its three rays, the smile, the raised arm, the lower figure's eyes and flat mouth clustered on the LEFT of its head circle, and the bent trailing leg. The sentence that came out of me looking at the 900px render cold, before reading the why, was 'one guy has a lightbulb and is interested in the sign; another guy walks straight past the same sign without looking.' That is the two-cases read, unprompted."
+      },
+      "C3": {
+        "pass": true,
+        "note": "Slide 3's `why:` graded separately below and it passes, including the part that names what was rejected and why ('left-to-right across a divider reads as time')."
+      },
+      "C4": {
+        "pass": true,
+        "note": "Round 3's collision with slide 4 is gone and I verified it mechanically, not on report: re-emitting every doodle used by post-07 and testing for 'dasharray' returns a hit on slide 4 ONLY. Slides 3 and 4 placed side by side at feed scale are now visibly two different pictures — a vertical pair with no divider against a horizontal pair with a dashed divider, two dashed sight lines and red. The deck is better off than before the defect existed: slide 3's stacking now means 'two cases' and slide 4's side-by-side means 'two moments', so the two layouts carry different jobs instead of one job twice."
+      },
+      "C5": {
+        "pass": true,
+        "note": "The copy says what the words of a lead-gen ad are spent on. It never says what happens to the reader who did not arrive wanting it. The drawing says it, in the one mark nothing in the copy can supply: he keeps walking. That is the whole cost of the assumption and it is not on the page in words."
+      },
+      "C6": {
+        "pass": true,
+        "note": "The lightbulb is a Vatsal selection recorded in kb/12's cost table, with radiating lines rejected there for reading as surprise. Considered and kept, not skipped."
+      },
+      "C7": {
+        "pass": true,
+        "note": "Drawn new, for the fourth time, rather than substituted for a ranked alternative. design_gates records the bridging reason for choosing it over the ranked best (stamp_public)."
+      },
+      "C8": {
+        "pass": true,
+        "note": "No red, correctly. The ad is dimensionally the same object as `_offer_card`, which carries the offer sentence on slides 1, 9 and 10 — I checked the numbers rather than the claim: box 150x92 rx6, rule 234->342 = 108 units at stroke-width 4, button 66x28 rx4 at stroke-width 4, outer rect inheriting the svg() default stroke-width 5, which is what _box(…, sw=5) emits. Identical. The positional convention 'offer above problem' is not invoked because no problem card is in frame, and the stacked-pair-of-cards mark means the same thing here as on slides 1 and 9 — two instances of the message — with the identity rather than the difference being the point. No stroke-dasharray anywhere."
+      },
+      "C9": {
+        "pass": true,
+        "note": "Every clause checked against the artwork. 'lit bulb hanging clear above their head' — collar line at y=84, tallest hair at y=152-30-18=104, so 20 units clear, and the three rays are present. 'the arm nearest the card raised towards it' — _body 'point' puts the right hand at (162,178), up and toward the card at x=210. 'smiling' — mood='happy'. 'no bulb' in row 2 — confirmed. 'striding the other way, the trailing leg bent at the knee with the foot kicked up behind' — hip (128,336+ROW) to knee (158,368+ROW) to foot (184,348+ROW); the foot is behind the figure and ABOVE the knee, so the bend is real and not a stance. 'both eyes and the mouth set on the far side of the head' — eyes at HX-20 and HX-7 and the mouth from HX-25 to HX-5, all of it left of the head's own centre, away from the card. 'one helper from identical numbers in both rows' — confirmed from the emitted rects."
+      },
+      "C10": {
+        "pass": true,
+        "note": "Body slide. Neither reader is marked right or wrong — no red, no cross, no tick. The lower figure is not mocked, he is simply not the audience, which is the even-handedness this post needs because it argues neither message is the wrong one."
+      },
+      "verdict": "keep",
+      "fix": "",
+      "advisory": "One measurement the gates cannot take, recorded because the next tall drawing may not survive it. doodle_gates checks every drawing at 200px on the reasoning that a doodle occupies 380-560px of a 1080 card. This one is set to 240, so at a 500px served card it lands at 111 device px — against 167-185 for every other drawing in post-07 (361/380/400 widths). It is the smallest doodle in the deck by 34% and it is small because the ratio went 0.56 -> 1.93 and the width was cut to make the height fit. I verified by hand that it still carries at 111px, so this is not a defect. But the gate passed it on a size it is never served at, and a tall drawing is now the one shape in this catalogue that can fail unseen."
+    },
+    {
+      "name": "filing_full_of_people",
+      "slide": 1,
+      "post": 4,
+      "C1": {
+        "pass": true,
+        "note": "Marks unchanged from round 3, which passed this. A document stamped PUBLIC with people listed in it answers the cover's question directly."
+      },
+      "C2": {
+        "pass": true,
+        "note": "Re-looked at 900px. Three stick people down the left margin, each with a long rule and a shorter one beside them, one pair ringed in red. A layman reads 'a public list of people, one of them marked'. The rules are set to three different lengths (388, 356, 402), which is what stops them reading as ruled notepaper and makes them read as filled-in entries."
+      },
+      "C3": {
+        "pass": true,
+        "note": "post-04's cover `why:` says 'with people standing down its margin, one entry each' — no name claim survives there, verified by reading it. It explains and names its own rejection."
+      },
+      "C4": {
+        "pass": true,
+        "note": "Nothing contradicts the cover. The inline comment in the entry() helper now reads 'Not \"a name\" — no glyph is drawn here' and scopes itself correctly to the entry rows."
+      },
+      "C5": {
+        "pass": true,
+        "note": "Unchanged: the title only asks, the ring answers that the work is a search."
+      },
+      "C6": { "pass": true, "note": "No kb/10 figure claimed, none needed." },
+      "C7": { "pass": true, "note": "Drawn and rebuilt twice; the 2x4 faceless grid was discarded rather than reused." },
+      "C8": { "pass": true, "note": "Red is the ring only, it lands on the two rules it marks, and round 3's clearance measurement still holds because no mark moved this round." },
+      "C9": {
+        "pass": true,
+        "note": "The one word is fixed. The depicts now reads 'a long rule and a shorter one under it', and that is what is drawn: stroke-width 5 from x=140, and stroke-width 3 seventy units shorter. No glyph on any entry — I grepped the emitted SVG for <text> and for SMITH/SMYTHE and the only <text> in the whole drawing is the PUBLIC stamp, which the depicts names."
+      },
+      "C10": { "pass": true, "note": "Cover, same standard. The ring marks a find, not a winner." },
+      "verdict": "keep",
+      "fix": "",
+      "ruling_on_the_reasoning": "The creator took the FIRST of the two options round 3 offered, which was legitimate — round 3 wrote both into its own fix. But the reason the creator gave for it does not hold, and I am recording that because a bad reason that happens to reach a right answer is how the next one goes wrong. The creator argued that writing a name on one row would make the other two rows anonymous. That compares 'one name' against 'no names' and silently drops the obvious third option, which is three names. The reason that DOES hold is the one the set actually runs on: the merge_cards precedent governs the relationship between a claim and the artwork, not an obligation to draw names. merge_cards had to grow SMITH and SMYTHE because its depicts claimed names. This drawing's depicts no longer claims one, so the claim and the artwork agree and C9 is satisfied — and separately, three handwritten names at this drawing's served size would be sub-legible noise competing with the PUBLIC stamp, which is the mark actually doing the work on that cover.",
+      "report_inaccuracy": "The creator reports 'zero glyphs in the function'. That is false — the PUBLIC stamp is a <text> element inside filing_full_of_people. What is true is 'zero glyphs on the entry rows'. The artwork is fine and the depicts is fine; the report overstated a check in exactly the direction kb/12's cost table warns about, and I would not have caught it by trusting the sentence."
+    },
+    {
+      "name": "sentence_lands_on_a_job",
+      "slide": 10,
+      "post": 7,
+      "C1": { "pass": true, "note": "Closing slide: 'The sentence picks the job' / 'The job picks the metric.' One ad card whose sentence is visibly an offer sentence, one arrow, one job with a countable metric inside it. Same claim, not adjacent." },
+      "C2": { "pass": true, "note": "At feed scale on the rendered slide 10 the card, the arrow, the five-bar tally and the face box all resolve and the missing second arrow is visible as an absence." },
+      "C3": { "pass": true, "note": "Slide 10's `why:` explains why the tally is there (it is how the drawing reaches the strap's second half) rather than naming the drawing." },
+      "C4": { "pass": true, "note": "Nothing crossed out, neither box marked better. The closer does not argue against demand, which this post must not do." },
+      "C5": { "pass": true, "note": "Two destinations, one arrow: the drawing performs the assignment the heading only asserts." },
+      "C6": { "pass": true, "note": "No kb/10 figure claimed." },
+      "C7": { "pass": true, "note": "Drawn, and redrawn twice rather than swapped." },
+      "C8": { "pass": true, "note": "No red. Card order and card grammar match slides 1 and 9. The 'short' / 'longer' rule-length distinction the prose used to draw is correctly gone — both rules in this deck are 108 units and the depicts no longer claims otherwise, which is what _offer_card's own docstring already recorded." },
+      "C9": {
+        "pass": false,
+        "note": "The creator edited this sentence this round and left a word in it that the repo's own record says is wrong. Depicts: 'one arrow leaving it and LANDING INSIDE a box of tally marks.' The arrow tip is at (300,124) and _tally_box(300,74) spans x=300..430 — the tip is exactly on the left border, dead centre of a stroke-width-5 line, so it is buried in the border and not inside the box. This is not an accident to be forgiven: round 1's own fix instruction for this drawing was 'stop the shaft on the tally box's left border INSTEAD OF INSIDE IT', and round 2 verified it as 'one closed barb whose tip sits on the tally box's left border at x=300 RATHER THAN INSIDE IT'. The set deliberately engineered the tip to not be inside, then described it as inside, and three rounds have now passed the sentence without reading it against the geometry. It is the same shape of defect, and a smaller one, than the single word round 3 killed filing_full_of_people for — and holding it to a lower standard because the creator touched the sentence for a different reason is the cheap pass kb/12 says is worthless. Confirmed at 8x on the 900px render: the barb merges into the box border."
+      },
+      "C10": { "pass": true, "note": "Closing slide, same standard. Neither job is endorsed; the face box is the other job, not the wrong one." },
+      "verdict": "replace",
+      "fix": "One word, in two places, no mark moves and nothing re-renders. In doodles/machine.py's `sentence_lands_on_a_job` depicts and in content/post-07.yml slide 10's `why:`, change 'landing inside a box of tally marks' to 'running into a box of tally marks'. Use that exact wording rather than inventing a phrase: 'running into' is already the deck's accepted description of the identical construction on slide 9 ('each with a solid arrow running into the same row of a report table'), where the barbs are also at x=300 against a box whose left edge is x=300. One phrase, one geometry, both slides.",
+      "advisory": "`one_row_for_two_ads`'s DOCSTRING says 'both arrowheads land inside the same row'. I am not failing that and it needs no edit: 'inside the same ROW' is a claim about which of three horizontal bands the tips fall in, and they do fall inside the ringed band y=155..186. It is only the word applied to a BOX that is false. Worth knowing so the fix does not spread further than it should."
+    }
+  ],
+
+  "why_blocks": [
+    {
+      "name": "post-07 slide 3 why (person_eureka)",
+      "slide": 3,
+      "post": 7,
+      "C1": { "pass": true, "note": "Bridges both ways. It quotes the slide — 'lead-gen copy assumes you already know you want the thing, and that every word therefore goes on offer, proof and urgency' — and attaches each half to a mark that is actually on the page." },
+      "C2": { "pass": true, "note": "Every physical description in it survives being checked against the render: one helper and identical numbers, the bulb already present in the top row, the raised arm, the absent bulb below, the trailing foot kicked up, the face set to the far side of the head. A layman handed this why and this picture performs the reading it describes; round 3's version asked for a reading the marks forbade." },
+      "C3": { "pass": true, "note": "It gives a reason with a named cost, which is the part most why blocks skip: 'Two rows rather than two panels, on purpose - left-to-right across a divider reads as time, and a before-and-after of one reader would argue that the ad produced the want, which is the inverse of the line above it.' That is the actual mechanism, not a restatement." },
+      "C4": { "pass": true, "note": "No contradiction with slide 3, with slide 4, or with the thesis. Round 3's killer sentence ('The unchanged card is that claim: the copy did nothing to the reader') is gone, and the replacement makes the constant do the right job — it establishes that the thing being sold is provably the same, so the difference has to live in the reader." },
+      "C5": { "pass": true, "note": "Names what the drawing adds over the copy: 'this copy does its whole job on the one reader who needed none of it.' The slide's words never reach the second reader." },
+      "C6": { "pass": true, "note": "Records the bulb's provenance honestly: 'The lightbulb was chosen by Vatsal directly and stays.'" },
+      "C7": { "pass": true, "note": "n/a to a why block; the drawing it describes was drawn new, not substituted." },
+      "C8": { "pass": true, "note": "It asserts a convention claim I checked rather than took: 'The dashed divider and the dashed sight line are gone with it, so the next slide is the only one in the deck that owns that move.' Re-emitted all six post-07 doodles and tested for 'dasharray' — slide 4 is the only hit. True as written." },
+      "C9": { "pass": true, "note": "No geometric claim in it is false, which is what sank the previous version (a sight line claimed to run off the panel that stopped 29 units short). There is no measurable claim left to be wrong about, because the marks it names are presence/absence rather than extents." },
+      "C10": { "pass": true, "note": "Body slide; it does not endorse either reader." },
+      "verdict": "keep",
+      "fix": "",
+      "advisory": "The weakest clause is 'and to the other one it is not even visible.' No mark makes the ad less visible in row two — it is drawn at identical ink and identical size, which is the drawing's whole proof. The mark that exists is 'he is not looking at it', and the same sentence has already said 'the same ad is scenery', so the clause is both looser than the artwork and redundant with itself. I am not failing it: 'visible to him' is ordinary English for 'noticed by him', it is a claim about attention rather than geometry, and the geometric claims are what this deck has actually been burned by. If it is ever touched, 'and the other one does not look at it' costs nothing and asserts only what is drawn."
+    },
+    {
+      "name": "post-07 cover why (two_ads_one_shape)",
+      "slide": 1,
+      "post": 7,
+      "C1": { "pass": true, "note": "Still quotes both the title and the strap and attaches each to a mark." },
+      "C2": { "pass": true, "note": "'the same card outline drawn twice' is what a layman sees at 900px and at feed scale: two separate rounded rectangles in two parallel rows, same 150x92 box from the same _box call, each with its own arrow to its own output box. The word that sent a reader hunting for a Y is gone." },
+      "C3": { "pass": true, "note": "Unchanged and still carries its rejection with a named cost: two jars belong to slide 3, and repeating jars here would cross two meanings." },
+      "C4": { "pass": true, "note": "No surviving claim of a mark the drawing lacks." },
+      "C5": { "pass": true, "note": "'it shows that one ad can be either and that nothing but the sentence separates them' — the cover asserts this and the drawing demonstrates it." },
+      "C6": { "pass": true, "note": "No kb/10 figure claimed." },
+      "C7": { "pass": true, "note": "n/a." },
+      "C8": { "pass": true, "note": "Describes no red; the drawing uses none." },
+      "C9": { "pass": true, "note": "'one line with a button on one, two lines with a question mark on the other' verified against the render and against _offer_card / _problem_card. 'fork' is gone from the cover why and from slide 10's why, and grepping every .py, .yml and .md in the repo for 'fork' returns only a skill file, two kb files about the non-obvious decision in a pipeline, and design_gauntlet.py's opening line describing itself as a code fork. No surviving claim that any drawing contains a fork." },
+      "C10": { "pass": true, "note": "Cover, same standard, neutral between the two rows." },
+      "verdict": "keep",
+      "fix": ""
+    },
+    {
+      "name": "post-07 slide 2 why (arguing_over_channel)",
+      "slide": 2,
+      "post": 7,
+      "C1": { "pass": true, "note": "Quotes the slide's own words and attaches each to a mark." },
+      "C2": { "pass": true, "note": "Every description matches what I saw at 900px and at 200px." },
+      "C3": { "pass": true, "note": "Gives the deck-wide convention it leans on rather than restating the heading." },
+      "C4": {
+        "pass": true,
+        "note": "I checked this against the DRAWING rather than against the fact that the wording came from round 3, because wording a judge dictated is not evidence it is true. Both replaced clauses hold. 'the thing they are arguing with is the one thing they are not arguing over' — in the render the dispute is across the signpost; the card is below the ground line in front of them, in neither figure's hands, and both figures' arms are raised toward the signpost and the balloons, so nothing in the frame puts the card in the argument. 'where neither of them has picked it up' — verified, no hand touches it. 'the drawing puts what is into the frame and leaves it there for two more slides' — true in two senses I checked: the card is drawn and left unexamined, and slides 3 and 4 are in fact where the message becomes the variable (lead-gen copy, then demand copy). Round 3's complaint that the old clause claimed variance where the marks assert sameness is genuinely answered, not merely paraphrased away."
+      },
+      "C5": { "pass": true, "note": "Correctly names what the drawing adds: the message is physically present, three times, on the floor between them." },
+      "C6": { "pass": true, "note": "No kb/10 figure claimed." },
+      "C7": { "pass": true, "note": "n/a; the drawing was redrawn four times." },
+      "C8": { "pass": true, "note": "Describes no red; the drawing uses none." },
+      "C9": { "pass": true, "note": "No false mark claim remains. There is still no gaze claim and still no gaze mark." },
+      "C10": { "pass": true, "note": "Body slide; even-handed." },
+      "verdict": "keep",
+      "fix": ""
+    },
+    {
+      "name": "post-07 slide 10 why (sentence_lands_on_a_job)",
+      "slide": 10,
+      "post": 7,
+      "C1": { "pass": true, "note": "Bridges to both the heading and the strap and says how the tally reaches the strap's second half." },
+      "C2": { "pass": true, "note": "Matches what the rendered closer shows at feed scale." },
+      "C3": { "pass": true, "note": "Explains, and records what was rejected and why — the red X that argued against demand." },
+      "C4": { "pass": true, "note": "'It is also no longer slide 1's pair of cards with the contents deleted' — correct and now accurate, since slide 1 is a pair of cards and not a fork. Nothing contradicts the post's refusal to pick a side." },
+      "C5": { "pass": true, "note": "Names what the drawing adds: the sentence has already assigned itself a job, which the heading only asserts." },
+      "C6": { "pass": true, "note": "No kb/10 figure claimed." },
+      "C7": { "pass": true, "note": "n/a." },
+      "C8": { "pass": true, "note": "'one line and a button' is the deck's actual offer-card grammar and replaces a 'short' that was measurably false — both rules are 108 units. This edit is correct and resolves the contradiction with _offer_card's docstring." },
+      "C9": {
+        "pass": false,
+        "note": "Falls with the depicts, verbatim: 'one arrow leaving it and landing inside a box of tally marks.' The tip is on the box's left border at x=300, which rounds 1 and 2 both put on record deliberately. Same word, same fix, same file pass."
+      },
+      "C10": { "pass": true, "note": "Closing slide, same standard; neither job endorsed." },
+      "verdict": "replace",
+      "fix": "'landing inside a box of tally marks' -> 'running into a box of tally marks', matching the depicts fix and slide 9's already-accepted phrasing for the identical construction."
+    }
+  ],
+
+  "ruling_on_declined_advisories": {
+    "decision": "DECLINE UPHELD on both, and the creator's reasoning is right.",
+    "hair_through_balloon": "The defect is real and I confirmed it at 900px — all three hairs on each head cross the balloons' bottom border and the middle one runs straight through into the balloon interior. It does not survive to the reader. At 200px the intersection is about 3px of ink; the hair reads as hair, the balloon reads as a balloon, and the balloon's own tail is the mark the eye goes to. I looked for the specific failure that would justify overruling — the hair reading as a second tail, or the balloon reading as broken — and neither happens at any size I rendered.",
+    "card_below_the_ground_line": "Also real: the card is a plain rotated rectangle, top edge and bottom edge both 242 units, so it is not foreshortened and 'lying face up' is carried by the foreground-below convention rather than by perspective. But that convention is doing its job. At 200px the tilted two-ruled board below the ground line reads as something lying in front of the two figures, which is what the why claims. Forcing it with a trapezoid would buy a reading the drawing already has.",
+    "rationale": "The governing argument is the creator's and it is the one kb/12 wrote down last: 'Draw a line on cost — re-judged every slide every round — six rounds at ~100-300k subagent tokens each; hit the account rate limit.' Moving pixels on a slide that holds a `keep` verdict re-fingerprints that slide and buys a re-judge. Spending that on two things no reader can see is the exact trade that rule exists to refuse. I would overrule a declined advisory that changed the read; neither of these does, and I checked rather than assumed."
+  },
+
+  "unrequested_edits_verdict": "Item 6 judged fresh, not as a follow-up. The substance of the edit is CORRECT and should stand: calling the 108-unit rule 'short' was false, both rules in this deck are 108, and _offer_card's docstring already recorded that a 'short versus longer' depicts had been measured and failed once before. Replacing it with 'one line and a button' describes the artwork and matches the deck's grammar for the offer card. It broke nothing that was passing. But the creator rewrote the sentence without reading the rest of it, and the rest of it contains 'landing inside a box of tally marks', which the repo's own round-1 and round-2 records say is not where the arrow lands. Touching a sentence makes the whole sentence yours.",
+
+  "regressions": [],
+
+  "still_failing": ["sentence_lands_on_a_job"],
+  "why_blocks_failing": ["post-07 slide 10"],
+
+  "upheld_from_earlier_rounds": [
+    "thin_catch (post-04 slide 2) — not re-opened, no mark moved.",
+    "arguing_over_channel (post-07 slide 2) — the drawing stays `keep`; only its why changed and the why passes.",
+    "same_crack_now_named (post-07 slide 4) — not re-opened; it now owns the dashed divider and dashed sight line alone, which is what round 3 wanted.",
+    "one_row_for_two_ads (post-07 slide 9) — not re-opened; no mark and no why changed."
+  ],
+
+  "slides": [
+    {
+      "slide": 1, "post": 7, "doodle": "two_ads_one_shape",
+      "C1": { "pass": true, "note": "Cover claim 'same jar, different sentence' drawn as one card outline twice with different writing going to unlike outputs." },
+      "C2": { "pass": true, "note": "Reads at feed scale on the rendered cover; two rows, two arrows, two outputs." },
+      "C3": { "pass": true, "note": "The why explains the pairing and names the jar drawing it was kept over, with the cost." },
+      "C4": { "pass": true, "note": "No 'fork' claim survives anywhere in the repo; grepped." },
+      "C5": { "pass": true, "note": "Shows that one ad can be either, which the cover asserts but cannot demonstrate." },
+      "C6": { "pass": true, "note": "No kb/10 figure claimed." },
+      "C7": { "pass": true, "note": "Drawn; design_gates records the bridging reason over the ranked best." },
+      "C8": { "pass": true, "note": "No red; offer-above-problem order holds, matching slides 9 and 10." },
+      "C9": { "pass": true, "note": "'one line with a button on one, two lines with a question mark on the other' verified against the render and the helpers." },
+      "C10": { "pass": true, "note": "Cover, same standard, neutral between the rows." },
+      "verdict": "keep", "suggestion": ""
+    },
+    {
+      "slide": 2, "post": 7, "doodle": "arguing_over_channel",
+      "C1": { "pass": true, "note": "Two figures disputing across a two-armed signpost is the slide's argument; the thrice-written message is what the copy withholds." },
+      "C2": { "pass": true, "note": "Re-checked at 200px: two people shouting across a two-way sign, same writing in both balloons and again on a board on the floor." },
+      "C3": { "pass": true, "note": "The rewritten why explains and names the deck convention it leans on." },
+      "C4": { "pass": true, "note": "Both replaced clauses verified true of the drawing, not accepted because a judge wrote them." },
+      "C5": { "pass": true, "note": "Puts the message physically in the frame three times, which the copy never does." },
+      "C6": { "pass": true, "note": "No kb/10 figure claimed." },
+      "C7": { "pass": true, "note": "Redrawn four times rather than swapped." },
+      "C8": { "pass": true, "note": "No red; one mark from one definition in three places." },
+      "C9": { "pass": true, "note": "No false mark claim remains in the depicts or the why." },
+      "C10": { "pass": true, "note": "Neither figure marked wrong; no red, so no side endorsed." },
+      "verdict": "keep",
+      "suggestion": "Two cosmetic advisories from round 3 were declined and the decline is upheld — see ruling_on_declined_advisories. Neither is visible at feed scale and neither changes the read."
+    },
+    {
+      "slide": 3, "post": 7, "doodle": "person_eureka",
+      "C1": { "pass": true, "note": "The ad is byte-identical in both rows and the bulb is not, so the drawing disconfirms that the ad causes the want — which is the slide's claim that the copy assumes the want already exists." },
+      "C2": { "pass": true, "note": "Judged at the 111 device px the feed actually serves, not the gate's 200px. Cold read of the 900px render: one guy has a lightbulb and is interested in the sign, another walks straight past the same sign without looking." },
+      "C3": { "pass": true, "note": "The why explains the mechanism and names what was rejected — left-to-right across a divider reads as time." },
+      "C4": { "pass": true, "note": "Verified mechanically: re-emitting all six post-07 doodles, 'dasharray' hits slide 4 only. Slides 3 and 4 are now visibly different pictures at feed scale." },
+      "C5": { "pass": true, "note": "The copy never reaches the reader who did not arrive wanting it. The drawing does: he keeps walking." },
+      "C6": { "pass": true, "note": "The bulb is a recorded Vatsal selection; radiating lines were rejected in kb/12." },
+      "C7": { "pass": true, "note": "Drawn new for the fourth time rather than substituted." },
+      "C8": { "pass": true, "note": "Card geometry identical to _offer_card (150x92, 108-unit rule, 66x28 button, stroke-widths 5/4/4), verified from the emitted SVG rather than from the report. No red, no dasharray." },
+      "C9": { "pass": true, "note": "Every clause of the new depicts checked against the artwork — bulb clearance 20 units, arm tip 51 units from head centre, foot above the knee and behind the figure, eyes and mouth entirely left of the head's centre." },
+      "C10": { "pass": true, "note": "Body slide; neither reader is marked right or wrong." },
+      "verdict": "keep",
+      "suggestion": "No change. Advisory only: at width 240 this is the smallest doodle in the deck at ~111 device px on a 500px served card, against 167-185 for the others, and doodle_gates tests it at 200px — a size it is never served at. It survives; the next tall drawing may not."
+    },
+    {
+      "slide": 4, "post": 7, "doodle": "same_crack_now_named",
+      "C1": { "pass": true, "note": "Benchmark, not re-opened; the unchanged crack is the claim that demand copy makes an existing problem visible." },
+      "C2": { "pass": true, "note": "Re-checked at feed scale beside slide 3: the two slides now read as two different devices, not one picture twice." },
+      "C3": { "pass": true, "note": "Its why is unchanged this round and still explains." },
+      "C4": { "pass": true, "note": "The collision round 3 found is resolved from slide 3's side; slide 4 is unchanged and now owns the dashed divider and dashed sight line alone." },
+      "C5": { "pass": true, "note": "The delta between the two frames is the noticing; the copy cannot carry it." },
+      "C6": { "pass": true, "note": "No kb/10 figure claimed." },
+      "C7": { "pass": true, "note": "Drawn; three single-frame attempts were discarded first." },
+      "C8": { "pass": true, "note": "Red annotates the crack and names it; it draws no substance. It is now the only dasharray in the deck." },
+      "C9": { "pass": true, "note": "Not re-opened; no mark moved and no claim changed." },
+      "C10": { "pass": true, "note": "Body slide." },
+      "verdict": "keep", "suggestion": ""
+    },
+    {
+      "slide": 9, "post": 7, "doodle": "one_row_for_two_ads",
+      "C1": { "pass": true, "note": "Two arrows into one ringed report row is the slide's claim that the credit goes to whatever was clicked last." },
+      "C2": { "pass": true, "note": "Re-looked at the rendered slide; the two cards, the two arrows and the ringed row all resolve." },
+      "C3": { "pass": true, "note": "Its why is unchanged and explains, including why the red rings the row rather than striking a route." },
+      "C4": { "pass": true, "note": "No contradiction; the stacked-card pair means the same thing here as on slides 1 and 3." },
+      "C5": { "pass": true, "note": "Two arrows landing in one row is the part the copy never states." },
+      "C6": { "pass": true, "note": "No kb/10 figure claimed." },
+      "C7": { "pass": true, "note": "Drawn and redrawn rather than swapped." },
+      "C8": { "pass": true, "note": "Red rings the row it judges. Offer-above-problem order holds." },
+      "C9": { "pass": true, "note": "Not re-opened. Its docstring's 'land inside the same row' is about which band the tips fall in and is true; it is not the false 'inside a box' on slide 10." },
+      "C10": { "pass": true, "note": "Body slide; neither route is struck." },
+      "verdict": "keep", "suggestion": ""
+    },
+    {
+      "slide": 10, "post": 7, "doodle": "sentence_lands_on_a_job",
+      "C1": { "pass": true, "note": "'The sentence picks the job' drawn as one offer sentence already assigned to the countable job." },
+      "C2": { "pass": true, "note": "Card, arrow, tally and face box all resolve on the rendered closer at feed scale." },
+      "C3": { "pass": true, "note": "The why explains and records the red X it rejected." },
+      "C4": { "pass": true, "note": "Nothing crossed out; the closer does not argue against demand." },
+      "C5": { "pass": true, "note": "The missing second arrow is the point and it is visible." },
+      "C6": { "pass": true, "note": "No kb/10 figure claimed." },
+      "C7": { "pass": true, "note": "Drawn and redrawn twice." },
+      "C8": { "pass": true, "note": "No red; the 'short rule' claim is correctly gone, since both rules measure 108." },
+      "C9": { "pass": false, "note": "'landing inside a box of tally marks', in both the depicts and this why. The barb tip is at (300,124) and the tally box's left edge is x=300, so the tip sits in the border stroke. Round 1 ordered that geometry ('stop the shaft on the tally box's left border instead of inside it') and round 2 verified it ('rather than inside it'). The creator rewrote this sentence this round and left the word standing." },
+      "C10": { "pass": true, "note": "Closing slide, same standard; neither job endorsed." },
+      "verdict": "replace",
+      "suggestion": "One word, two places, no re-render. In doodles/machine.py's sentence_lands_on_a_job depicts and in content/post-07.yml slide 10's why, change 'landing inside a box of tally marks' to 'running into a box of tally marks' — the deck's own already-accepted phrasing for the identical construction on slide 9. Do not touch one_row_for_two_ads's docstring: 'inside the same row' there is true."
+    }
+  ],
+
+  "slides_post04": [
+    {
+      "slide": 1, "post": 4, "doodle": "filing_full_of_people",
+      "C1": { "pass": true, "note": "A public filing with people sitting in it answers the cover's question directly." },
+      "C2": { "pass": true, "note": "At 900px: three stick people down the margin, a long and a short rule beside each, one pair ringed. Reads without gloss." },
+      "C3": { "pass": true, "note": "post-04's cover why explains and carries no stale name claim." },
+      "C4": { "pass": true, "note": "The entry() inline comment now scopes its no-glyph statement to the entry rows, correctly." },
+      "C5": { "pass": true, "note": "The title only asks; the ring answers that the work is a search." },
+      "C6": { "pass": true, "note": "No kb/10 figure claimed." },
+      "C7": { "pass": true, "note": "Drawn and rebuilt twice." },
+      "C8": { "pass": true, "note": "Red is the ring only and lands on the two rules it marks; no mark moved this round, so round 3's clearance measurement still holds." },
+      "C9": { "pass": true, "note": "'a long rule and a shorter one under it' is what is drawn — stroke-width 5 from x=140 and a stroke-width 3 rule seventy units shorter. The emitted SVG contains exactly one <text>, the PUBLIC stamp, which the depicts names. No SMITH or SMYTHE glyph anywhere, and none is now claimed." },
+      "C10": { "pass": true, "note": "Cover, same standard; the ring marks a find, not a winner." },
+      "verdict": "keep",
+      "suggestion": "None. Note for the record that the creator's report of 'zero glyphs in the function' is false — PUBLIC is a <text> glyph — and that the reason it gave for not drawing a name does not hold; the reason that does is that the depicts no longer claims one. The artwork and the depicts agree, which is all C9 asks."
+    }
+  ],
+
+  "worst": 10,
+  "worst_note": "post-07 slide 10. It is also the only failure, and it is one word with no mark behind it: a depicts and a why that both say the arrow lands INSIDE the tally box when the set itself ordered the tip onto the border two rounds ago and verified it there. It blocks the deck because design_gauntlet refuses any slide marked replace, which is correct — but it costs one edit in two files and no render, and nothing else in either post is outstanding.",
+
+  "summary": "The person_eureka rebuild works and it works for a better reason than the prescription gave: putting the lit bulb in the FIRST row is what blocks the time read, because cartoon grammar has a beat for a bulb switching on and none for one going out, so a sequence read has to invent an event that removes an idea and cannot; vertical stacking alone would not have done it, and the byte-identical ad actively disconfirms that the copy caused the want rather than merely declining to claim it. Verified at the 111 device px the feed actually serves rather than the gate's 200px, both figures and every load-bearing mark survive, the dashed divider and both sight lines are gone (confirmed by re-emitting all six post-07 doodles), and slides 3 and 4 now carry different devices for different jobs. filing_full_of_people, the cover why and the slide 2 why all hold, the latter checked against the drawing rather than credited for matching dictated wording, and the two declined cosmetic advisories on arguing_over_channel are correctly declined — neither is visible at feed scale and both would buy a re-judge for nothing. The one failure is the unrequested edit: the substance was right and 'short' was genuinely false, but rewriting the sentence left 'landing inside a box of tally marks' standing in both the depicts and slide 10's why, when rounds 1 and 2 deliberately put that arrow tip ON the border and said so. post-07 is one word from shippable."
+}

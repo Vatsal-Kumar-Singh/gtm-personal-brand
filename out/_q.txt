@@ -1,0 +1,52 @@
+  0.32  tier_bins
+          31 fragments under 3% of the ink — reads as scatter rather than a subject
+          largest shape is only 21% of the ink; nothing is the subject
+  0.36  same_crack_now_named
+          29 fragments under 3% of the ink — reads as scatter rather than a subject
+          largest shape is only 29% of the ink; nothing is the subject
+  0.42  state_grid
+          26 fragments under 3% of the ink — reads as scatter rather than a subject
+          largest shape is only 6% of the ink; nothing is the subject
+  0.56  same_crowd
+          19 fragments under 3% of the ink — reads as scatter rather than a subject
+          largest shape is only 23% of the ink; nothing is the subject
+  0.60  bulk_file
+          61 fragments under 3% of the ink — reads as scatter rather than a subject
+  0.64  funnel_numbered
+          30 fragments under 3% of the ink — reads as scatter rather than a subject
+  0.70  chicken_licken
+          largest shape is only 23% of the ink; nothing is the subject
+  0.70  counting_chickens
+          largest shape is only 23% of the ink; nothing is the subject
+  0.70  doors
+          largest shape is only 24% of the ink; nothing is the subject
+  0.70  duplicates
+          largest shape is only 27% of the ink; nothing is the subject
+  0.70  five_runs
+          largest shape is only 13% of the ink; nothing is the subject
+  0.70  merge_cards
+          largest shape is only 28% of the ink; nothing is the subject
+  0.70  sleeping_beauty_spindle
+          largest shape is only 16% of the ink; nothing is the subject
+  0.70  three_little_pigs_under_load
+          largest shape is only 26% of the ink; nothing is the subject
+  0.72  no_column_for_nothing
+          26 fragments under 3% of the ink — reads as scatter rather than a subject
+  0.78  no_evals
+          23 fragments under 3% of the ink — reads as scatter rather than a subject
+  0.82  tool_vs_work
+          21 fragments under 3% of the ink — reads as scatter rather than a subject
+  0.86  walds_bomber
+          19 fragments under 3% of the ink — reads as scatter rather than a subject
+  0.88  elephant_in_the_room
+          18 fragments under 3% of the ink — reads as scatter rather than a subject
+  0.88  ugly_duckling_wrong_cohort
+          18 fragments under 3% of the ink — reads as scatter rather than a subject
+  0.90  cassandra
+          17 fragments under 3% of the ink — reads as scatter rather than a subject
+  0.94  four_specialists
+          15 fragments under 3% of the ink — reads as scatter rather than a subject
+  0.98  graph_flat
+          13 fragments under 3% of the ink — reads as scatter rather than a subject
+
+  96/119 clean · benchmark same_crack_now_named scores 0.36

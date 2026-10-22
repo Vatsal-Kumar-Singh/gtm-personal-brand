@@ -3,6 +3,9 @@
 
 **Marathon check:** positioning · p24 · "what it helps them achieve, and why they should choose it over alternatives" — the deck's three questions. They apply to a person's About section as much as to a product: what would they do without you, and why choose you over that. (First attempt paraphrased this slide and the gate refused it, which is the gate working.)
 
+**Figure check:** none · an About section states position plainly. A figure in
+a profile reads as a slogan.
+
 ---
 
 ## Headline — recommended

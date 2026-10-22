@@ -296,6 +296,27 @@ Yankelovich's four steps, verbatim, because the progression is the whole figure:
 | **An Achilles heel** | Homeric cycle via later tradition | One fatal dependency in an otherwise sound thing | A pipeline resting on one scraper that will eventually break |
 | **Tilting at windmills** | *Don Quixote*, 1605. He charges windmills believing them giants | Fighting an enemy that exists only in your model | A competitor, objection or segment that exists only in the deck |
 
+## 25. Nursery and fairy tale, by proposition
+
+The same figures as Part II, with what they actually carry. Ordered by how often
+this account is likely to need them.
+
+| Figure | Origin | What it means | Typically describes |
+|---|---|---|---|
+| **Humpty Dumpty** | English nursery rhyme, first printed 1797 | Some breakage does not get repaired, and throwing everything you have at it does not change that | A migration nobody can roll back. A reputation after a bad launch. Headcount thrown at a broken funnel |
+| **The ugly duckling** | Hans Christian Andersen, 1843 | It was measured against the wrong cohort. The thing was never underperforming, it was misfiled | An account scored badly because it was benchmarked against the wrong segment. The classic ICP error |
+| **Hansel and Gretel's breadcrumbs** | Grimm, 1812 | The trail you left to find your way back was eaten while you walked | Attribution. The path that produced the deal is unrecoverable by the time you look |
+| **Jack and the beanstalk** | English, printed 1734 | A speculative trade that pays. The beans were real; the judgement was still bad when it was made | A bet that worked and is now narrated as strategy. The survivor telling you to trade your cow |
+| **The three little pigs** | English, printed 1843 | Straw is faster and gets you to the same shape. The difference only appears under load | The workflow that runs until volume arrives. Choosing build speed before you know the wind |
+| **Rumpelstiltskin** | Grimm, 1812 | Naming the thing is the whole of the power. Until it is named it cannot be argued with | Demand creation. The problem that could not be solved because nobody had a word for it |
+| **Chicken Licken** | English, printed 1823. Also *Henny Penny* | One misread signal, propagated at speed by people who did not check it | A dashboard spike that empties a quarter's roadmap. Alert fatigue's other half |
+| **Jack and Jill** | English, printed 1765 | The second failure was not independent. They were roped together | Coupled systems. The retry that takes down the thing it was retrying against |
+| **Goldilocks** | Robert Southey, 1837, where the intruder is an old woman, not a girl | Fit found by trying, not by specifying | Threshold tuning. The band you can only locate by overshooting it twice |
+| **The princess and the pea** | Andersen, 1835 | Sensitivity as the qualifying test. Only the right one notices the small thing | A discovery question that sorts on who feels the problem rather than who has it |
+| **Cinderella's slipper** | Perrault, 1697 | A test only one candidate passes, run over the whole population because nothing cheaper exists | Exhaustive matching. Fuzzy identity resolution before you have a key |
+| **The Pied Piper of Hamelin** | Grimm, 1816; a Hamelin tradition since the 1300s | The bill for the work you did not pay for arrives, and it is not denominated in money | Technical debt with a date on it. The agency you underpaid that leaves with the account |
+| **Sleeping Beauty's spindle** | Perrault, 1697 | Every spindle in the kingdom was destroyed except the one that mattered | The one unpatched box. Coverage that is complete except where it is not |
+
 ---
 
 # Part II — By tradition
@@ -383,6 +404,18 @@ It*) · salad days (*Antony and Cleopatra*)
 **European literary** — Catch-22 · Chekhov's gun · the Red Queen's race · tilting
 at windmills · the emperor's new clothes · a Potemkin village · a Rube Goldberg
 machine
+
+**Nursery rhyme and fairy tale** — the goose that laid the golden eggs (see
+Aesop) · Jack and the beanstalk · Humpty Dumpty · Jack and Jill · the three
+little pigs · the ugly duckling · Rumpelstiltskin · Hansel and Gretel's
+breadcrumbs · Goldilocks · Chicken Licken · the Pied Piper of Hamelin · the
+princess and the pea · Cinderella's slipper · Sleeping Beauty's spindle
+
+The cheapest register in the whole file: everyone in the room already owns
+these, in any market, and none of them needs a gloss. That is also the risk —
+a figure this available can read as glib if the point underneath is thin. Use
+them where the mechanism is genuinely simple, and reach for Part III when it
+is not. Two of them have popular versions that are wrong; see Part IV.
 
 ---
 
@@ -481,6 +514,13 @@ Each is more interesting told accurately. That is the point.
 |---|---|---|
 | **The Hawthorne effect** | Productivity rose because workers were observed | Levitt and List recovered the original illumination-experiment data from microfilm in 2011 and found "slight evidence for the Hawthorne effect over the long-run, but in no way as drastic as suggested initially." Richard Nisbett called it "a glorified anecdote." Cite it as a contested finding, not a law |
 | **The Zeigarnik effect** | Interrupted tasks are remembered better | Van Bergen's 1968 replications failed to find it. A 2025 meta-analysis concluded the related Ovsiankina effect is a general tendency while the Zeigarnik effect "lacks universal validity." Useful as an idea about open loops; not a finding to assert |
+
+## Nursery rhymes
+
+| Figure | The popular version | What is actually so |
+|---|---|---|
+| **Humpty Dumpty as an egg** | Everyone pictures an egg. The rhyme never says egg | The text describes no egg at all — it is a riddle whose answer was the egg, so printing the answer in the picture spoils it. The egg is an illustration convention, fixed in the public mind by Tenniel's drawing for *Through the Looking-Glass* in 1871. Usable either way; just do not assert the rhyme calls him one |
+| **Ring a Ring o' Roses as the plague** | The rosy rash, the posies against miasma, "atishoo" and everyone falling down dead | Folklorists reject this. The rhyme is not recorded until the 1880s, six centuries after the Black Death and two after the Great Plague, the plague reading does not appear until the mid-twentieth century, and the early versions have no sneeze in them. A folk etymology attached to a rhyme, then repeated until it sounded like history |
 
 ## Attributions that are wrong
 
@@ -622,6 +662,19 @@ open.
 | Post | Figure | Date shipped | Line as published |
 |---|---|---|---|
 | Post 3, slide 2 | A broken clock is right twice a day | *not yet shipped* | "Even a broken clock is right twice a day. Spray and pray is the only way." |
+| Post 6, single card | Wald's bombers / survivorship bias | *not yet dated — see note* | "In WWII, Abraham Wald was handed the bullet-hole maps from bombers that came home." |
+**Post 9 is NOT listed here yet, deliberately.** It uses the three little pigs
+and is drafted but unshipped, and this is "a shipped log, not a plan" — a row
+added before the post goes out has no date, which the gate reads as *shipped,
+undated* and blocks the very draft that added it. Add the row on the day it
+ships, with the date.
+
+**Post 6's row was missing until 2026-10-06.** It shipped with Wald's bombers
+and was never logged, so the re-cut window was not protecting that figure at
+all — `lint_draft` can only block a repeat it can see. The date is unknown to
+this repo; fill it from the LinkedIn post and the row starts working. An undated
+row blocks the figure indefinitely rather than failing open, which is the safe
+direction while the date is missing.
 
 ## Sources
 

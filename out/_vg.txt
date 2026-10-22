@@ -1,0 +1,47 @@
+Gate verification — each gate broken on purpose.
+
+  PASS  a myth asserted in its popular form
+  PASS  a myth the hedge must rescue
+  PASS  a contested effect stated as fact
+  PASS  banned filler, including inflections
+  PASS  a dead slang term
+  PASS  slang that is current but wrong for this account
+  PASS  more than one slang term in a post
+  PASS  slang in line one
+  PASS  a figure already shipped, inside the window
+  PASS  a number absent from the claim register
+  PASS  a Marathon check that performs the ceremony without the reading
+
+Selfcheck — the rules/register tie.
+
+  PASS  the repo as it stands is consistent
+  PASS  a new Part IV figure with no rule is caught
+  PASS  a banned phrase losing its rule is caught
+  PASS  two consecutive Acts made identical
+  PASS  a jacket too light for the cream label
+  PASS  two non-adjacent Acts made identical
+  PASS  the shipping set of jackets is clean
+  PASS  every @doodle in the source is in the registry (119 declared, 119 registered)
+  PASS  all 119 doodles render
+  PASS  every figure= names a real kb/10 entry (32 linked)
+  PASS  an invented figure name does NOT resolve
+  PASS  every doodle is usable at feed size
+
+The Marathon gate — the quote is checked, not the ceremony.
+
+  PASS  a page outside the section it is cited under
+  PASS  a quote short enough to guess
+  PASS  a verbatim quote that is on no such slide
+  PASS  all 11 shipping drafts cite the deck
+  PASS  a gate that cannot run errors closed
+  PASS  an unjudged deck is not shippable
+  PASS  a recorded passing verdict ships
+  PASS  one entity that both made and judged is refused
+  PASS  a verdict naming no entities is refused
+  PASS  editing the deck invalidates the verdict
+  PASS  a rejecting verdict blocks the ship
+  PASS  a creative pick that was never offered is refused
+  PASS  a deck with no recorded design options is refused
+  PASS  a draft that never consulted the figurative register is refused
+
+41/41 checks passed

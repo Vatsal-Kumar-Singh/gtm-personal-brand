@@ -1,0 +1,164 @@
+{
+  "creator_agent": "adb4a9396c527bef1",
+  "judge_agent": "round5-judge",
+  "slides": [
+    {
+      "slide": 1,
+      "C1": {
+        "pass": true,
+        "note": "One card of writing forks into two boxes that differ only in what is inside them (one line plus a button rect at 945-1023; two lines plus a '?' at 1063-1140). That is the claim 'they are messages, not channels' - the vehicle is constant, the writing is the variable."
+      },
+      "C2": {
+        "pass": true,
+        "note": "A layman reads: one note splits into two versions, one with a button, one with a question. Identical rectangles, different contents. That is what the 'why' says."
+      },
+      "C3": {
+        "pass": true,
+        "note": "The 'why' argues why a fork and not a jar ('two jars belong to slide 3, where the red ring means the buyer is choosing') - a reason about mark collision, not a restatement."
+      },
+      "C4": {
+        "pass": true,
+        "note": "Card-with-lines = message, consistent with slides 2, 9, 10. No red in the drawing, so the annotate-only rule is untouched. The resize did not clip or collide: doodle bbox x387-743, y945-1140, clear of the note card whose bottom edge is at y895."
+      },
+      "C5": {
+        "pass": true,
+        "note": "The copy never names what the two sentences look like. The button and the question mark are the drawing's own contribution."
+      },
+      "verdict": "keep",
+      "suggestion": ""
+    },
+    {
+      "slide": 2,
+      "C1": {
+        "pass": true,
+        "note": "Two figures point at opposite blades of one signpost while a large written card lies on the ground line, unlooked-at. The signpost is 'where to buy the space'; the card is the variable the copy says the channel is not."
+      },
+      "C2": {
+        "pass": true,
+        "note": "A layman reads two people disagreeing over a direction sign with a big written sign face-up on the ground that neither is looking at. That is the 'why' verbatim."
+      },
+      "C3": {
+        "pass": true,
+        "note": "'The copy names what is not the variable, the drawing names what is' - a reason for the division of labour between words and mark."
+      },
+      "C4": {
+        "pass": true,
+        "note": "Card-with-lines = message, same as 1, 9, 10. No red mark in the drawing (the red italic copy line is type, not a doodle stroke). The card sits on the ground stroke and is drawn over the right figure's leg, so it reads as nearer the viewer, not sunk."
+      },
+      "C5": {
+        "pass": true,
+        "note": "The copy withholds what the variable is until slides 3-4; the ignored card names it a page early without spoiling it."
+      },
+      "verdict": "keep",
+      "suggestion": ""
+    },
+    {
+      "slide": 3,
+      "C1": {
+        "pass": true,
+        "note": "Two identical lidded jars on one shelf line, the right one ringed in red. The buyer is choosing which, not whether - exactly what lead-gen copy assumes."
+      },
+      "C2": {
+        "pass": true,
+        "note": "A layman reads: two of the same product, one circled, someone reaching for it. Matches the 'why'."
+      },
+      "C3": {
+        "pass": true,
+        "note": "Gives the reason the copy cannot: 'the two options are the same kind of thing, so the category question was settled before the ad was ever seen'."
+      },
+      "C4": {
+        "pass": true,
+        "note": "Red ring lands on the jar it judges and draws no substance - jars and shelf are black. Consistent with the red X on 9 and 10 under the stated convention."
+      },
+      "C5": {
+        "pass": true,
+        "note": "Sameness of the two options is the added fact; the copy only says 'you already know you want the thing'. Minor: the reaching arm at x800-870 is the weakest mark - two short prongs on a curve that could read as a flourish or a tick - but it contradicts nothing and the slide reads without it."
+      },
+      "verdict": "keep",
+      "suggestion": ""
+    },
+    {
+      "slide": 4,
+      "C1": {
+        "pass": true,
+        "note": "Two panels of one floor. The problem is present and unlabelled in panel one and present and labelled in panel two. That is 'you have never named the problem, so every word goes on making it visible' - not the adjacent claim 'there is a problem', which is what the rejected leaking vessel drew."
+      },
+      "C2": {
+        "pass": true,
+        "note": "A layman reads: a man standing on a cracked floor looking straight past it, then the same man looking down into it with an arrow and the word CRACK. The jagged lips, the open V and the small branch spur at the left lip read as a fissure, not a step or a hole."
+      },
+      "C3": {
+        "pass": true,
+        "note": "'It was there in panel one, nothing about it is different in panel two, so the only thing that arrived is the label' - a reason, and it names why earlier drafts failed."
+      },
+      "C4": {
+        "pass": true,
+        "note": "Verified by pixel diff: the crack is identical across panels, offset exactly 187px (left lip 598 -> 785, jag 612 -> 799 and 642 -> 829, right lip 677 -> 864). Red is (178,59,34), the same accent as slides 3, 9, 10, and draws only the arrow and the word; the crack is black. The arrow tip lands at (856,1026), inside the void that spans x829-862, so red is on the thing it judges. The 'depicts' omits the mouth change from smile to grimace, but that reinforces rather than contradicts."
+      },
+      "C5": {
+        "pass": true,
+        "note": "Two things beyond the copy: the crack is directly under the figure's feet, so the problem is where he already stands, and he is smiling in panel one - the unnamed problem costs him nothing he can feel. Neither is in 'you have never named the problem'."
+      },
+      "verdict": "keep",
+      "suggestion": ""
+    },
+    {
+      "slide": 9,
+      "C1": {
+        "pass": true,
+        "note": "Two message cards, one report table, the question card's route struck and the button card's route arrowed into the single written row. That is the slide's stated claim."
+      },
+      "C2": {
+        "pass": false,
+        "note": "The 'why' says the drawing shows 'the same outcome was fed by both cards, so the report is not merely short a column, it writes one card's result down under the other card's name. That is why the heading can say lies rather than omits.' A layman does not read that. The loudest mark in the drawing is a 40x40px red X centred at (582,953) sitting squarely on the dashed route - measured, the dashed line passes through y~953 at x=582 - and an X on a route means the route is cut. The reading a layman takes is 'the demand ad never reaches the report', which is omission, the exact reading the 'why' claims the drawing defeats. The convergence the argument rests on is real but invisible at reading size: the dashed line ends at (625,965) and the solid arrowhead at (625,972), both on the written row (y954-981), but those are 3px strokes underneath a 40px X."
+      },
+      "C3": {
+        "pass": true,
+        "note": "Gives a reason - converging lines rather than a missing column is why the heading can say lies. The reason is sound; the drawing just does not carry it."
+      },
+      "C4": {
+        "pass": true,
+        "note": "'Depicts' is accurate to the marks. Red X draws no substance and sits on the route it judges. Cards match slide 1's two shapes, though their vertical order is flipped (here '?' on top, button below; slide 1 has button on top)."
+      },
+      "C5": {
+        "pass": true,
+        "note": "Both routes terminating on one row is a structural fact the copy never states. It is drawn - just outweighed by the X."
+      },
+      "verdict": "replace",
+      "suggestion": "Take the red off the route and put it on the row. Draw both routes solid and arrowed so both visibly reach the same written row, then ring that one row in red and mark it with the button card's glyph only. The report is then seen crediting one card for a row two cards fed, which is a lie. As drawn, a red X on the line says the line was cut, which is an omission."
+    },
+    {
+      "slide": 10,
+      "C1": {
+        "pass": true,
+        "note": "A card of writing, one arrow out, one option crossed. The sentence picks the job."
+      },
+      "C2": {
+        "pass": false,
+        "note": "The 'why' claims 'the choice is already spent and not recoverable' and 'the other job is no longer available to it'. A red X through a box does not say that to anyone. It says 'not this one' - prescriptive, a recommendation. Nothing in the marks encodes already, spent, or unrecoverable; there is no elapsed time, no consumed thing, no closed door. A layman reads a two-option diagram with one option rejected."
+      },
+      "C3": {
+        "pass": true,
+        "note": "After a restatement opener it does give a reason: the crossed box is offered as the beat the closing line lacks. The reason is stated; it just is not what the box draws."
+      },
+      "C4": {
+        "pass": false,
+        "note": "This doodle is slide 1's doodle with the box contents deleted. Measured: slide 1 is x387-743 (356 wide), slide 10 is x390-745 (355 wide); same source card with three lines, same two right-hand boxes, same arrows up-right and down-right. On slide 1 those right-hand boxes carry writing and mean 'the two messages'; here the identical boxes are empty and mean 'the two jobs'. Same mark, two referents, two slides. Worse, slide 1 seats the button/lead-gen box in the top slot (y945-1023) and the '?'/demand box in the bottom slot (y1063-1140); slide 10 arrows into the top slot and puts the red X through the bottom one. The closing frame therefore reads as 'pick lead gen, cross out demand' - directly against the post's argument that neither is the wrong job."
+      },
+      "C5": {
+        "pass": false,
+        "note": "The heading is six words: 'The sentence picks the job'. The drawing is a sentence, an arrow, and a crossed alternative - a one-to-one transcription of those six words. Because both boxes are blank, the drawing cannot name a job, cannot say which job was picked, and cannot reach the second half of the copy ('the job picks the metric'). It carries no fact the line above it does not already carry."
+      },
+      "verdict": "replace",
+      "suggestion": "Put the contents back in the two boxes - the button rect in one, the '?' in the other - so the drawing can say which job the sentence picked instead of pointing at two blanks. Then either give each box the metric it drags behind it (a filled report row under the button box, an empty one under the '?') so the drawing reaches 'the job picks the metric', or drop the X entirely and simply let the arrow land, since the closing beat is that the sentence already assigned the job, not that one job is wrong."
+    }
+  ],
+  "regressions": [
+    "Slide 10 now reuses slide 1's diagram at the same size and position (x390-745 vs x387-743) with the two output boxes emptied. The cover's whole point was that the boxes differ by what is written in them; the closer deletes that writing, so the deck's strongest visual rhyme now lands on two blanks.",
+    "Because slide 10 keeps slide 1's top/bottom seating (button top, '?' bottom) and puts the red X through the bottom box, the final frame reads as an endorsement of lead gen over demand - the opposite of the post's thesis.",
+    "The swapped slide 9 drawing flips the vertical order of the two message cards relative to slides 1 and 10 ('?' on top here, button on top there), so no positional convention survives the deck. Not fatal on 9, where the cards carry their own glyphs, but it is what leaves slide 10's blank boxes unreadable.",
+    "Dashed line now carries two meanings across the deck: gaze on slide 4, negated route on slides 9 and 10. Each is unambiguous in place - slide 4's dashes leave a head, the others leave a card - so this is noted, not failed."
+  ],
+  "worst": 10,
+  "summary": "Slides 1-4 hold, and the two-panel crack finally does what four rejected slide-4 drawings could not (verified pixel-identical between panels, red confined to arrow and label); slide 9's red X on the route makes the report read as omitting rather than lying, and slide 10 is slide 1 with the writing scrubbed out of the boxes, which leaves it restating its own headline and reading as a vote for lead gen."
+}

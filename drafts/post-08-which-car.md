@@ -2,6 +2,11 @@
 
 **Marathon check:** icp · p56 · "what happened in the customer's business in the 90 days before they said yes?" — the deck offers that as the unsticker for the "because" bracket in the ICP sentence. This post is the same instinct one tense further back: not what changed before they bought, but what they were using before that, and why they left it. p55's three lists are the same discipline applied after the fact; this is the question that produces the data for them.
 
+**Figure check:** none · the car salesman is a scene from the teaching, not a
+kb/10 figure. Checked §16 (counted it too early) and §24 (gatekeeping);
+neither carries the three-jobs-in-one-question point, and forcing one would
+bury it.
+
 Archetype **3, the contrarian mechanism** — `kb/03-content-system.md` §1.
 Calendar **Week 2, Tue 22**. Proof inventory row 35. Format **text** (both
 sources agree). **Act I**, crimson — same book as posts 6 and 7.
@@ -16,8 +21,22 @@ that the status quo is the real competitor. Post 7 said the message is what
 changes. This is the question that finds out which one you are in — and it is
 the payoff post 6 deliberately did not spend.
 
-**Numbers:** none. Third post running with nothing for the register to gate,
-which is worth noticing: the account is not only a numbers account.
+**Numbers:** two, both 🟡, both registered 2026-10-02 under *Buyer behaviour*
+in `internal/claim-register.md`. Dixon & McKenna's 40–60% no-decision range
+(HBR, June 2022) and the 44/56 split from *The JOLT Effect* (2022), off a study
+of 2.5m recorded sales calls. 🟡 means **attributed, never asserted** — the copy
+says "Dixon and McKenna put it at", not "40 to 60% of deals die here".
+
+Added on Vatsal's ruling 2026-10-02, replacing a weak-version slide he rejected.
+He asked for a statistic rather than an anecdote because this is a sales-facing
+question, which was the right call: there is no registered anecdote for it, and
+a composite would have read as one.
+
+**The trap in the number, recorded because it cuts against our own post 6.**
+The research says status-quo preference is only **44%** of no-decision losses;
+the other 56% are buyers who wanted to move and could not decide. Post 6 said
+the status quo is the real competitor and did not split it. That is the
+comfortable half. Post 8 uses the split rather than restating the headline.
 
 **Figure:** none. The car salesman is a scene, not a figure from `kb/10` — no
 row to log, no re-cut window to respect.
@@ -26,31 +45,17 @@ row to log, no re-cut window to respect.
 
 ## FINAL — ship this one
 
-A car salesman asks one question before anything else.
+40 to 60% of qualified B2B pipeline ends in no decision. Dixon and McKenna split that number and only 44% of it is the status quo — the rest wanted to move and could not decide.
 
-"Which car were you driving before?"
+Two different opponents, and one discovery question tells you which one you are sitting in. It hands you budget and urgency on the way past, without you asking for either.
 
-Not what you want. Not your budget. What you had.
+The deck is how a car salesman gets all three before the test drive.
 
-Because that one answer does three jobs. The car you were driving is your budget, stated without anyone having to say a number. It tells him whether you have bought a car before or are doing this for the first time. And how fast you answer tells him whether you have actually decided or are spending a Saturday.
-
-Three things, one question, before the test drive.
-
-Most B2B discovery asks the weak version of it. "What are you using today?" You get a tool name and learn almost nothing.
-
-The strong version is one tense back. What were you using before that, and why did you stop?
-
-Someone who has switched before will switch again. Someone who has never switched is not a harder sell, it is a different sale — you are not up against a vendor, you are up against something nobody in the building has questioned.
-
-What they paid last time is your price anchor, and they hand it over without you asking a budget question.
-
-And the reason they left the last one is the reason they will eventually leave you.
-
-The answer I hear most often is a version of "nothing, someone built a spreadsheet and left." That is not a competitor. That is a decision nobody has revisited since.
+The part I would add to it: the reason they left their last tool is the reason they will eventually leave you. That turns a qualification question into a retention signal you can actually score.
 
 What is the one question you ask that does more than one job?
 
-#GTMEngineering
+#GTMEngineering #B2BSales #SalesDiscovery #Qualification #RevOps
 
 ---
 
@@ -71,5 +76,22 @@ closed on "go and look at X". Three counting tasks in a row reads as a format,
 so this one invites the reader's own question instead. `gtm-post` §4 wants the
 close to be something a peer would actually reply to.
 
-**Confidentiality:** no employer, no client, no number. Nothing here touches
-Asset 3.
+**Caption length — rewritten twice on 2026-10-02.** The text-post caption ran
+the full argument, which is correct for text and wrong for a document post. The
+first cut shortened it but kept every beat, so it was still a restatement of the
+deck at two-thirds the length; Vatsal caught that.
+
+The rewrite does a job the deck cannot. `kb/08` specs a carousel caption at
+150–300 characters to earn the swipe, but `kb/09` says the algorithm reads the
+caption and never the slides, so the topic vocabulary has to live in the copy or
+the deck builds no authority at all. Those conflict here, and `kb/09` sets the
+tiebreak itself: authority wins. So the caption runs to ~700 characters rather
+than the swipe-only maximum above,
+carrying pipeline, no decision, status quo, discovery, qualification, budget,
+urgency and retention signal in sentences, and carrying the one argument that is
+on no slide — the retention-signal wedge. Everything the deck already teaches is
+stated once as a reason to swipe, never developed.
+
+**Confidentiality:** no employer, no client, no number *of his own*. The two
+figures are Dixon & McKenna's, registered 🟡 and attributed in the copy by name.
+Nothing here touches Asset 3.

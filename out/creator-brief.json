@@ -1,0 +1,115 @@
+{
+  "post": "Lead gen and demand creation are not different channels. Same product, same feed, same money \u2014 what makes an ad one or the other is the SENTENCE written on it. Lead-gen copy assumes the reader already chose the category and spends words on offer/proof/urgency. Demand copy cannot assume that and spends words on making the problem visible.",
+  "slides": [
+    {
+      "slide": 1,
+      "kind": "cover",
+      "heading": "Same jar. / Different sentence.",
+      "strap": "Lead gen and demand creation are not channels. They are messages.",
+      "copy": [],
+      "currently": [
+        "two_ads_one_shape"
+      ],
+      "catalogue_top10_for_this_slide": [
+        "known_visitor (3) \u2014 Already in the CRM, and back on the pricing page. Not a new lead.",
+        "sentence_picks_the_job (2) \u2014 One card with writing on it, one arrow leaving it, and the other option crossed out. The choice is already made."
+      ]
+    },
+    {
+      "slide": 2,
+      "kind": "page",
+      "heading": "Two teams,<br>one <u>argument</u>",
+      "strap": "",
+      "copy": [
+        "Demand gen books brand slots. Lead gen books search.",
+        "They are arguing about where to buy the space.",
+        "<i>The channel is not the variable.</i>"
+      ],
+      "currently": [
+        "arguing_over_channel"
+      ],
+      "catalogue_top10_for_this_slide": [
+        "arguing_over_channel (7) \u2014 Two people arguing across a signpost while the thing they are arguing about lies on the ground between them.",
+        "needle (3) \u2014 The find was real. The search was not clever.",
+        "known_visitor (3) \u2014 Already in the CRM, and back on the pricing page. Not a new lead.",
+        "ad_poster (3) \u2014 One ad in a frame. Deliberately unremarkable, because it is not the variable.",
+        "streetlight_search (2) \u2014 Searching under the lamp because the light is better there."
+      ]
+    },
+    {
+      "slide": 3,
+      "kind": "page",
+      "heading": "What lead-gen<br>copy <u>assumes</u>",
+      "strap": "",
+      "copy": [
+        "That you already know you want the thing.",
+        "So every word goes on offer, proof and urgency.",
+        "<i>It answers \"why us\".</i>"
+      ],
+      "currently": [
+        "already_choosing"
+      ],
+      "catalogue_top10_for_this_slide": [
+        "known_visitor (3) \u2014 Already in the CRM, and back on the pricing page. Not a new lead."
+      ]
+    },
+    {
+      "slide": 4,
+      "kind": "page",
+      "heading": "What demand<br>copy <u>assumes</u>",
+      "strap": "",
+      "copy": [
+        "That you have never named the problem.",
+        "So every word goes on making the problem visible.",
+        "<i>It answers \"why this at all\".</i>"
+      ],
+      "currently": [
+        "problem_made_visible"
+      ],
+      "catalogue_top10_for_this_slide": [
+        "problem_made_visible (4) \u2014 A sack with a torn corner and the spill trailing back to where it started. The trail is old. The mark on the tear is new.",
+        "spreadsheet (3) \u2014 The incumbent. It has never discounted and never lost a deal.",
+        "intent_ladder (3) \u2014 Three rungs of buying intent, with the same topic sitting on all of them.",
+        "icarus (3) \u2014 The wings worked. That was the problem.",
+        "four_specialists (3) \u2014 Four that each do one thing, against one that claims to do all four.",
+        "elephant_in_the_room (3) \u2014 An elephant wedged into the room, pressing on all four walls."
+      ]
+    },
+    {
+      "slide": 9,
+      "kind": "page",
+      "heading": "Which is why your<br>reporting <u>lies</u>",
+      "strap": "",
+      "copy": [
+        "Swap the two sentences and both campaigns look broken.",
+        "The demand one has no reply to count.",
+        "<i>The credit goes to whatever they clicked last.</i>"
+      ],
+      "currently": [
+        "no_column_for_nothing"
+      ],
+      "catalogue_top10_for_this_slide": [
+        "arguing_over_channel (3) \u2014 Two people arguing across a signpost while the thing they are arguing about lies on the ground between them.",
+        "broken_clock (2) \u2014 A stopped clock. Right twice a day, wrong the rest."
+      ]
+    },
+    {
+      "slide": 10,
+      "kind": "cover",
+      "heading": "The sentence / picks the job",
+      "strap": "The job picks the metric. Go and read your last ad out loud.",
+      "copy": [],
+      "currently": [
+        "sentence_picks_the_job"
+      ],
+      "catalogue_top10_for_this_slide": [
+        "sentence_picks_the_job (6) \u2014 One card with writing on it, one arrow leaving it, and the other option crossed out. The choice is already made.",
+        "tool_vs_work (3) \u2014 The tool everyone picks, next to the work nobody posts about.",
+        "sisyphus (3) \u2014 The slope is the job. There is no top.",
+        "dns_plates (3) \u2014 Three records the mail has to clear before anyone decides to read it.",
+        "cost_meter (3) \u2014 A meter reading cents, on a job the market prices in hundreds.",
+        "job_posting (2) \u2014 A role opened. That is a budget decision someone already made."
+      ]
+    }
+  ]
+}

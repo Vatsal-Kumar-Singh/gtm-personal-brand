@@ -1,0 +1,201 @@
+# Post 9 — carousel, the three pigs run the whole way down.
+#
+# The figure is doing structural work rather than decorating a cover: the deck
+# blows down one house per slide, and because the wolf and the gust are drawn
+# from identical numbers in all three frames, the only thing that changes is
+# the house. That is the delta device applied across slides instead of inside
+# one drawing.
+
+post: 9
+title: TOFU/MOFU/BOFU is buying intent, not topic
+
+# Jacket colour comes from the Act, not from here — content/series.yml.
+act: 1
+
+treatments:
+  - Wolf and three houses — the figure carried across every slide
+  - The ladder — intent_ladder, three rungs with one topic on all of them
+  - Under the streetlight — Nasreddin looking where the light is
+  - Three queries, one bucket — cards funnelling into a single bin
+chosen: Wolf and three houses
+chosen_note: >-
+  Specified by Vatsal on 2026-10-06: humanoid wolf looking at three houses on
+  the cover, then the wolf blowing each house down in turn with a pig inside.
+  Five drawings were built for it — wolf_sees_three_houses, three_pigs_one_house,
+  wolf_blows_straw, wolf_blows_sticks, wolf_blows_brick. It beats the other
+  three because the houses are the scoring METHODS and the wolf is the load,
+  which is the register's own reading of the figure rather than a borrowed
+  picture sitting on top of the argument.
+
+slides:
+  - kind: cover
+    title:
+      - Three houses.
+      - One wind.
+    strap: Most intent scoring is the straw one.
+    doodles: [wolf_sees_three_houses]
+    widths: [620]
+    why: >-
+      A wolf on the road looking at three houses of identical shape in straw,
+      sticks and brick, and he has not blown yet. The cover says there are
+      three houses and one wind, and that most intent scoring is the straw
+      one. The drawing withholds which is which on purpose: from where he
+      stands there is nothing to choose between them, which is the whole post
+      — before the test, a topic score and an intent score look the same.
+
+  - kind: page
+    heading: One subject.<br>Three <u>buyers</u>.
+    lines:
+      - '&ldquo;Why is our pipeline data such a mess.&rdquo;'
+      - '&ldquo;CRM migration checklist.&rdquo;'
+      - '<i>&ldquo;Migration cost for 40 seats.&rdquo;</i>'
+    place: centre
+    doodle: three_pigs_one_house
+    width: 560
+    why: >-
+      Three pigs in front of one house, each with a different speech balloon —
+      one subject between them and not one of them asking the same thing. The
+      slide puts three real queries on one topic. The single house behind all
+      three is the topic they share; the balloons differ in length and count
+      because the ask is the only thing separating these buyers, and the ask
+      is invisible to anything scoring the subject.
+
+  - kind: page
+    heading: A classifier files<br>all three the <u>same</u>
+    lines:
+      - Same topic in. Same bucket out.
+      - Three different distances from a decision,
+      - <i>flattened into one number.</i>
+    place: centre
+
+  - kind: page
+    heading: Straw:<br>the <u>keyword</u> match
+    lines:
+      - Fastest to build. Looks like intent scoring.
+      - Holds right up until real volume arrives.
+    place: centre
+    doodle: wolf_blows_straw
+    width: 600
+    why: >-
+      The wolf blowing, the straw house down to a heap with its roof flat on
+      the ground, and the pig that was inside out in the open. The slide says
+      the keyword match is fastest to build and holds until real volume
+      arrives. The wolf is that volume, drawn as the thing that was always
+      coming; the fallen roof keeps its pitch so it is recognisably the same
+      house that stood on the cover.
+
+  - kind: page
+    heading: Sticks:<br>topic plus <u>firmographics</u>
+    lines:
+      - Sturdier. Still the wrong axis.
+      - Company size is not a buying stage.
+    place: centre
+    doodle: wolf_blows_sticks
+    width: 600
+    why: >-
+      The same wolf, the same blow, and the stick house down in the same way,
+      with heavier sticks on the floor. The slide says firmographics are
+      sturdier and still the wrong axis. The frame is drawn identically to the
+      straw one on purpose: a reader who sees the same picture twice concludes
+      the material was never what saved anybody, which is exactly the claim
+      that company size is not a buying stage.
+
+  - kind: page
+    heading: Brick:<br>what they actually <u>do</u>
+    lines:
+      - Slowest to build. The only one still standing.
+      - <i>Behaviour, not subject.</i>
+    place: centre
+    doodle: wolf_blows_brick
+    width: 600
+    why: >-
+      The same wolf blowing just as hard at the brick house, which is still
+      standing, with the pig inside it in a doorway and not looking up. The
+      slide says behaviour is slowest to build and the only one left standing.
+      The wolf and the gust are drawn from the same numbers as the two slides
+      before, so across three frames the only mark that has changed is the
+      house — and the pig, who tells you the outcome without a caption.
+
+  - kind: page
+    heading: The wolf is your<br><u>pipeline</u>
+    lines:
+      - Not a model benchmark. Not a bake-off.
+      - Real buyers, arriving at volume.
+      - <i>That is the only test any of this gets.</i>
+    place: centre
+    doodle: pipeline_equals_wolf
+    width: 760
+    why: >-
+      The word PIPELINE, an equals sign, and the wolf's head. The slide says
+      the test is not a benchmark or a bake-off but real buyers arriving at
+      volume. Written as an equation because the slide's only job is to stop
+      the wolf being read as a metaphor for a model evaluation: he was the
+      buyers all along, and six slides of him blowing houses down mean
+      something different once that is stated.
+
+  - kind: page
+    heading: So why does everyone<br>build in <u>straw</u>?
+    lines:
+      - Because straw is countable.
+      - Keyword in, bucket out, dashboard by Friday.
+    place: centre
+    doodle: straw_bundle
+    width: 330
+    why: >-
+      A bundle of straw, tied once in the middle: cheap, fast and everywhere.
+      The slide asks why everyone builds in straw and answers that straw is
+      countable. The drawing is the material on its own, before it is a house
+      — which is the honest reason it gets chosen, since a bundle like this is
+      a day's work and the brick house on slide 6 is a quarter's.
+
+  - kind: page
+    heading: The <u>swap</u>
+    lines:
+      - Nobody scores topic thinking topic is intent.
+      - They score it because intent is a judgement.
+      - <i>The hard thing was traded for the easy one,</i>
+      - <i>and the label came along.</i>
+    place: centre
+    doodle: hammer_screwdriver_cross
+    width: 240
+    why: >-
+      A hammer and a screwdriver crossed the way a crest crosses two swords.
+      The slide says the hard thing was traded for the easy one and the label
+      came along. Two tools that do entirely different jobs, mounted as though
+      they were interchangeable, is that trade drawn — the swap is only
+      possible if you stop looking at what each one was for.
+
+  - kind: page
+    heading: What is actually<br><u>brick</u>
+    lines:
+      - Comparison language. Seat counts.
+      - A named competitor. A second visit.
+      - A case study opened to the end.
+      - <i>None of it is what the page is about.</i>
+    place: centre
+    doodle: brick_beaming
+    width: 250
+    why: >-
+      One brick, with rays coming off it. The slide lists the signals that
+      actually carry intent and says none of them are what the page is about.
+      The brick is the material those signals build in, and it beams by the
+      same convention the pig does on slide 6 — the catalogue gives rays to
+      the thing that came through the wolf, and this is the list that does.
+
+  - kind: cover
+    title:
+      - Which house is
+      - your scoring in?
+    strap: Open your last twenty high-intent leads. How many were just on topic?
+    doodles: [wolf_sees_three_houses]
+    widths: [600]
+    why: >-
+      The same wolf on the same road looking at the same three houses in straw,
+      sticks and brick. The end card asks which house your scoring is in, and
+      the drawing is the three options to choose between. Repeating the cover
+      is the point rather than a shortage of drawings: on slide one the reader
+      could not tell them apart either, and nine slides have since labelled
+      each one, so the identical picture now asks a question it could not have
+      asked at the front. The earlier version put "before the wind, all three
+      are a house" here and was cut — that is true on the cover and false by
+      the end, because the reader has stopped being the wolf on the road.

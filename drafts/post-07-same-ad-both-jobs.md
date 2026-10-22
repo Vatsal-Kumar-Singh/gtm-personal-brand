@@ -3,6 +3,10 @@
 
 **Marathon check:** messaging · p63 · "Use these six inputs to answer the buyer's three questions." This is the section the first draft needed and did not read. WHO and PROBLEM buy recognition, TRIGGER and OUTCOME buy motivation, APPROACH and PROOF buy confidence — so lead-gen copy can assume recognition is done and spends on confidence, and demand copy cannot and spends on the problem. The post says that plainly rather than importing the vocabulary, because a LinkedIn reader does not have the frame.
 
+**Figure:** none · the two-readers structure is already the shape of the
+argument, so a figure on top of it would be a second structure competing with
+the first. kb/10 §6 — plain is a legitimate outcome.
+
 **Act I**, so the jacket is crimson. Same book as post 6.
 
 **Artefact:** his own curriculum. `internal/open-questions.md` lists *"Lead

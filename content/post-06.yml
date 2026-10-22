@@ -14,6 +14,11 @@ title: You are not losing to competitors
 act: 1
 
 
+treatments_waived: >-
+  Built 2026-09-23, before the offer-options-first habit was agreed on
+  2026-09-28. The torn-page card was chosen without alternatives being put
+  up. Recorded rather than back-filled.
+
 slides:
   - kind: page
     heading: Armour where they<br><u>aren't</u> hit
@@ -23,5 +28,10 @@ slides:
       - <i>Your closed-lost report is the survivors.</i>
       - <i>The status quo took the rest.</i>
     doodle: walds_bomber
+    why: >-
+      The dots are damage on the bombers that came home and the ringed
+      zones are where the ones that did not come home were hit. The
+      drawing is the only place the absence is visible; the copy can only
+      assert it.
     width: 380
     place: centre

@@ -3,6 +3,9 @@
 
 **Marathon check:** motion · p76 · "A channel decision answers four things" — declaring `none` here was wrong and the gate said so: the post names CRM, channel attribution, outbound and GEO/AEO as the three pillars of the role, which is motion vocabulary throughout. The deck treats channel choice as a decision with four inputs; this post treats owning that decision as part of the job description. No conflict — different altitude.
 
+**Figure check:** none · a role description. No proposition in it needs a
+figure.
+
 Scope: this post *introduces the role*. Not impact, not a deep dive. Outbound
 gets its own post later.
 

@@ -1,0 +1,139 @@
+# Post 10 — carousel, six slides.
+#
+# `kb/08` and `kb/04` both say text for this one. Overridden 2026-10-09 on
+# Vatsal's call, and the fable is the reason it survives the change: the blind
+# men are already three separate accounts, so the deck has a natural slide per
+# account instead of an argument chopped into pieces.
+#
+# Six, not twelve. The three accounts are the whole middle; padding it to
+# eleven would mean inventing beats the fable does not have.
+
+post: 10
+title: A marketer sits in three mindsets
+
+# Jacket colour comes from the Act, not from here — content/series.yml.
+# Act I, crimson. This is the LAST post in the book: 6 status quo, 7 the
+# message is the variable, 8 the question, 9 intent is not topic, 10 the
+# three mindsets.
+act: 1
+
+length_waived: >-
+  Six slides, not the 8-12 gtm-post §6 asks for. The fable supplies exactly
+  three accounts — snake, tree, fan — and the deck is those three between a
+  cover that poses the animal and an end card that reveals it. Padding to
+  eleven would mean inventing beats the figure does not have, which is the
+  failure the slide-count rule exists to prevent in the first place. Vatsal's
+  call, 2026-10-09.
+
+treatments:
+  - One account per slide — snake, tree, fan, then the animal
+  - Three hats — the same figure changing headgear slide to slide
+  - The argument — three colleagues each stating their complaint
+  - Walk round — the same elephant from three camera positions
+chosen: One account per slide
+chosen_note: >-
+  Chosen 2026-10-09 because it is the only one of the four where the reader
+  does the work. Slides 2 to 4 show a snake, a tree and a fan with no elephant
+  in sight, so the reader is holding three unrelated objects when slide 5
+  reveals they are one animal. The hats version states the answer on every
+  slide; the camera version needs the elephant visible throughout, which
+  gives the game away on slide 1.
+
+slides:
+  - kind: cover
+    title:
+      - Three men.
+      - One elephant.
+    strap: Every marketing team I have seen argues like this.
+    doodles: [blind_elephant]
+    widths: [560]
+    why: >-
+      The whole animal with three hands on three different parts of it. The
+      cover says three men and one elephant and that every marketing team
+      argues like this. Showing the animal once at the front is what makes the
+      next three slides work: the reader is told there is one creature, then
+      shown a snake, a tree and a fan, and has to carry the contradiction
+      themselves rather than being told about it.
+
+  - kind: page
+    heading: He has the trunk.<br>He says <u>snake</u>.
+    lines:
+      - This is the ICP mindset.
+      - The actual person, on an actual Tuesday,
+      - with a problem they have not named yet.
+    place: centre
+    doodle: snake_coiled
+    width: 340
+    why: >-
+      A snake in one long S with its head raised and its tongue out, and no
+      elephant anywhere on the slide. The copy says the man holding the trunk
+      says snake, and that this is the ICP mindset. Drawing only the snake is
+      the point: this is what the trunk honestly feels like from where he is
+      standing, and the ICP mindset is not wrong either, it is just the only
+      part of the animal its owner has ever touched.
+
+  - kind: page
+    heading: He has the leg.<br>He says <u>tree</u>.
+    lines:
+      - This is the salesperson.
+      - How it gets sold out loud, by someone
+      - who is not you, on a call you are not on.
+    place: centre
+    doodle: tree_plain
+    width: 260
+    why: >-
+      One straight trunk, one round canopy, standing on its own ground line.
+      The copy says the man holding the leg says tree, and that this is the
+      salesperson. The tree is drawn solid and upright because that account is
+      not a guess — a leg really does feel like a trunk, and a seller really
+      is describing something that exists. Same device as the snake: the
+      elephant stays off the slide so the reader keeps collecting objects.
+
+  - kind: page
+    heading: He has the ear.<br>He says <u>fan</u>.
+    lines:
+      - This is the tech team.
+      - What has to be true for this to run,
+      - and what breaks quietly at volume.
+    place: centre
+    doodle: fan_open
+    width: 280
+    why: >-
+      An open folding fan, ribs radiating from the pivot. The copy says the
+      man holding the ear says fan, and that this is the tech team. The ribs
+      matter: a fan without them is a semicircle, and the thing that makes an
+      ear feel like a fan is precisely that it is a broad surface on a
+      structure. Third and last object before the slide that joins them.
+
+  - kind: page
+    heading: All three are<br><u>partly</u> right
+    lines:
+      - Right for the buyer and unsellable gets built and never used.
+      - Sells and cannot run gets built and abandoned.
+      - <i>Runs beautifully against no real problem is the</i>
+      - <i>most expensive, because it looks like success.</i>
+    place: centre
+    doodle: three_hats
+    width: 320
+    why: >-
+      The same person wearing the ICP, the seller and the builder in turn.
+      This is the slide where the three objects become one animal, and the
+      drawing has to carry the turn: one figure, three roles, rather than
+      three figures. The copy prices each omission in order, so the drawing
+      shows the only arrangement where nobody is omitted — the person who
+      changes hats is the person who decides what gets built.
+
+  - kind: cover
+    title:
+      - Walk round
+      - the elephant
+    strap: Which of the three do you skip?
+    doodles: [blind_elephant]
+    widths: [520]
+    why: >-
+      The same animal with the same three hands on it, closing where the deck
+      opened. The end card says to walk round the elephant and asks which of
+      the three you skip. Repeating the cover is the device: on slide 1 the
+      reader had not met the snake, the tree or the fan, so the same picture
+      now contains three things they have since been handed, and the question
+      is answerable where at the front it would not have been.

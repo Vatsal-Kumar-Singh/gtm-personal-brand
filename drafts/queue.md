@@ -3,6 +3,8 @@
 
 **Marathon check:** none · a scheduling queue, not a draft. Each post it lists carries its own check.
 
+**Figure check:** none · a scheduling queue, not a draft.
+
 The 25-post backlog from shipped work lives in `kb/04-proof-inventory.md`. This
 file is for **new** material as it occurs.
 

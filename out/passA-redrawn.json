@@ -1,0 +1,164 @@
+[
+  {
+    "name": "arguing_over_channel",
+    "depicts_now": "Two people with open mouths on either side of a two-armed signpost, each with a speech balloon holding the same two lines of writing. The same two lines are written again on a card lying face up on the ground between them. All three marks are identical.",
+    "previously_failed": [
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q6"
+    ]
+  },
+  {
+    "name": "ask_the_box",
+    "depicts_now": "A person with a speech balloon holding two lines of writing, and the same balloon coming back from a crate marked LLC with nothing written in it.",
+    "previously_failed": [
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q6"
+    ]
+  },
+  {
+    "name": "chain",
+    "depicts_now": "Three boxes in a row joined by arrows: FDD, then LLC, then a box with a face in it. The document ends as a person.",
+    "previously_failed": [
+      "Q1",
+      "Q2",
+      "Q3"
+    ]
+  },
+  {
+    "name": "cross_out",
+    "depicts_now": "A card with two lines of writing on it and a single red X drawn corner to corner across it. Tried it. Did not work.",
+    "previously_failed": [
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+    ]
+  },
+  {
+    "name": "duplicates",
+    "depicts_now": "Four identical stick figures in a row. The last three have a red X drawn across the face, so only the first one is left standing.",
+    "previously_failed": [
+      "Q2",
+      "Q3",
+      "Q5",
+      "Q6"
+    ]
+  },
+  {
+    "name": "filing_full_of_people",
+    "depicts_now": "A public document whose lines of text are the people themselves.",
+    "previously_failed": [
+      "Q6"
+    ]
+  },
+  {
+    "name": "merge_cards",
+    "depicts_now": "Two cards, one reading SMITH and one reading SMYTHE, with an arrow from each converging on a third card that carries a face and one of the two spellings. The other spelling is not on the third card.",
+    "previously_failed": [
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q6"
+    ]
+  },
+  {
+    "name": "nametag",
+    "depicts_now": "A badge with J. SMITH written large across it and PRINCIPAL beneath, and a red question mark sitting on the name. Probably is the caveat.",
+    "previously_failed": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q6"
+    ]
+  },
+  {
+    "name": "one_row_for_two_ads",
+    "depicts_now": "Two message cards, one carrying a button and one a question mark, each with an arrow running into the same row of a report table. That row is ringed in red, and the only thing written in it is the button.",
+    "previously_failed": [
+      "Q6"
+    ]
+  },
+  {
+    "name": "person_eureka",
+    "depicts_now": "A lightbulb hanging clear above a smiling figure, whose dashed sight line runs across to a card with one line written on it.",
+    "previously_failed": [
+      "Q4",
+      "Q6"
+    ]
+  },
+  {
+    "name": "price_tag",
+    "depicts_now": "A stack of three filings with a tag on a string hanging off the top one, and $2,000 written on the tag.",
+    "previously_failed": [
+      "Q2",
+      "Q4",
+      "Q6"
+    ]
+  },
+  {
+    "name": "receipt_free",
+    "depicts_now": "A receipt with three lines of writing, a rule, and a total reading $2,000 with a single red line struck through it and $0 written beside it in black.",
+    "previously_failed": [
+      "Q2",
+      "Q5",
+      "Q6"
+    ]
+  },
+  {
+    "name": "sentence_lands_on_a_job",
+    "depicts_now": "An ad card carrying a short line and a button, with one arrow leaving it and landing inside a box of tally marks. Below that box is a second box with a face in it, which nothing points at.",
+    "previously_failed": [
+      "Q6"
+    ]
+  },
+  {
+    "name": "stamp_public",
+    "depicts_now": "A filing \u2014 page outline, three lines of writing \u2014 with PUBLIC stamped across its corner at an angle, so the word runs off the page edge.",
+    "previously_failed": [
+      "Q4"
+    ]
+  },
+  {
+    "name": "thin_catch",
+    "depicts_now": "A deep net hanging open off a pole, its mesh drawn as diamonds all the way down, with one small fish at the bottom of the bag.",
+    "previously_failed": [
+      "Q3",
+      "Q6"
+    ]
+  },
+  {
+    "name": "tier_bins",
+    "depicts_now": "Three bins labelled A, B and out, with 625, 1574 and 11878 written under them. A is a sliver, B is barely wet, out is nearly full.",
+    "previously_failed": [
+      "Q1",
+      "Q2",
+      "Q6"
+    ]
+  },
+  {
+    "name": "two_ads_one_shape",
+    "depicts_now": "The same card twice. The top one carries a short line and a button and its arrow lands in a box of tally marks; the bottom one carries two longer lines and a question mark and its arrow lands in a box with a face in it.",
+    "previously_failed": [
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q6"
+    ]
+  },
+  {
+    "name": "walds_bomber",
+    "depicts_now": "A bomber seen from above, peppered with black holes on the wingtips, the fuselage and the tail. Two dashed red rings mark the engine bays, which carry no holes at all, and a red arrow runs from the words NOT HIT into the left ring.",
+    "previously_failed": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q6"
+    ]
+  }
+]

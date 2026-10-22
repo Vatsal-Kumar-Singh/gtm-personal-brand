@@ -1,0 +1,88 @@
+{
+  "n": 235,
+  "stamp": "2026-10-01T23:38:18",
+  "source": "content\\post-07.yml",
+  "text": "Same jar, different sentence\n\nSame jar.\n\nDifferent sentence.\n\nLead gen and demand creation are not channels. They are messages.\n\nTwo teams, one argument\n\nDemand gen books brand slots. Lead gen books search.\n\nThey are arguing about where to buy the space.\n\nThe channel is not the variable.\n\nWhat lead-gen copy assumes\n\nThat you already know you want the thing.\n\nSo every word goes on offer, proof and urgency.\n\nIt answers \"why us\".\n\nWhat demand copy assumes\n\nThat you have never named the problem.\n\nSo every word goes on making the problem visible.\n\nIt answers \"why this at all\".\n\nOne jar. Two sentences.\n\nThe same feed.\n\nThe same slot.\n\nThe same money.\n\nThe lead-gen sentence\n\n\"A2 ghee. Free delivery on your first jar.\"\n\nAlready buys ghee.\n\nComparing brands.\n\nIt was happening\n\nanyway.\n\nThe demand sentence\n\n\"You have never asked what your oil is made of.\"\n\nCooks in refined oil.\n\nHad no problem.\n\nHas one now.\n\nSo what actually changed?\n\nThe product.\n\nThe feed.\n\nThe budget.\n\nThe sentence.\n\nNothing else.\n\nWhich is why your reporting lies\n\nSwap the two sentences and both campaigns look broken.\n\nThe demand one has no reply to count.\n\nThe credit goes to whatever they clicked last.\n\nThe sentence\n\npicks the job\n\nThe job picks the metric. Go and read your last ad out loud.",
+  "gate_errors": [],
+  "gate_warnings": [
+    {
+      "slide": 2,
+      "check": "orphan",
+      "severity": "warn",
+      "message": "paragraph ends with a stranded fragment: \" where to buy the space.\"",
+      "value": "14%"
+    },
+    {
+      "slide": 5,
+      "check": "paint-outside-box",
+      "severity": "warn",
+      "message": ".body paints ink 6px below its own box, in the gap before the sheet edge \u2014 box-based layout cannot see this",
+      "value": "6px"
+    },
+    {
+      "slide": 6,
+      "check": "bottom-gap",
+      "severity": "warn",
+      "message": "287px of empty paper below the last ink \u2014 the slide stops early",
+      "value": "287"
+    },
+    {
+      "slide": 6,
+      "check": "ink-density",
+      "severity": "warn",
+      "message": "slide is 1.6% ink \u2014 thin for a 1080x1350 card",
+      "value": "0.016"
+    },
+    {
+      "slide": 7,
+      "check": "bottom-gap",
+      "severity": "warn",
+      "message": "371px of empty paper below the last ink \u2014 the slide stops early",
+      "value": "371"
+    },
+    {
+      "slide": 7,
+      "check": "ink-density",
+      "severity": "warn",
+      "message": "slide is 1.4% ink \u2014 thin for a 1080x1350 card",
+      "value": "0.014"
+    },
+    {
+      "slide": 8,
+      "check": "bottom-gap",
+      "severity": "warn",
+      "message": "304px of empty paper below the last ink \u2014 the slide stops early",
+      "value": "304"
+    },
+    {
+      "slide": 8,
+      "check": "ink-density",
+      "severity": "warn",
+      "message": "slide is 1.3% ink \u2014 thin for a 1080x1350 card",
+      "value": "0.013"
+    },
+    {
+      "slide": 1,
+      "check": "doodle-fit",
+      "severity": "warn",
+      "message": "'two_ads_one_shape' was chosen over the ranked best (known_visitor); the reason is recorded on the slide.",
+      "value": ""
+    },
+    {
+      "slide": 3,
+      "check": "doodle-fit",
+      "severity": "warn",
+      "message": "'person_eureka' was chosen over the ranked best (stamp_public); the reason is recorded on the slide.",
+      "value": ""
+    },
+    {
+      "slide": 9,
+      "check": "doodle-fit",
+      "severity": "warn",
+      "message": "'one_row_for_two_ads' was chosen over the ranked best (two_ads_one_shape); the reason is recorded on the slide.",
+      "value": ""
+    }
+  ],
+  "judge": {},
+  "independence": "UNJUDGED"
+}

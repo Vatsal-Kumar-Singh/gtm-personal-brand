@@ -3,6 +3,11 @@
 
 **Marathon check:** positioning · p24 · "Positioning makes clear who your product is best for" — the deck's three questions. The manifesto points the same objection at GTM tooling rather than at product positioning.
 
+**Figure check:** cargo cult (kb/10 §6) · considered and rejected. It fits
+copying a workflow screenshot, but the manifesto is about tooling getting
+easier rather than about imitation, so the fit is approximate and kb/10 says
+near-miss is worse than none.
+
 ---
 
 ## Version A — his draft, grammar only

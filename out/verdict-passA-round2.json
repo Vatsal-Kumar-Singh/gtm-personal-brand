@@ -1,0 +1,190 @@
+{
+  "round": 2,
+  "benchmark": "same_crack_now_named",
+  "rulings_on_pushback": {
+    "duplicates": "UPHELD - house style working, not a defect. The four figures are one geometry translated (x=40/158/276/394, same _head(x,62,26,'flat') and the same body path), so they are identical in source. The divergence is WOBBLE=4.5 turbulence, which is a single filter over the whole svg and therefore samples different noise at different x. Measured at 330px: the four figures' bounding boxes differ by at most 1px, and per-pixel divergence between geometrically identical marks runs 42-52% of ink. The benchmark itself measures 48% divergence between its two cracks, which are generated from one helper and whose depicts explicitly says 'The crack is unchanged between the two panels' - and it was passed. A per-pixel identity test therefore measures the filter, not the drawing, and cannot be applied to one drawing and not the benchmark. Separately verified: the red is now exactly (178,59,34) with 387 exact pixels and that as the modal value, so last round's off-palette (189,86,62) defect is gone, and the X lives wholly inside the head circle (endpoints at radius 25.5 of a 26 circle) so no red stroke runs parallel to a limb.",
+    "cross_out": "UPHELD - a red pixel budget is the wrong test here. Verified in source and on the page: the X is 'M26 24 L176 120' and 'M176 24 L26 120', which are exactly the four corners of the black rect (x=26 y=24 w=150 h=96), so all four termini land on black, and the card plus its two rules stay fully legible underneath. Red therefore adds only the judgement and draws no substance. A strike has to span what it cancels, so its area scales with the cancelled object; the benchmark's red is small because a word and an arrowhead are small. I measure 3,413 exact-accent pixels at 330px against the benchmark's 255, which confirms the creator's 3,405 vs 262 - the ratio is real and it is not evidence of anything. CAVEAT on the record: at 35% of this drawing's total ink (3,964 red of 11,178 ink) this is the highest red share in the set, and it only reads as annotation because the black card underneath is complete; the same budget laid over a thinner black mark would fail Q5. Also noted but not failed: cross_out's median rendered stroke at 200px is 5.0px against a set median of 2.0px and the benchmark's 2.0px, because its viewBox is 196 units where the set's is ~470 - it is the fattest pen in the catalogue at equal display width.",
+    "nametag": "REJECT THE PREMISE, KEEP THE RESULT. I rendered the variants at 200px rather than argue it. 'REGISTERED PRINCIPAL' at font-size 26 does overrun the 280-unit card on both sides, which is exactly the round-one defect - but at font-size 22 it sits inside the card, and at 18-19 it clears with the 10% margins the round-one fix asked for and still resolves at 200px. So 'cannot be legible in a 200px frame at any size' is false: it was a choice, not a constraint, and the choice costs the one word that makes the badge a claim about a public record rather than a generic job title, in a deck whose whole subject is public filings. That said, the drawing as delivered passes all six criteria - PRINCIPAL reads at 200px, the depicts is a true inventory, and the red ? lands on the name - so the demotion does not fail it. Put REGISTERED back at font-size 18 if the registry is meant to be in the picture."
+  },
+  "drawings": [
+    {
+      "name": "arguing_over_channel",
+      "Q1": {"pass": true, "note": "Two figures, two balloons, the two-armed post and the card all resolve at 200px; the balloon rules read as writing."},
+      "Q2": {"pass": false, "note": "The depicts ends 'All three marks are identical.' They are not. two_rules() defaults to w1=132, w2=104 and both balloons call it with the defaults, but the card calls two_rules(186, 366, 128, 100) - the card's two rules are 4 units shorter each. The load-bearing claim of the drawing is provable sameness across three places and the source does not deliver it."},
+      "Q3": {"pass": true, "note": "Two open mouths, matching balloons and a two-way signpost read as 'arguing about which way to send the same thing'."},
+      "Q4": {"pass": true, "note": "The identical content in both balloons is the argument, not the signpost."},
+      "Q5": {"pass": true, "note": "No red used."},
+      "Q6": {"pass": false, "note": "The card on the ground is a tilted quadrilateral - M150 342 L392 330 L402 400 L160 412 Z, a -2.8 degree slope - but its two rules are drawn dead level at y=366 and y=390, so at 330px the top rule visibly converges on the card's top edge and the writing floats over the card instead of sitting on it. Every other card in the set (merge_cards, filing stamp) wraps its content in a rotate() group. Second: both figures' legs terminate at y=306 while the ground line runs at y=418, so the two figures stand 112 units above the only ground in the drawing and the line touches nothing but the card's bottom-left corner."},
+      "verdict": "redraw",
+      "fix": "Call the card's rules as two_rules(186, 366) so all three marks use the same 132/104 defaults. Wrap the card's rules in <g transform=\"rotate(-2.8 276 378)\"> so they share the card's tilt. Extend both figures' legs from y=306 to y=418 (M{x} 244 L{x-22} 418 / L{x+22} 418) or delete the ground line, so the figures and the ground are in one plane."
+    },
+    {
+      "name": "ask_the_box",
+      "Q1": {"pass": true, "note": "Figure, both balloons and LLC (52 units in a 630-unit viewBox = 16.5px at 200px) all resolve."},
+      "Q2": {"pass": true, "note": "Verified mark for mark. One balloon() helper at 160x82 called twice - x=140 y=20 with two rules, x=140 y=196 with nothing - and a three-face crate carrying LLC. The stray rule under LLC that failed last round is gone."},
+      "Q3": {"pass": true, "note": "Full balloon with the tail at the person, empty balloon with the tail at the crate. A layman reads 'asked it, got nothing back'."},
+      "Q4": {"pass": true, "note": "The delta device on two balloons: identical shape, one empty. The absence is the claim and it has a mark."},
+      "Q5": {"pass": true, "note": "No red used."},
+      "Q6": {"pass": true, "note": "Crate corners close correctly, no doubled lid edge, both tails read as tails. The answering tail stops 12 units short of the crate, which matches the asking tail's own standoff from the head."}
+    ,"verdict": "keep", "fix": ""},
+    {
+      "name": "chain",
+      "Q1": {"pass": true, "note": "Three boxes across the full frame; FDD and LLC set at 56 units in a 558-unit viewBox = 20px at 200px. Crisp, and the head in box three reads at 200px."},
+      "Q2": {"pass": true, "note": "Three boxes, two arrows, FDD then LLC then a face. Matches. The two extra boxes that broke it last round are gone."},
+      "Q3": {"pass": true, "note": "Input code, company, person. The shape of the claim reads without the catalogue."},
+      "Q4": {"pass": true, "note": "The chain stops where the claim stops; the last box holds a face rather than the words 'a person'."},
+      "Q5": {"pass": true, "note": "No red used."},
+      "Q6": {"pass": true, "note": "Even box weight, single closed barbs, no collisions. Border breaks are filter grain, consistent with the set."}
+    ,"verdict": "keep", "fix": ""},
+    {
+      "name": "cross_out",
+      "Q1": {"pass": true, "note": "Card, both inner rules and the X all resolve at 200px."},
+      "Q2": {"pass": true, "note": "A card (rect 26,24,150,96), two rules inside it, one red X corner to corner. Exactly what is on the page."},
+      "Q3": {"pass": true, "note": "A written thing with an X through it is the universal mark for rejected. Reads without gloss."},
+      "Q4": {"pass": true, "note": "The rejected thing is now black on the page before red cancels it, so the mark records an attempt rather than naming one."},
+      "Q5": {"pass": true, "note": "See the pushback ruling. All four X termini land exactly on the black rect's corners, the card stays legible underneath, and red carries only the judgement."},
+      "Q6": {"pass": true, "note": "Rect 5, rules 4, X 5 - consistent within the drawing. Flagged, not failed: at 200px its median stroke run is 5.0px against a set median of 2.0px, because the viewBox is 196 units where the set's is ~470."}
+    ,"verdict": "keep", "fix": ""},
+    {
+      "name": "duplicates",
+      "Q1": {"pass": true, "note": "Four figures and three red Xs resolve at 200px."},
+      "Q2": {"pass": true, "note": "Four figures from one translated geometry, red X on the last three. The strike is now named in the depicts, which was last round's omission."},
+      "Q3": {"pass": true, "note": "Three struck faces and one left alone. No red stroke runs parallel to a limb any more, so nobody reads as having four legs."},
+      "Q4": {"pass": true, "note": "Four of the same reduced to one; the repetition is the argument."},
+      "Q5": {"pass": true, "note": "Exact accent (178,59,34), modal, no opacity. The X sits wholly inside the head circle (endpoints at radius 25.5 of r=26) so it lands on the black head and draws no substance."},
+      "Q6": {"pass": true, "note": "Same X height on all three, no collision with arms, no overrun past head or feet. Bounding boxes of the four figures differ by at most 1px at 330px."}
+    ,"verdict": "keep", "fix": ""},
+    {
+      "name": "filing_full_of_people",
+      "Q1": {"pass": true, "note": "Page, three figures, the ring and PUBLIC all hold at 200px."},
+      "Q2": {"pass": false, "note": "'A public document whose lines of text are the people themselves.' is a caption, not an inventory, and it is also wrong about the marks. The figures are drawn in the left margin at x=88 with arms reaching x=108; the rules are separate marks running from x=140 to 402 beside them. So each row is a figure PLUS two rules, not a line of text that is a person. The sentence also omits the two accent-red loops (the loudest single-colour mark on the page, 1,104 exact-accent pixels) and the PUBLIC stamp entirely - the same omission that failed duplicates last round. Note for the record: the previous judge passed this Q2 on the identical depicts, which was inconsistent with the nine drawings it failed for exactly this."},
+      "Q3": {"pass": true, "note": "A stamped document whose register is a list of people, with one entry ringed. Reads without gloss."},
+      "Q4": {"pass": true, "note": "Not a document - a document whose contents are humans."},
+      "Q5": {"pass": true, "note": "Exact accent, ring only, and it crosses the row's own rules. Draws no substance."},
+      "Q6": {"pass": true, "note": "Both round-one defects fixed and checked: the ring's left extent is x=120 against the middle figure's arm ending at x=108, and its top arc reaches y=150 against row one's second rule at y=132. The PUBLIC stamp's rotated bottom-right corner lands at (423,364) against a page edge at y=405, so it is wholly inside."},
+      "verdict": "redraw",
+      "fix": "Depicts only - no marks need to move. Replace it with the inventory: 'A page with a folded corner and three rows, each one a small stick figure in the margin followed by a long rule and a shorter one. One row's two rules are ringed twice in red. PUBLIC is stamped across the bottom right.' Keep a diary line after it if the voice wants one."
+    },
+    {
+      "name": "merge_cards",
+      "Q1": {"pass": true, "note": "SMITH, SMYTHE and the output SMITH all set at 42 units in a 512-unit viewBox = 16.4px at 200px, and all three read."},
+      "Q2": {"pass": true, "note": "Two named input cards, two converging arrows, an output card carrying a head and one of the two spellings. SMYTHE is not on the output card. Verified."},
+      "Q3": {"pass": true, "note": "Two spellings of one surname collapse into one record that has a face. Identity resolution is visible because the page identifies somebody."},
+      "Q4": {"pass": true, "note": "The output is a person, not a third record - that is the claim, not the merge mechanic."},
+      "Q5": {"pass": true, "note": "No red used."},
+      "Q6": {"pass": true, "note": "Two solid single-barb arrows landing on the output card's left border, the dashed C-curve is gone, both input cards are rects inside rotate() groups so the type shares the tilt, and the bottom-left overshoots are gone. The output card's right border is one continuous stroke - checked at 7x."}
+    ,"verdict": "keep", "fix": ""},
+    {
+      "name": "nametag",
+      "Q1": {"pass": true, "note": "J. SMITH at 44 units in a 320-unit viewBox = 27.5px at 200px; PRINCIPAL at 26 units = 16.25px. Both read at feed size, and nothing is clipped by the border."},
+      "Q2": {"pass": true, "note": "A badge, J. SMITH large, PRINCIPAL beneath, one red question mark sitting on the name. Matches the marks."},
+      "Q3": {"pass": true, "note": "A named badge with a red ? on the name reads as 'this name is probably right', which is the intended claim rather than 'who is this'."},
+      "Q4": {"pass": true, "note": "The doubt attaches to a specific name instead of floating beside a blank card."},
+      "Q5": {"pass": true, "note": "Exact accent, and the ? overlaps the final H of SMITH - it lands on the black mark it judges."},
+      "Q6": {"pass": true, "note": "One-stroke-one-dot _qmark shared with `question`, so the two-dot defect is gone. Type clears the border on both sides."}
+    ,"verdict": "keep", "fix": ""},
+    {
+      "name": "one_row_for_two_ads",
+      "Q1": {"pass": true, "note": "Both cards, the button, the ? and the ringed row all resolve at 200px."},
+      "Q2": {"pass": false, "note": "REGRESSION. The depicts says 'each with an arrow running into the same row of a report table. That row is ringed in red.' The two arrows now land in two DIFFERENT rows, and neither is the ringed one. The table is _box(300,92,150,124) with rules at y=124, 155 and 186, so the bands are 124-155, 155-186 and 186-216. The ellipse is cy=170, which rings the middle band. But _barb(300,140,...) lands in the band above it and _barb(300,200,...) lands in the band below it. Last round both heads landed in the ringed row and this criterion passed; the Q6 fix that pulled them apart to clear the ring took the claim with it."},
+      "Q3": {"pass": false, "note": "On the page a reader sees the top card's arrow strike one row, the bottom card's arrow strike a different row, and a third row between them circled in red. 'Two campaigns, one row' is not readable from that - the drawn relationship is two inputs to two separate places."},
+      "Q4": {"pass": false, "note": "The collapse is the whole argument and it is no longer drawn. With the arrowheads in separate bands the page argues the opposite: the two cards are kept apart."},
+      "Q5": {"pass": true, "note": "Exact accent, ring only, crossing the row's own rules, starting inside the table's left border so it never touches an arrowhead. Draws no substance."},
+      "Q6": {"pass": true, "note": "The four-stroke barb pile-up on the left border is gone - checked at 7x, each arrow is one shaft plus two barb strokes converging on the border, and the ring's left arc clears both. The ring does overshoot the table's right border by 8 units, which reads as the house's deliberately loose hand."},
+      "verdict": "redraw",
+      "fix": "Put both arrowheads back into the ringed band without recreating the pile-up: keep the ellipse at cy=170 rx=76 ry=20 (drop ry from 26 so it stays inside the 155-186 band), and land the barbs at (300,163) and (300,178) - one above and one below the button box at y=160-180, both inside the ringed row and 15 units apart, which is more than the 4-unit separation that caused the original snarl. Approach them at shallower angles: from_offer 'M212 126 L294 160' with _barb(300,163,82,34) and from_problem 'M212 208 L294 181' with _barb(300,178,82,-27)."
+    },
+    {
+      "name": "person_eureka",
+      "Q1": {"pass": true, "note": "Bulb, rays, figure, dashed line and card all resolve at 200px."},
+      "Q2": {"pass": true, "note": "A bulb clear of the head, a smiling figure, a dashed line from the head's rim to a card carrying one rule. Matches."},
+      "Q3": {"pass": true, "note": "Universal idiom - a layman reads 'they had an idea'."},
+      "Q4": {"pass": false, "note": "Still the stock noun. The card is M190 150 h128 v86 with a single anonymous rule at y=188 - nothing identifiable lands on it, so the sight line carries no information. Delete the card and the dashed line and the drawing says exactly what it says now: a lightbulb over a happy stick figure, which is the icon for 'idea'. The docstring claims to borrow the benchmark's device, but the benchmark's sight line is an argument only because there are two of them and they differ; one sight line in one panel has nothing to differ from. By this set's own standard - merge_cards only passed once the cards carried names - a realisation is only visible if the page shows what was realised."},
+      "Q5": {"pass": true, "note": "No red used."},
+      "Q6": {"pass": true, "note": "Both round-one defects fixed: the bulb's collar ends at y=64 against a skull top at y=112, so it is 48 units clear and no longer reads as screwed in; the 'out' arms run from y=190 to y=184, level with the shoulders, so head-plus-arms no longer reads as a goblet."},
+      "verdict": "redraw",
+      "fix": "Give it the delta it claims to borrow. Two panels of the same figure and the same card, generated from one helper: left panel the sight line runs level past the card, right panel it drops onto the card and the bulb appears. Or, if it must stay one frame, write the thing that landed on the card - reuse the SMITH-plus-head mark from merge_cards - so the card is a specific realisation rather than a blank."
+    },
+    {
+      "name": "price_tag",
+      "Q1": {"pass": true, "note": "$2,000 at 46 units in a 489-unit viewBox = 18.8px at 200px, and the three-page stack reads as three pages."},
+      "Q2": {"pass": true, "note": "_page_stack draws three offset pages with folded corners; the string runs from the top page's top edge at (126,72) and terminates on the tag's left point at (190,96); $2,000 is on the tag. Verified."},
+      "Q3": {"pass": true, "note": "Reads as 'these documents cost $2,000'."},
+      "Q4": {"pass": true, "note": "The tag now prices a specific object, so the claim - the filings are already somebody's product - is on the page."},
+      "Q5": {"pass": true, "note": "No red used."},
+      "Q6": {"pass": true, "note": "The final 0 clears the tag's right border by 10 units (about 4px at 200px), so the round-one bisection is fixed, and the stray nub on the tag's right edge is gone."}
+    ,"verdict": "keep", "fix": ""},
+    {
+      "name": "receipt_free",
+      "Q1": {"pass": true, "note": "$2,000 and $0 at 38 units in a 300-unit viewBox = 25px at 200px. The strike is unmistakable at feed size."},
+      "Q2": {"pass": true, "note": "Three rules at y=72/104/136 at stroke 3, a heavier rule at y=160 at stroke 4 sitting directly above the total, $2,000 and $0 both in INK, one accent stroke across the $2,000. Matches."},
+      "Q3": {"pass": true, "note": "Struck price, new price beside it. Reads as 'it used to cost this, now it costs nothing'."},
+      "Q4": {"pass": true, "note": "The same line item in two states with one stroke between them - the delta is the argument."},
+      "Q5": {"pass": true, "note": "Fixed. The total is now black and red only crosses it: the strike runs x=60 to 206 across a black $2,000 spanning roughly x=66 to 203, so it overshoots by a stroke at both ends and lands on the glyphs throughout. Exact accent."},
+      "Q6": {"pass": true, "note": "No black rule crosses the $0 any more and the red strike clears the ragged tear at the bottom. Weight hierarchy is consistent: writing 3, rule 4, border 5, strike 6."}
+    ,"verdict": "keep", "fix": ""},
+    {
+      "name": "sentence_lands_on_a_job",
+      "Q1": {"pass": true, "note": "Card, button, five-bar tally and the face box all resolve at 200px."},
+      "Q2": {"pass": true, "note": "One card with one rule and a button, one arrow, a tally box, a face box with nothing pointing at it. Verified."},
+      "Q3": {"pass": true, "note": "One arrow goes to the counts and the face box gets nothing. The missing second arrow is the point and it is visible."},
+      "Q4": {"pass": true, "note": "Two destinations, one arrow: the choice is drawn."},
+      "Q5": {"pass": true, "note": "No red used."},
+      "Q6": {"pass": true, "note": "Fixed and checked at 4x: one closed barb whose tip sits on the tally box's left border at x=300 rather than inside it, no doubled chevron, and the tally diagonal now stops on the fourth upright (386 against 384, within a stroke)."}
+    ,"verdict": "keep", "fix": ""},
+    {
+      "name": "stamp_public",
+      "Q1": {"pass": true, "note": "PUBLIC at 54 units in a 313-unit viewBox = 34.5px at 200px - the largest type in the catalogue."},
+      "Q2": {"pass": true, "note": "Page outline with a folded corner, three rules at y=116/150/184, stamp rotated -12 degrees. Its rotated left edge lands at x=12 against a page edge at x=30, so the word does run off the page."},
+      "Q3": {"pass": true, "note": "A filing stamped PUBLIC. Reads without gloss."},
+      "Q4": {"pass": true, "note": "Fixed. The stamp now lands on the thing it judges, and 'this particular filing is open' is a claim where a word in an empty box was a label."},
+      "Q5": {"pass": true, "note": "No red used."},
+      "Q6": {"pass": true, "note": "Even frame weight, the paper-fill knockout occludes the third rule cleanly, letters clear the stamp's border on all sides."}
+    ,"verdict": "keep", "fix": ""},
+    {
+      "name": "thin_catch",
+      "Q1": {"pass": true, "note": "The net, the pole and the fish all resolve at 200px; the fish is a small dark mark, which is what 'almost nothing' needs to be."},
+      "Q2": {"pass": false, "note": "REGRESSION - the rewritten depicts overclaims on two counts. 'Mesh drawn as diamonds': the zigzag is coded as 'M a[i] L b[i+1] L a[i+1]' between consecutive rows, which with the two row lines encloses TRIANGLES, and they render unmistakably as triangles at both 330px and 200px. 'All the way down': rows are sampled at t=0, 0.26, 0.52 and 0.78 only, so the lowest mesh sits at y=237 while the bag's bottom vertex is at (168,262) - the bottom 25 units of a 216-unit bag, about 12%, carries no mesh at all, and that bare zone is exactly where the fish sits. This criterion passed last round on the old depicts."},
+      "Q3": {"pass": true, "note": "Fixed. The closed heavy rim is gone and the bag hangs off a pole that runs past it on both sides, so it reads as a net rather than a bowl."},
+      "Q4": {"pass": true, "note": "The disproportion between the vessel and the catch is the argument."},
+      "Q5": {"pass": true, "note": "No red used."},
+      "Q6": {"pass": true, "note": "Fixed. Every strand now terminates on a row and every row on the outline - no strand hangs outside the bag - and the two corner ticks are gone."},
+      "verdict": "redraw",
+      "fix": "Two lines. Add a fifth row at t=1.0 (the bottom vertex) so the mesh reaches the bottom of the bag: change the rows tuple to (0.0, 0.26, 0.52, 0.78, 1.0). Close the cells into diamonds by drawing the mirrored zigzag as well - a second pass of 'M b[i] L a[i+1] L b[i+2]' alongside the existing one - or, if triangles are wanted, change the depicts to say triangles."
+    },
+    {
+      "name": "tier_bins",
+      "Q1": {"pass": true, "note": "Fixed. 11878 at 46 units in a 473-unit viewBox = 19.4px at 200px and the A/B/out labels at 16px; the thousands commas that broke up last round are gone and all five glyph groups read."},
+      "Q2": {"pass": true, "note": "Three bins, labels A/B/out above, 625/1574/11878 below, fill levels at 5%, 13% and 100% of the usable depth. The totals are named, which was last round's omission."},
+      "Q3": {"pass": true, "note": "Three containers, the one labelled 'out' nearly full with by far the biggest number. Reads without gloss."},
+      "Q4": {"pass": true, "note": "The fill level carries the ratio and is computed straight off the counts, so the picture no longer argues with its own numbers."},
+      "Q5": {"pass": true, "note": "No red used."},
+      "Q6": {"pass": true, "note": "The contradictory dots are gone, bin A's right wall is closed and the top-left tick is gone. Hatch ends are ragged in the 'out' bin but stay on the walls."}
+    ,"verdict": "keep", "fix": ""},
+    {
+      "name": "two_ads_one_shape",
+      "Q1": {"pass": true, "note": "Both cards, the button, the ? at 34 units (16.5px at 200px), the tally and the face all resolve."},
+      "Q2": {"pass": false, "note": "'the bottom one carries two longer lines' is false and measurably so. _offer_card's single rule runs x+24 to x+132 - 108 units - and _problem_card's FIRST rule runs x+24 to x+132, the identical 108 units, with a second at x+24 to x+112, 88 units. So neither bottom rule is longer than the top card's 'short line'; one is exactly equal and one is shorter. The drawing's whole claim is that only the writing changed, which makes exactly-which-marks-differ the load-bearing fact, and the depicts describes a length contrast that is not on the page."},
+      "Q3": {"pass": true, "note": "Same card outline twice, different writing, different destination. The delta is visible."},
+      "Q4": {"pass": true, "note": "Fixed. The destinations are now the two jobs - a tally and a person - rather than two more ad cards, so it is no longer a duplication diagram."},
+      "Q5": {"pass": true, "note": "No red used."},
+      "Q6": {"pass": true, "note": "Both cards are _box(x,y,150,92), byte-identical outlines. The ghost barb on the lower shaft is gone, the ? no longer collides with the rule above it, and the stray nub outside the lower card's frame is gone."},
+      "verdict": "redraw",
+      "fix": "One word, no marks move: change the depicts to 'the bottom one carries that same line plus a second shorter one and a question mark'. If the length contrast is wanted on the page instead, shorten _offer_card's rule to x+24 L x+96 - but that helper is shared with sentence_lands_on_a_job and one_row_for_two_ads, so fix the sentence."
+    },
+    {
+      "name": "walds_bomber",
+      "Q1": {"pass": true, "note": "Fixed. The 11-unit dots render at about 9px at 200px and are plainly distinct from the engine pods; NOT HIT at 40 units in a 500-unit viewBox = 16px; both dashed rings read. The pattern of holes and the gaps in it is legible at feed size."},
+      "Q2": {"pass": true, "note": "Verified coordinate by coordinate: 13 dots on the two wingtips, the fuselage and the two tailplanes; two dashed rings, each containing both engine pods on its side (left ring spans x=156-272 against pods at 168-214 and 214-260); zero dots fall inside either ring; the arrow tip at (200,214) is inside the left ellipse. The third ring is gone, as the depicts now says."},
+      "Q3": {"pass": true, "note": "Fixed. NOT HIT with an arrow into the ring is on the page, so the ring can no longer be read as 'the damage is here'."},
+      "Q4": {"pass": true, "note": "The absence pattern is the argument; the rings mark what the data cannot show."},
+      "Q5": {"pass": true, "note": "Exact accent throughout. The rings lie over the black airframe, the arrow lands inside the left ring, and the word is red like the benchmark's CRACK. Red draws no substance - every hole and the whole plane are black."},
+      "Q6": {"pass": false, "note": "The nose is an accidental shape and it survived the redraw. The fuselage path starts at M280 40 and its final curve 'q2 -70 34 -104' from (266,144) ends at (300,40), so 'Z' closes with a 20-unit horizontal bar back to the start while the two sides of the fuselage cross each other underneath it. At 330px this renders as a small X capped with a flat bar - a bowtie or a crossed pennant sitting on the nose - and at 200px it is an 8px dark knot. The round-one note blamed this wedge on the nose ring; the ring is gone and the knot is still there, so it was always the path."},
+      "verdict": "redraw",
+      "fix": "Close the fuselage on a single nose point. Change the path to start and end at the same coordinate: 'M290 40 q24 34 26 104 L322 330 q2 54 -30 76 q-32 -22 -30 -76 L266 144 q2 -70 24 -104 Z' - the last curve then lands on (290,40), the Z has zero length and the two sides meet in a point instead of crossing. Verify at 330px that no bar remains across the nose."
+    }
+  ],
+  "regressions": ["one_row_for_two_ads", "thin_catch"],
+  "still_failing": ["arguing_over_channel", "filing_full_of_people", "one_row_for_two_ads", "person_eureka", "thin_catch", "two_ads_one_shape", "walds_bomber"],
+  "summary": "Eleven of the eighteen redraws land and seven do not: three fail on a depicts that overclaims what is measurably on the page (arguing_over_channel's 'all three marks are identical' against 132/104 balloons and a 128/100 card, two_ads_one_shape's 'longer lines' against two 108-unit rules, thin_catch's 'diamonds all the way down' against triangles that stop 12% short of the bottom), filing_full_of_people still carries a caption that omits its own red ring and stamp, person_eureka is still the stock lightbulb with a blank card bolted on, walds_bomber's nose is a crossed knot the round-one note misattributed to the deleted ring, and one_row_for_two_ads is the round's only true regression - the fix that pulled its two arrowheads apart to clear the red ring landed them in two different rows, so the drawing named 'one row for two ads' now argues the opposite. All three creator pushbacks were checked by measurement: duplicates and cross_out are upheld, nametag's premise is false but its result stands."
+}

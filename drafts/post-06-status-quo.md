@@ -3,6 +3,10 @@
 
 **Marathon check:** messaging · p68 · "Your difference from the status quo is not clear" — the deck files that under what a buyer saying "we already have a tool" is really telling you. This post shares the premise and adds a step the session does not take: the CRM has no field to record that loss, so the reporting cannot show it.
 
+**Figure check:** survivorship bias (kb/10 §5) · used. The register's own
+'typically describes' for it is reading won deals for lessons and never the
+dead ones, which is this post. Log it in the In use so far table on ship.
+
 **Artefact:** his own curriculum. `internal/open-questions.md` records the
 sessions as him teaching marketing from scratch, and lists *"Status quo, not
 competitors, is what you lose to"* among the original teaching. The documents are

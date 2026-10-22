@@ -3,6 +3,10 @@
 
 **Marathon check:** icp · p50 · "Segment around observed economics, not arbitrary bands." The post is the size-band and fit half of that slide, built from public filings instead of a CRM — p44's "no customers yet" lane solved with public data rather than interviews. Extension, not contradiction.
 
+**Figure check:** none · a step-by-step teardown carries its own structure.
+Considered the needle in a haystack and rejected it: the find was not lucky,
+it was a method, and the figure would misdescribe the work.
+
 **Confidentiality:** Asset 3 is 🟠 amber (`kb/04-proof-inventory.md`). Method is
 his, the client and the output data are not. No client name, no brand name, no
 row of output. Aggregate counts only.

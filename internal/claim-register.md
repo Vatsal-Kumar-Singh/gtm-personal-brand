@@ -50,6 +50,25 @@ in public.
 | 54% of fastest-growing B2B SaaS have a GTM engineer | 🟡 | Clay / The Signal — vendor with a commercial interest in the role existing |
 | GTME Pulse Top 25 ranking + criteria weights | ✅ as *their* list / 🟠 as "who is best" | Criteria published. It is one publication's ranking, not ground truth |
 
+## Buyer behaviour — sales-facing research
+
+| Claim | Rating | Source / note |
+|---|---|---|
+| 40–60% of qualified B2B pipeline ends in "no decision" rather than a competitor loss | 🟡 | Dixon & McKenna, *Stop Losing Sales to Customer Indecision*, HBR, June 2022. Widely repeated; the range is wide because it is pooled across the authors' dataset, not a single measured population. **Attribute, never assert.** |
+| Of deals lost to "no decision", **44% to status-quo preference and 56% to indecision** (risk, fear of getting it wrong) | 🟡 | Dixon & McKenna, *The JOLT Effect* (2022), from a study of 2.5m recorded B2B sales conversations analysed with Tethr conversation analytics. Confirmed on the authors' own site, jolteffect.com. Authors' own data, no independent replication found. |
+| The study covers 2.5m sales conversations | 🟡 | Same source. The figure is the authors'; nobody outside Tethr has audited the corpus. |
+
+**Why this matters to the brand, and the trap in it.** `kb/` and post 6 say the
+status quo is the real competitor. This research says that is true of only
+*44%* of no-decision losses — the other 56% are buyers who wanted to move and
+could not decide. Those two need opposite responses, so a post that collapses
+them into "the status quo" is repeating the comfortable half. Use the split,
+not the headline.
+
+Post 6 shipped before this was registered and says "status quo" without the
+split. Not wrong — status-quo preference is a real and large category — but
+post 8 should not restate it as if it were the whole picture.
+
 ## Your own numbers — the ones you may assert
 
 These are yours, measured, reproducible. They are the reason the account works.

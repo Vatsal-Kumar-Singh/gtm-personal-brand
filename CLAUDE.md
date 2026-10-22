@@ -121,8 +121,6 @@ Marathon check. Nothing else fires unless you fire it.
 | `python tools/design_gauntlet.py content/post-NN.yml` | Grades the **picture**, same loop. `lint_draft` gates the words and `gauntlet` grades them; without this, every design defect waits for a human to open a PNG. Three shipped that way — a detached underline on eleven slides, damage dots inside the zones marked never-hit, and a layout script that had thrown `SyntaxError` at parse time and never run at all. `--rank` to compare variants, `--audit` to sweep. |
 | `python tools/design_gates.py` | The measurable half of the above: overflow, collision, ink outside its box, margins, WCAG contrast, type size at feed scale, orphans. A rule belongs here whenever it *can* — asking a model whether two boxes overlap pays for judgement and gets worse arithmetic. |
 | `python tools/doodle_gates.py` | Is the doodle catalogue usable at feed size — clipped, blank, or a blob. |
-| `python tools/contact_sheet.py` | Tiles a rendered deck into one image for review. |
-| `python tools/cover_variants.py` | Renders one cover several ways and tiles them to compare. |
 | `python tools/series_shelf.py` | The six Act jackets side by side. |
 | `python tools/refit_viewboxes.py` | Grows any viewBox clipping its own drawing, by measurement. |
 | `python tools/geo_recall_harness.py` | What regex-on-output actually recovers from a model's text. |
@@ -132,10 +130,7 @@ register, tied to it by `--selfcheck`.
 
 **The renderers in the root are the source of what shipped**, which is the only
 reason to keep a script nothing imports: delete one and its PNG can never be
-regenerated or corrected. `render_carousel.py` built `out/gtm-engineer-roles.pdf`
-and its five slides, `render_post3_draft3.py` built `out/post03/draft3`,
 `render_diary.py` and `render_doodle_sheet.py` are called from the doodle work,
-and `fetch_logos.py` filled `assets/logos/`. Each carries its slide copy inline,
 so the script *is* the source. When a post supersedes its own earlier layout,
 delete the superseded renderer rather than leaving both — two scripts for one
 post is how you edit the one that did not ship.

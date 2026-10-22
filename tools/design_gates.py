@@ -397,13 +397,269 @@ def check_torn_fit() -> list[Finding]:
     return out
 
 
+STOP = set("a an the and or but of to in on for with is are was were it its this "
+           "that these those you your they them their we our not no as at by be "
+           "if so what who when where why how one two three same different each "
+           "does do did has have had from into out up down over under "
+           "already thing things every just very some many other more most "
+           "still even also been being will would could should than then "
+           "there here about after before because which while must cannot "
+           "goes make made take look see know want need get got say says".split())
+
+
+def _words(s: str) -> set[str]:
+    import re as _re
+    s = _re.sub(r"<[^>]+>", " ", s or "")
+    return {w for w in _re.findall(r"[a-z]{3,}", s.lower())} - STOP
+
+
+def rank_doodles(copy: set[str], k: int = 3) -> list[tuple[int, str]]:
+    """Score every doodle in the catalogue against one slide's copy.
+
+    The content is the narrative; the drawing is a visual helper. So the choice
+    is not "which drawing do I like" — it is "which of the 108 actually has
+    anything to do with what this slide says". Weighted: what it depicts counts
+    most, its name next, its tags least.
+
+    A top score of zero is a real answer, not a failure: the catalogue may hold
+    nothing lexically near a metaphorical slide. The gate handles that case by
+    falling back to requiring a written bridge, rather than forcing a bad pick.
+    """
+    import doodles as _d
+    out = []
+    for d in _d.all_doodles():
+        s = (3 * len(_words(d.depicts) & copy)
+             + 2 * len(_words(d.name.replace("_", " ")) & copy)
+             + 1 * len(set(d.tags) & copy))
+        if s:
+            out.append((s, d.name))
+    return sorted(out, reverse=True)[:k]
+
+
+def slide_copy(s: dict) -> set[str]:
+    return _words(" ".join(str(x) for x in (
+        [s.get("heading", ""), s.get("strap", "")]
+        + list(s.get("title", [])) + list(s.get("lines", []))
+        + [r.get(k2, "") for r in s.get("rows", []) for k2 in ("left", "right")]
+        + list(s.get("columns", []))
+        + [v for side in ("left", "right") if isinstance(s.get(side), dict)
+           for v in [s[side].get("label", "")] + list(s[side].get("lines", []))]
+    )))
+
+
+def _drawn_numbers(name: str) -> list[str]:
+    """Figures a drawing writes on itself. Five in the catalogue do."""
+    import re as _re
+    import doodles as _d
+    try:
+        svg = _d.get(name)(400)
+    except Exception:
+        return []
+    out = []
+    for t in _re.findall(r">([^<>]*)</text>", svg):
+        out += _re.findall(r"[\d][\d,.]*%?", t)
+    return out
+
+
+def check_drawn_numbers(spec: dict) -> list[Finding]:
+    """A drawing that writes a number is asserting that number on the card.
+
+    `funnel_numbered` renders 1,143 / 764 / 475 / 41% — post 4's figures, baked
+    in. Dropped onto post 8's slide about a 44/56 split it put four unrelated
+    and unregistered numbers on a public card, under copy that says something
+    else. `receipt_free` renders "$2,000" and went onto a slide whose own line
+    is "stated without anyone saying a number".
+
+    Neither is catchable by the fit ranking, which scores words. So: if a
+    drawing writes figures and NONE of them appear in the slide's copy, the
+    card is publishing numbers the post never claimed — an error. If some
+    match, it is a deliberate pairing (post 4's `tier_bins` writes 625 and 1574
+    under a line about their 2,199 total) and only worth a warning.
+
+    This is also a claim-register hole, not just a design one: a number baked
+    into a drawing never passed `internal/claim-register.md` on its way to the
+    slide.
+    """
+    import re as _re
+
+    def norm(t: str) -> str:
+        """2,000 / $2,000 / 2000. / 41% / 20,000+ all compare equal to 2000 etc.
+
+        The first version kept the trailing full stop, so a slide reading
+        "near $855 to $2,000." did not match a drawing writing "$2,000" and the
+        gate reported post 4 as broken when it was not.
+        """
+        return t.replace(",", "").lstrip("$").rstrip(".%+")
+
+    # Scoped to the WHOLE deck, not the one slide. `receipt_free` writes
+    # 2,000 -> 0 on post 4's last slide, and 2,000 is the market price that
+    # deck establishes six slides earlier; that is a carried figure, not an
+    # invented one. A number the post never states anywhere is the real fault.
+    allcopy = " ".join(
+        str(v) for sl in spec.get("slides", [])
+        for v in ([sl.get("heading", ""), sl.get("strap", "")]
+                  + list(sl.get("lines") or []) + list(sl.get("title") or [])))
+    digits = {norm(x) for x in _re.findall(r"[\d][\d,.]*%?\+?", allcopy)}
+
+    out: list[Finding] = []
+    for i, s in enumerate(spec.get("slides", []), 1):
+        names = ([s["doodle"]] if s.get("doodle") else list(s.get("doodles", [])))
+        for side in ("left", "right"):
+            if isinstance(s.get(side), dict) and s[side].get("doodle"):
+                names.append(s[side]["doodle"])
+        if not names:
+            continue
+        for n in names:
+            drawn = _drawn_numbers(n)
+            if not drawn:
+                continue
+            hit = [d for d in drawn if norm(d) in digits]
+            if not hit:
+                out.append(Finding(i, "drawn-numbers", "error",
+                                   f"'{n}' writes {drawn} on the card, and not "
+                                   f"one of those figures appears in the "
+                                   f"slide's copy. The drawing is publishing "
+                                   f"numbers this post never claimed, and a "
+                                   f"number baked into a drawing never passed "
+                                   f"the claim register."))
+            elif len(hit) < len(drawn):
+                out.append(Finding(i, "drawn-numbers", "warn",
+                                   f"'{n}' writes {drawn}; only {hit} appear in "
+                                   f"the copy. Deliberate pairings are fine — "
+                                   f"check the rest are meant to be read."))
+    return out
+
+
+def check_doodle_fit(spec: dict) -> list[Finding]:
+    """A drawing has to be about the slide it is on.
+
+    Post 7 shipped `price_tag` — "The data exists. Somebody already sells it." —
+    on a slide about what lead-gen copy assumes, and `envelope` ("A cold email")
+    on the cover of a post about ads. Both rendered fine and passed every
+    geometric check.
+
+    The rule: the content is the narrative, the drawing is a helper. So the
+    choice is constrained to the top 3 of a ranking over the WHOLE catalogue,
+    scored against this slide's copy. Picking outside the top 3 is allowed —
+    lexical overlap is a proxy and a good metaphor often has none — but only
+    with a `why:` that BRIDGES the two, naming a word from the doodle's own
+    depicts and a word from the slide. "It looks good" cannot pass that. An
+    override is reported as a warning so it stays visible rather than silent.
+    """
+    import doodles as _d
+    out: list[Finding] = []
+    for i, s in enumerate(spec.get("slides", []), 1):
+        names = ([s["doodle"]] if s.get("doodle") else list(s.get("doodles", [])))
+        if isinstance(s.get("margin"), dict) and s["margin"].get("doodle"):
+            names.append(s["margin"]["doodle"])
+        for side in ("left", "right"):
+            if isinstance(s.get(side), dict) and s[side].get("doodle"):
+                names.append(s[side]["doodle"])
+        if not names:
+            continue
+
+        copy = slide_copy(s)
+        top = rank_doodles(copy, 3)
+        best = [n for _, n in top]
+        why = str(s.get("why", "")).strip()
+        ww = _words(why)
+
+        for n in names:
+            try:
+                d = _d.get(n)
+            except KeyError:
+                out.append(Finding(i, "doodle-fit", "error", f"no doodle named {n!r}"))
+                continue
+            if "marginalia" in d.tags:
+                continue          # a gutter mark annotates the page, it does
+                                  # not illustrate it; nothing to rank it against
+            dep = _words(d.depicts + " " + n.replace("_", " "))
+
+            # a bridging note, judged on its own merits
+            bridged = bool(why) and len(why) >= 40 and (ww & dep) and (ww & copy)
+
+            if not bridged:
+                if not why:
+                    msg = (f"{n!r} has no `why:`. Every drawing is a claim about "
+                           f"the slide, so every drawing states its reason. "
+                           f"this slide. Catalogue ranks: "
+                           f"{', '.join(f'{m} ({sc})' for sc, m in top) or '(nothing scores)'}. "
+                           f"Pick one, or add a `why:` bridging both sides. "
+                           f"It depicts \"{d.depicts}\"")
+                elif len(why) < 40:
+                    msg = f"`why:` is {len(why)} chars. Explain the link, do not label it."
+                elif not (ww & dep):
+                    msg = (f"`why:` never mentions what {n!r} depicts "
+                           f"(\"{d.depicts}\"). Bridge both sides.")
+                else:
+                    msg = "`why:` never mentions anything on the slide. Bridge both sides."
+                out.append(Finding(i, "doodle-fit", "error", msg))
+            elif top and n not in best:
+                out.append(Finding(i, "doodle-fit", "warn",
+                    f"{n!r} was chosen over the ranked best ({best[0]}); the "
+                    f"reason is recorded on the slide."))
+    return out
+
+
+def check_treatments(spec: dict) -> list[Finding]:
+    """Options had to be offered before the artwork was built.
+
+    Post 4's cover was rejected three times, three full render cycles, because
+    finished work was presented instead of concepts. The habit of offering 3-4
+    visual treatments first was agreed, then lived only in an agent definition,
+    which is a recommendation. A spec now records the treatments that were put
+    up and which one was picked, or it does not ship.
+    """
+    if spec.get("treatments_waived"):
+        if len(str(spec["treatments_waived"])) < 30:
+            return [Finding(0, "treatments", "error",
+                            "`treatments_waived:` needs a reason, not a flag.")]
+        return []
+    tr = spec.get("treatments")
+    if not isinstance(tr, list) or len(tr) < 3:
+        return [Finding(0, "treatments", "error",
+                        "the spec records fewer than 3 design treatments. List "
+                        "the options that were offered under `treatments:` and "
+                        "name the pick under `chosen:`. Building before "
+                        "offering is how post 4's cover was rejected three "
+                        "times.")]
+    chosen = spec.get("chosen")
+    if not chosen:
+        return [Finding(0, "treatments", "error",
+                        "`treatments:` are recorded but no `chosen:`. Say which "
+                        "one he picked.")]
+    # Split on the em dash only. Splitting on "-" too turned "Red-line split"
+    # into "red" and refused a pick that was on the list.
+    labels = [str(x).split("—")[0].strip().lower() for x in tr]
+    if str(chosen).strip().lower() not in labels:
+        return [Finding(0, "treatments", "error",
+                        f"`chosen: {chosen}` is not one of the treatments "
+                        f"offered ({', '.join(labels)}).")]
+    return []
+
+
 def check_deck(spec: dict, measures: list[dict]) -> list[Finding]:
     f: list[Finding] = []
     n = len(measures)
-    if n != 1 and not 8 <= n <= 12:
+    # `length_waived:` is the same escape `treatments_waived:` uses, and for
+    # the same reason: the spec is a default, not a law, but departing from it
+    # has to be a recorded decision rather than a quiet one. Post 10 is six
+    # slides because the blind men are three accounts and padding to eleven
+    # would mean inventing beats the fable does not have — that is a good
+    # reason, and it is written down where the next person will find it.
+    waiver = str(spec.get("length_waived", "") or "")
+    if n != 1 and not 8 <= n <= 12 and not waiver:
         f.append(Finding(0, "deck-length", "error",
                          f"gtm-post §6 wants 8-12 slides or exactly 1 card; "
-                         f"this deck has {n}", str(n)))
+                         f"this deck has {n}. Add `length_waived:` with a "
+                         f"reason if that is deliberate.", str(n)))
+    elif waiver and len(waiver) < 30:
+        f.append(Finding(0, "deck-length", "error",
+                         "`length_waived:` needs a reason, not a flag."))
+    elif waiver and 8 <= n <= 12:
+        f.append(Finding(0, "deck-length", "warn",
+                         f"`length_waived:` is set but this deck is {n} slides, "
+                         f"which is inside the spec. Drop the waiver."))
     for name, colour in (("ink", R.INK), ("accent", R.ACCENT)):
         c = contrast(colour, R.PAPER)
         if c < CONTRAST_MIN:
@@ -444,6 +700,9 @@ def run(spec_path: pathlib.Path) -> tuple[list[Finding], list[dict]]:
         b.close()
     findings += check_deck(spec, measures)
     findings += check_series()
+    findings += check_treatments(spec)
+    findings += check_doodle_fit(spec)
+    findings += check_drawn_numbers(spec)
     if len(measures) == 1 and measures[0]["kind"] == "page":
         findings += check_torn_fit()
     if "act" not in spec:
@@ -465,11 +724,60 @@ def calibration(measures: list[dict], spec_path: pathlib.Path) -> str:
     return "\n".join(out)
 
 
+def explain(spec_path: pathlib.Path) -> str:
+    """Print, per slide, why each drawing is on it — and the judge's layman
+    verdict if one has been recorded.
+
+    Vatsal asked to be TOLD the reasoning and whether a layman would read it the
+    way it is meant. Storing the `why:` in a spec and gating on its presence
+    satisfies the gate and not the request; this is the part that answers him.
+    """
+    import yaml as _y
+    import doodles as _d
+    spec = _y.safe_load(spec_path.read_text(encoding="utf-8"))
+    post = spec["post"]
+    folder = (f"post{post:02d}" if spec_path.stem == f"post-{post:02d}"
+              else spec_path.stem)
+    jd = ROOT / "out" / "gauntlet" / "judge" / spec_path.stem
+    out = [f"WHY EACH DRAWING IS ON ITS SLIDE — {spec_path.name}", ""]
+    for i, s in enumerate(spec["slides"], 1):
+        names = ([s["doodle"]] if s.get("doodle") else list(s.get("doodles", [])))
+        if not names:
+            continue
+        head = (s.get("heading") or " / ".join(s.get("title", []))
+                ).replace("<br>", " ").replace("<u>", "").replace("</u>", "")
+        out.append(f"  slide {i:02d} · {s['kind']} · {head}")
+        for n in names:
+            try:
+                out.append(f"    drawing : {n} — {_d.get(n).depicts}")
+            except KeyError:
+                out.append(f"    drawing : {n} — MISSING FROM CATALOGUE")
+        why = " ".join(str(s.get("why", "(none recorded)")).split())
+        out.append(f"    because : {why}")
+        # the layman verdict, if a judge has ruled on this exact slide
+        verdict = "not yet judged"
+        for f in sorted(jd.glob(f"slide-{i:02d}-*.json")) if jd.exists() else []:
+            import json as _j
+            v = _j.loads(f.read_text(encoding="utf-8"))
+            c2 = v.get("C2", {})
+            verdict = ("a layman reads it as intended"
+                       if c2.get("pass") else
+                       f"FAILS the layman read — {c2.get('note', '')[:160]}")
+        out.append(f"    layman  : {verdict}")
+        out.append("")
+    return "\n".join(out)
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("spec")
     ap.add_argument("--calibrate", action="store_true")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--why", action="store_true",
+                    help="say why each drawing is on its slide, and "
+                         "whether a layman reads it that way")
+    ap.add_argument("--rank", action="store_true",
+                    help="print the catalogue ranking per slide")
     a = ap.parse_args(argv)
 
     src = pathlib.Path(a.spec)
@@ -478,6 +786,20 @@ def main(argv: list[str]) -> int:
     if not src.exists():
         print(f"no such spec: {src}", file=sys.stderr)
         return 1
+
+    if a.why:
+        print(explain(src))
+        return 0
+
+    if a.rank:
+        spec = yaml.safe_load(src.read_text(encoding="utf-8"))
+        for i, s in enumerate(spec["slides"], 1):
+            names = ([s["doodle"]] if s.get("doodle") else list(s.get("doodles", [])))
+            top = rank_doodles(slide_copy(s), 5)
+            print(f"  slide {i:02d}  picked: {', '.join(names) or '(none)'}")
+            print(f"            top 5: "
+                  + (", ".join(f"{n} ({sc})" for sc, n in top) or "(nothing scores)"))
+        return 0
 
     findings, measures = run(src)
     if a.json:

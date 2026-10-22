@@ -213,12 +213,59 @@ myths:
 
 # --- Part VI: banned filler ------------------------------------------------
 
+  - figure: Humpty Dumpty as an egg
+    severity: error
+    patterns:
+      - 'humpty[^.!?]{0,40}\begg\b'
+      - '\begg\b[^.!?]{0,40}humpty'
+    correction: >-
+      The rhyme never says egg. It is a riddle whose answer was the egg, and the
+      egg picture comes from Tenniel's 1871 Alice illustration. Use the figure,
+      but do not claim the rhyme calls him one.
+  - figure: Ring a Ring o' Roses as the plague
+    severity: error
+    patterns:
+      - "ring a ring[^.!?]{0,80}plague"
+      - "ring[- ]around the ros[ey][^.!?]{0,80}plague"
+      - "plague[^.!?]{0,80}ring a ring"
+    correction: >-
+      Folklorists reject it. The rhyme is not recorded until the 1880s, the
+      plague reading appears only in the mid-twentieth century, and the early
+      versions have no sneeze. Say 'the story goes' or drop it.
+
 banned:
   severity: error
   phrases:
-    # The plain forms are what the register lists, so the selfcheck can match
-    # them; the inflected pattern is what actually catches "moved the needle",
-    # which walked straight through a list that only had the infinitive.
+    # --- Added 2026-10-14 from the human-voice skill. These were advice in a
+    # markdown file, which is a recommendation. A phrase list in here is
+    # enforced, because lint_draft blocks on it.
+    #
+    # Burnt-in LinkedIn opening formulas. gtm-post §4 already said these were
+    # dead in 2026 and nothing checked.
+    - 'unpopular opinion'
+    - 'let that sink in'
+    - "here'?s what nobody (tells|told) you"
+    - 'hot take'
+    # Generic transitions the skill says to delete rather than write.
+    - "let'?s dive (in|into)"
+    - 'without further ado'
+    - 'at the end of the day'
+    - 'it goes without saying'
+    - 'needless to say'
+    # Corporate buzzword soup.
+    - '\bleverag(?:e|es|ed|ing)\b'
+    - '\bseamless(?:ly)?\b'
+    - 'best[- ]in[- ]class'
+    - 'game[- ]chang(?:er|ing)'
+    - '\bempower(?:s|ed|ing)?\b'
+    - '\brevolutionar(?:y|ise|ize)\b'
+    - 'unlock (?:the|your) (?:full )?potential'
+    # Formality tics, from the skill's own quick-fix list.
+    - '\butili[sz]e(?:s|d)?\b'
+    - 'in order to'
+    - 'at this point in time'
+    - 'for the purpose of'
+    - '\bprior to\b'
     - 'moving the needle'
     - 'mov(?:e|es|ed|ing) the needle'
     - 'low-hanging fruit'

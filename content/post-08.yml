@@ -1,0 +1,235 @@
+# Post 8 — carousel.
+#
+# The draft and `gtm-post` §6 both say text: the argument is prose and there is
+# no chart. Overridden on 2026-10-02 on Vatsal's own measurement — his last
+# single card took ~200 impressions and his last carousel ~500. A format rule
+# written from first principles loses to a number off his own account.
+#
+# The post survives the change because it is already built in beats: one
+# question, the three jobs it does, then the B2B translation and the status-quo
+# payoff. Each beat is a slide; nothing had to be padded to reach length.
+
+post: 8
+title: Which car were you driving before?
+
+# Jacket colour comes from the Act, not from here — content/series.yml.
+# Act I, crimson — the same book as posts 6 and 7. Post 6 said the status quo
+# is the real competitor, post 7 said the message is the variable, and this is
+# the question that finds out which one you are in.
+act: 1
+
+treatments:
+  - Tense step-back — two near-identical frames, the arrow moved one car back
+  - One car, three tags — a single car with budget, history and urgency tied on
+  - Empty driveway — one bay with a car, one with a dusty spreadsheet
+  - Weak vs strong question — two identical balloons with different yields
+  - Salesman asks, customer remembers — both cars in frame at once
+chosen: Salesman asks, customer remembers
+chosen_note: >-
+  Four treatments were put up on 2026-10-02 and Vatsal specified this fifth one
+  directly instead: salesman asking in a speech bubble with a fancy car behind
+  him, customer thinking, and a run-down car in a thought bubble. Recorded as
+  his pick rather than back-filled as mine. It is the only option that puts
+  both cars on the page at once, which is what makes the gap between them a
+  mark rather than an inference. The bubble first read "WHAT DO YOU CURRENTLY
+  DRIVE?" and he changed it to the past tense, because the present tense is
+  the version this post's own copy calls the weak one.
+
+slides:
+  - kind: cover
+    title:
+      - Which car were you
+      - driving before?
+    strap: One question. Three answers. Before the test drive.
+    doodles: [which_car_before]
+    widths: [420]
+    why: >-
+      A salesman points at the gleaming showroom car but asks what you were
+      driving before, while the customer, hand to chin, pictures a battered
+      one with a dented roof and a hanging bumper. The cover asks which car
+      you were driving before and promises three answers from one question.
+      Both cars are in frame at once, which is the beat the words leave out:
+      the car he is selling is not the one carrying the information, and the
+      gap between the two is what the next five slides spend.
+
+  - kind: page
+    heading: Not what you want.<br>Not your <u>budget</u>.
+    lines:
+      - What you had.
+      - That is the entire question.
+      - <i>And it does three jobs at once.</i>
+    place: centre
+    doodle: car_trade_in
+    width: 300
+    why: >-
+      The drawing is the trade-in itself — which car were you driving before,
+      with the answer standing in for the whole qualification. The slide says
+      the question is not what you want and not your budget but what you had,
+      and that one answer does three jobs. The drawing holds the single object
+      those three jobs all come out of, so the next three slides can take it
+      apart without re-establishing it each time.
+
+  - kind: page
+    heading: Job one —<br>the <u>budget</u>
+    lines:
+      - The car you were driving is your budget.
+      - Stated without anyone saying a number.
+      - <i>You never had to ask for it.</i>
+    place: right
+    doodle: scale
+    width: 240
+    why: >-
+      Two options and the cost of each, weighed rather than written. The slide
+      says the car you were driving is your budget, stated without anyone
+      saying a number — so the drawing must not contain one. A scale shows a
+      figure nobody wrote down, because it weighs the two against each other
+      instead of labelling either. A receipt was picked first and rejected on
+      exactly that: it renders "$2,000", which contradicts the line above it.
+
+  - kind: page
+    heading: Job two —<br>the <u>history</u>
+    lines:
+      - It says whether you have bought one before.
+      - Or whether this is your first time.
+      - <i>Someone who switched once will switch again.</i>
+    place: right
+    doodle: known_visitor
+    width: 260
+    why: >-
+      Already in the CRM and back on the pricing page — not a new lead. The
+      slide says the answer tells you whether they have bought one before or
+      whether this is their first time. The drawing is that distinction read
+      off the record rather than asked for: a returning buyer is visible in
+      what is already on file, which is what the car on the driveway is doing
+      for the salesman.
+
+  - kind: page
+    heading: Job three —<br>the <u>urgency</u>
+    lines:
+      - How fast you answer is the tell.
+      - Decided, or spending a Saturday.
+      - <i>The speed is the signal.</i>
+    place: right
+    doodle: clock
+    width: 200
+    why: >-
+      Time spent, and usually too much of it. The slide's claim is that how
+      fast you answer is the tell — decided, or spending a Saturday — so the
+      drawing has to be the measure rather than the thing measured. A clock
+      carries speed without naming a number, which is the same trick the other
+      two jobs pull.
+
+  - kind: page
+    heading: Three things.<br>One <u>question</u>.
+    lines:
+      - Before the test drive.
+      - <i>Before anything else at all.</i>
+    place: centre
+    doodle: dns_plates
+    width: 300
+    why: >-
+      Three records the mail has to clear before anyone decides to read it.
+      The slide says three things come from one question, before the test
+      drive and before anything else. The drawing is the same shape as the
+      claim — three separate checks riding on a single pass — which is why it
+      is here rather than another car: this slide is about the structure of
+      the question, not the vehicle.
+
+  - kind: page
+    heading: The strong version is<br>one <u>tense</u> back
+    lines:
+      - What were you using before that?
+      - And why did you stop?
+      - <i>That is the whole move.</i>
+    place: centre
+    doodle: arrow_long
+    width: 300
+    why: >-
+      The short way did not exist; this is the way. The slide says the strong
+      version of the question is one tense back — what were you using before
+      that, and why did you stop. The drawing is that extra distance drawn as
+      a route, which is what going back a step costs and what it buys. It is
+      deliberately not another car: the move on this slide is the question
+      changing, not the vehicle.
+
+  - kind: page
+    heading: Most of it dies at<br><u>no decision</u>
+    lines:
+      - Dixon and McKenna put it at 40 to 60%
+      - of qualified B2B pipeline.
+      - <i>Not lost to a competitor. Lost to nothing.</i>
+    place: centre
+    doodle: no_column_for_nothing
+    width: 320
+    why: >-
+      A pipeline with a column for won and lost and none for nothing happened.
+      The slide says 40 to 60% of qualified pipeline is lost to nothing rather
+      than to a competitor. The missing column is where that number lives: it
+      does not appear in the report because it never entered a deal, which is
+      how a seller can read a full pipeline and never see the thing beating
+      them. The drawing is the only place the absence is a mark.
+
+  - kind: page
+    heading: And only <u>44%</u> of that<br>is the status quo
+    lines:
+      - A study of 2.5m sales calls splits that.
+      - 44% preferred what they had. 56% could not decide.
+      - <i>Two opponents. Opposite responses.</i>
+    place: centre
+    doodle: holdout_slice
+    width: 280
+    why: >-
+      A set with a slice kept back, so the score means something. The slide
+      splits one number into two — 44% who preferred what they had against
+      56% who could not decide — and a set drawn with a slice held apart is
+      that division as a shape rather than a sum. A numbered funnel was picked
+      first and rejected: it renders 1,143 / 764 / 475 / 41%, which are post
+      4's figures and would put four unregistered numbers on a slide about two
+      registered ones.
+
+  - kind: page
+    heading: So you ask why<br>they <u>stopped</u>
+    lines:
+      - Someone who switched before has decided before.
+      - Someone who never has could be either one.
+      - <i>The answer tells you which sale you are in.</i>
+    place: centre
+    doodle: doors
+    width: 280
+    why: >-
+      The same door, on three other buildings. The slide says someone who
+      switched before has decided before, and someone who never has could be
+      either kind. A door repeated across different buildings is that history
+      drawn as a pattern rather than an incident — the same exit, taken again
+      — which is exactly what asking why they stopped is trying to find out.
+
+  - kind: page
+    heading: '&ldquo;Nothing. Someone built<br>a <u>spreadsheet</u> and left.&rdquo;'
+    lines:
+      - The answer I hear most often.
+      - That is not a competitor.
+      - <i>That is a decision nobody has revisited.</i>
+    place: centre
+    doodle: spreadsheet
+    width: 300
+    why: >-
+      The incumbent, which has never discounted and never lost a deal. The
+      slide quotes the answer heard most often — nothing, someone built a
+      spreadsheet and left — and says that is not a competitor but a decision
+      nobody has revisited. Drawing the spreadsheet as the incumbent is what
+      turns the quote into the argument: the thing in the quote is the thing
+      you are losing to.
+
+  - kind: cover
+    title:
+      - The question that does
+      - more than one job
+    strap: What is yours? Ask it on your next call.
+    doodles: [question]
+    widths: [300]
+    why: >-
+      Nobody had asked this. The end card asks what your own question is — the
+      one that does more than one job — and hands the post back to the reader.
+      The drawing is the ask itself rather than another car, because the deck
+      has spent eleven slides on one example and the last thing it does is
+      stop being about cars.
