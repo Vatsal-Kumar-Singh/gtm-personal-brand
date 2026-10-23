@@ -167,6 +167,48 @@ tags. If out-of-network share recovers above ~40%, Topic Authority is the
 mechanism. If it stays near 20%, the decline is account-age or the platform
 reset and the topic theory is dead.
 
+## Sensitivity check — added 2026-10-23, and it costs me two claims
+
+Vatsal: "saves might even be from the same set of people." Correct instinct, so
+the correlations were re-run with post 1 dropped.
+
+| | all nine | without post 1 | without 1–2 |
+|---|---|---|---|
+| saves | **+0.960** | **+0.608** | +0.940 |
+| out-of-network % | +0.892 | **+0.864** | +0.824 |
+| post order | −0.777 | **−0.899** | −0.868 |
+| comments | +0.299 | +0.498 | +0.796 |
+
+**The saves finding is not robust.** It collapses from 0.960 to 0.608 the
+moment post 1 is removed, which means it was largely one data point wearing a
+correlation coefficient. 13 saves cannot come from a three-person cluster, so
+post 1's saves were genuinely broad — but every other post sits at 1–4 saves,
+which is exactly the range a small fixed audience produces. Do not optimise on
+saves on the strength of this.
+
+**Post order is the strongest and most stable relationship in the data**, and
+it gets *stronger* when post 1 is removed (−0.899). Nothing about content
+explains reach as well as how late the post was published.
+
+**And a correction: in-network reach is NOT flat.** The earlier entry asserted
+that, and the absolute numbers say otherwise.
+
+| | post 1 | post 9 | change |
+|---|---|---|---|
+| in-network | 671 | 274 | **−59%** |
+| out-of-network | 1,427 | 69 | **−95%** |
+
+Both fell. Out-of-network fell far harder. That still favours a distribution
+story over an audience-boredom story, but "flat" was wrong and the Topic
+Authority hypothesis rests on a weaker footing than it was given.
+
+**What this means for the two live theories.** Topic scatter and post order are
+perfectly confounded — the topics got more scattered *as* the posts got later.
+Nine points cannot separate them, and the raw strength of the order correlation
+is at least as consistent with Vatsal's grace-period theory as with mine. His
+theory is back on the table on the strength of the data, even though I could
+not source it.
+
 ## WITHDRAWN — the earlier hypothesis, kept for the record
 
 ### Reference value (replaced 2026-10-23)
