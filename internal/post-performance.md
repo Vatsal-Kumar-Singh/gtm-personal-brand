@@ -167,6 +167,51 @@ tags. If out-of-network share recovers above ~40%, Topic Authority is the
 mechanism. If it stays near 20%, the decline is account-age or the platform
 reset and the topic theory is dead.
 
+## PRE-REGISTERED TEST — written 2026-10-23, before post 10 exists
+
+Rule 6 of this file says write the hypothesis down before the numbers arrive.
+This is that, and it is the only way the next result can honestly be wrong.
+
+### What changed
+Vatsal stripped the extra hashtags from every live post on 2026-10-23. All nine
+now carry **#GTMEngineering alone**, which is what posts 1–6 shipped with before
+I scattered them.
+
+### Confound, stated up front
+Posts 7, 8 and 9 were edited *after* they had accumulated most of their
+impressions. Their final numbers are a blend of pre-edit and post-edit
+distribution, so **they cannot be used as evidence either way.** Any movement
+in those three is uninterpretable. Do not read it as a result.
+
+### The actual test: the next post
+Published clean from the start. Conditions:
+
+- **One hashtag: #GTMEngineering.** Nothing else.
+- **On-cluster**: GTM engineering, the thing the account is for. Not AI
+  engineering, not general marketing, not sales psychology.
+- **Role vocabulary in the body copy**, not in tags. The classifier reads the
+  copy; that is where the topic signal has to live.
+- Normal cadence. Do not also change posting time, format, or length — one
+  variable at a time or this is worthless.
+
+### What each outcome means, decided now
+
+| Out-of-network share | Reading |
+|---|---|
+| **above ~40%** | Topic Authority is the mechanism. Topic discipline is the lever, and the content calendar should be re-cut around two or three clusters. |
+| **25–40%** | Ambiguous. Needs a second clean post before anything is concluded. |
+| **near 20%, as posts 8–9** | Topic theory is dead. The decline is account age or the platform-wide reset, and **no content variable is worth tuning** — the effort moves to distribution: commenting into other people's audiences, and the profile conversion fix. |
+
+### What this test cannot settle
+Topic scatter and post order remain confounded even here: the next post is also
+the latest post. A single on-cluster post recovering reach is suggestive, not
+proof. Two consecutive on-cluster posts holding above 40% would be.
+
+### The number that matters more than reach
+Out-of-network **absolute**, not share. Post 9 managed 69. Anything under ~150
+means the post did not reach meaningfully beyond the existing audience,
+whatever the percentage says.
+
 ## Sensitivity check — added 2026-10-23, and it costs me two claims
 
 Vatsal: "saves might even be from the same set of people." Correct instinct, so
