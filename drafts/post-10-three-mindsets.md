@@ -69,7 +69,7 @@ The fix isn't to pick a blind man. It's to walk round the elephant.
 
 Which of the three do you skip?
 
-#GTMEngineering #B2BMarketing #GTMStrategy #RevOps #ProductMarketing
+#GTMEngineering
 
 ---
 

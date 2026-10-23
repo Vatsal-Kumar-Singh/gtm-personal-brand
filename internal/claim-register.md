@@ -22,7 +22,13 @@ in public.
 | Documents posted ~2×/month vs images ~7×/month | ✅ (same caveat) | Socialinsider, same dataset |
 | Personal profiles get ~5× the engagement of company pages | 🟡 | Repeated across vendor blogs, no primary methodology found |
 | Organic reach down ~50% YoY | 🟡 | Vendor-reported, directionally consistent |
-| No-hashtag posts outperform hashtagged by 5–10%; 10+ hashtags = 30–50% visibility penalty | 🟡 | Carried over from `linkedin-content-engine` KB; vendor-sourced |
+| No-hashtag posts outperform hashtagged by 5–10%; 10+ hashtags = 30–50% visibility penalty | 🟡 | Carried over from `linkedin-content-engine` KB; vendor-sourced. **Re-sourced 2026-10-23** to van der Blom's *LinkedIn Algorithm Report 2026* via Melanie Goodman. Same figures, now with a named study behind them. Default 0–3 tags |
+| **Generic hashtags actively confuse content classification and attract the wrong audience** | 🟡 | Same source. This is the one that mattered: posts 7–9 shipped with 4–5 generic cross-cluster tags I added, against a prior six posts that used #GTMEngineering alone |
+| LinkedIn runs an **Interest Graph**, not a Relationship Graph: ~31% of feed is first-degree, ~25% second/third, ~10% Suggested Posts from strangers | 🟡 | Melanie Goodman's synthesis of van der Blom 2026 (1.3m posts). Consultant research, no independent replication. **Attribute, never assert** |
+| **Topic Authority** drives distribution, built from topic consistency, engagement quality and semantic clarity | 🟡 | Same source. LinkedIn has not published this mechanism; the name comes from the research, not from LinkedIn |
+| Platform reach has permanently reset to a lower baseline; average engagement up ~18% over six months | 🟡 | Same source |
+| 2–4 posts/week is the reach sweet spot; daily posting costs ~26% average reach per post | 🟡 | Same source |
+| Content *about* LinkedIn leads all topic categories on reach and engagement multipliers | 🟡 | Same source. Noted and deliberately not acted on — off-wedge for this account |
 | Hashtag following retired 2024; Topic Authority reads full copy | 🟡 | Widely reported; LinkedIn has not published the mechanism |
 | First 60–90 min decides distribution; <500 impressions in hour 1 rarely recovers | 🟡 | Vendor-reported, mechanism plausible, exact threshold unevidenced |
 | Comments weighted above likes; saves and dwell weighted heavily | 🟡 | Consistent across sources, no published weights |

@@ -63,7 +63,7 @@ changed on Wednesday.
 
 What did you ship without measuring, and is it still running?
 
-#GTMEngineering #AIEngineering #AgentEvals #LLMOps #BuildInPublic
+#GTMEngineering
 
 ---
 

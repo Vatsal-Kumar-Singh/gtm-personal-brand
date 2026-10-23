@@ -57,7 +57,119 @@ account does not have, and eight consecutive posts have produced none.
 profile views overall — and **four of the five came from posts 1 and 2.** Seven
 posts since have produced one follower between them.
 
-## The hypothesis worth testing, stated before the next post
+## The live hypothesis — REPLACED 2026-10-23
+
+The earlier "reference value" theory is withdrawn. Vatsal was not convinced, and
+researching the platform produced a hypothesis that fits the data better and has
+an actual mechanism behind it.
+
+### What the 2026 algorithm research says
+
+Sources: Melanie Goodman's synthesis of Richard van der Blom's *LinkedIn
+Algorithm Report 2026* (1.3m posts). All 🟡 — vendor/consultant research,
+attributed, never asserted. Registered in `claim-register.md`.
+
+- LinkedIn moved from a **Relationship Graph to an Interest Graph**. Only ~31%
+  of the average feed is first-degree; ~25% is second/third; ~10% is Suggested
+  Posts from strangers. Follower count and reach are structurally decoupled.
+- Distribution is driven by **Topic Authority** — an internal credibility score
+  built from *topic consistency*, *engagement quality* and *semantic clarity*.
+  "If it cannot categorise you into clear topic clusters, your content travels
+  poorly."
+- **Creators who scatter content across unrelated topics confuse this system.**
+- Posts **without** hashtags outperform hashtagged ones by 5–10%. Default 0–3.
+  **Generic hashtags actively confuse classification and attract the wrong
+  audience.** 10+ carries a 30–50% penalty.
+- Platform reach has **permanently reset to a lower baseline**. 2024 levels are
+  gone, while average engagement is up ~18%.
+
+### The hypothesis
+
+**Out-of-network share is the readout of Topic Authority, and the topic
+fingerprint has been getting progressively more scattered.**
+
+Under an Interest Graph, stranger-reach is precisely what a clear topic
+classification buys. In-network reach is roughly flat across all nine posts;
+only out-of-network collapsed, 68% → 20%. That is the shape of a classifier
+losing confidence, not of an audience getting bored.
+
+The topic sequence across nine posts:
+
+| # | Topic cluster | out-net |
+|---|---|---|
+| 1 | **what a GTM engineer does** (role definition, India) | **68%** |
+| 2 | outbound sequencing failure | 49% |
+| 3 | data parsing / public filings | 40% |
+| 4 | sales psychology (status quo) | 25% |
+| 5 | demand gen vs lead gen | 48% |
+| 6 | MQL vs SQL / sales ops | 30% |
+| 7 | intent scoring | 35% |
+| 8 | marketing org mindsets | 21% |
+| 9 | **AI agent evals** — not GTM at all | **20%** |
+
+Post 1 is not the best post because it was saveable. It is the best post
+because it is the single most **topic-defining** thing on the account: it told
+the classifier exactly which cluster this person belongs to. Post 9 is the
+furthest from that cluster and has the worst stranger-reach in the run.
+
+This subsumes the save correlation rather than competing with it — a reader
+saves a definition of their own job, and the algorithm reads both the save and
+the vocabulary as the same signal.
+
+### My own intervention, which the research says was harmful
+
+Every shipped post up to #6 carried **exactly one hashtag: #GTMEngineering.** A
+clean, consistent, single-cluster signal.
+
+On posts 7, 8 and 9 I added four to five generic cross-cluster tags —
+#DemandGen, #LeadScoring, #RevOps, #ProductMarketing, #AIEngineering, #LLMOps,
+#BuildInPublic — on a hypothesis I had already flagged as weakly evidenced.
+Those three posts carry out-of-network shares of 35%, 21% and 20%, the two
+lowest in the run.
+
+**This is confounded with recency** and cannot be separated with nine points:
+they are also the three most recent posts, and reach declines with order
+regardless. But the mechanism is now documented, the intervention was mine, and
+reverting it costs nothing.
+
+**Action: go back to #GTMEngineering alone.** If a second tag is ever used it
+must sit inside the same cluster, never a generic one.
+
+### The comment signal is worse than neutral
+
+Vatsal, 2026-10-23: the comments come from **the same two or three people**,
+plus occasional freshers asking for advice. Nobody senior in GTM, nobody
+credible in the discipline.
+
+Topic Authority takes *engagement quality* as an input. An account whose
+engagement comes from a small fixed cluster of early-career accounts is being
+told, repeatedly, which audience it belongs to. That is consistent with the
+comment correlation being near-zero (+0.299) while saves correlate at +0.960:
+saves come from strangers who found the content useful, comments come from the
+same handful of people regardless of what was posted.
+
+### On the grace-period theory
+
+Plausible, and I could not substantiate it. The 2026 research describes a
+**platform-wide** permanent reset in reach and says nothing about a per-account
+honeymoon that decays over a first handful of posts. It does say daily posting
+costs 26% average reach per post and that 2–4 a week is the sweet spot.
+
+So: not disproved, but unsupported by the best source found, and it does not
+explain why *out-of-network specifically* collapsed while in-network held. The
+Topic Authority mechanism does.
+
+### The test
+
+Post one unmistakably on-cluster GTM-engineering post, with **#GTMEngineering
+alone**, using the role vocabulary heavily in the body copy rather than in
+tags. If out-of-network share recovers above ~40%, Topic Authority is the
+mechanism. If it stays near 20%, the decline is account-age or the platform
+reset and the topic theory is dead.
+
+## WITHDRAWN — the earlier hypothesis, kept for the record
+
+### Reference value (replaced 2026-10-23)
 
 Post 1 is the only post on this account with **reference value** rather than
 **insight value**.

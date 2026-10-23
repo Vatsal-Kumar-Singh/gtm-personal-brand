@@ -93,7 +93,7 @@ what the reader was doing on it.
 Open your last twenty high-intent leads. How many were actually high intent,
 and how many were just on topic?
 
-#GTMEngineering #B2BMarketing #DemandGen #LeadScoring #RevOps
+#GTMEngineering
 
 ---
 
