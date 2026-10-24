@@ -77,6 +77,9 @@ An ICP was never a description of who buys from you, it's a decision about who
 you say no to, and I've come round to thinking that a decision you can't
 measure is just a preference you've automated.
 
+Same rule whether it's a persona or a model, really. I don't trust a judgement
+nobody checked, and that includes the ones I make.
+
 What's the last scoring model you shipped, and do you know how wrong it is?
 
 #GTMEngineering

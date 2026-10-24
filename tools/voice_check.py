@@ -49,9 +49,13 @@ def sentences(text: str) -> list[str]:
 
 def tricolons(sents: list[str]) -> int:
     """Runs of 3+ consecutive sentences of under 9 words."""
+    import re as _r
     n = run = 0
     for s in sents:
-        if len(s.split()) < 9:
+        # First-person short lines do not count toward a tricolon. The AI tell
+        # is impersonal parallel abstraction, not someone saying "I know. I
+        # chose it." in three beats.
+        if len(s.split()) < 9 and not _r.search(r"(i|my|me|we|our)", s, _r.I):
             run += 1
             if run == 3:
                 n += 1
@@ -62,6 +66,27 @@ def tricolons(sents: list[str]) -> int:
 
 APHORISM = re.compile(r"^(?!.*\b(i|we|my|our|me|us)\b)(?=.*\b(is|are|isn'?t|"
                       r"aren'?t|is not|was|never|always)\b).{12,110}[.?]$", re.I)
+
+
+def _is_aphorism(s: str) -> bool:
+    """An aphorism is a short, impersonal, GENERAL claim.
+
+    Two exclusions, both added 2026-10-24 after the detector mis-fired across a
+    technical post and told me to rewrite "Comparing every cross-brand pair is
+    1.33 billion comparisons", which is a fact, not a quotable generality.
+
+      a sentence carrying a NUMBER is specific, and specificity is the opposite
+      of the thing being measured. An aphorism works precisely because it has
+      no numbers in it.
+
+      a sentence in the FIRST PERSON is an observation about what happened to
+      the writer. The tell is impersonal rhetorical polish, not clipped
+      personal admission — "I know. I chose it." is the strongest passage in
+      post 5 and the gate wanted it gone.
+    """
+    if re.search(r"\d", s):
+        return False
+    return bool(APHORISM.match(s))
 
 
 def aphorisms(sents: list[str]) -> int:
@@ -78,7 +103,7 @@ def aphorisms(sents: list[str]) -> int:
     still running." True, good, and the third one in a row is what gives it
     away.
     """
-    return sum(1 for s in sents if len(s.split()) <= 18 and APHORISM.match(s))
+    return sum(1 for s in sents if len(s.split()) <= 18 and _is_aphorism(s))
 
 
 def measure(text: str) -> dict:

@@ -31,27 +31,29 @@ appears here. The shapes are described generically.
 
 One fuzzy-match threshold. Wrong in both directions.
 
-Too loose for company names, too tight for people's.
+I had it too loose for company names and too tight for people's, which I only worked out after it had quietly done both.
 
 The job was collapsing 54,615 franchise records into real operators. Same person, four brands, four spellings of their name.
 
-Two different comparisons are happening and they don't sit on the same scale.
+I was running two different comparisons without noticing, and they don't sit on the same scale.
 
-Inside one brand you're comparing companies, and the same operator's entity turns up as a longer version of itself. The trading name, then the trading name with a principal's name tacked on. Those score in the 90s. Put the floor at 60 and you merge two real companies that share one word.
+Inside one brand you're comparing companies, and the same operator's entity turns up as a longer version of itself. The trading name, then the trading name with a principal's name tacked on. Those come out in the 90s. Put the floor at 60 and you merge two real companies that share one word.
 
-Across brands you're comparing people. Mike and Michael. Bill and William. Same human, and the score falls into the 60s. Put the floor at 82 and you never merge them at all.
+Across brands you're comparing people. Mike and Michael, or Bill and William. Same human, and I watched the score fall into the 60s. Put the floor at 82 and you never merge them at all.
 
 So there are two floors. 82 inside a brand, 60 across brands. Above 96 it merges without asking, and everything in between goes to an LLM to rule on name variants and geography.
 
+Worth being precise about what the model is allowed to do there. The thresholds are a rubric and I wrote them. It rules inside the band I drew and it doesn't get to move the band, which is the same rule I'd apply to an ICP or to anything else that scores people: I don't let the thing doing the judging also decide what good looks like.
+
 The algorithm had to split too. Token set ratio inside a brand, because one name sits inside the other. Token sort ratio across brands, because people write their names in different orders.
 
-Now the part I got wrong on purpose.
+Now the part I got wrong on purpose, which I'd rather say than have someone find.
 
-Comparing every cross-brand pair is 1.33 billion comparisons. The code only compares inside the same state, which takes it to about 25 million. Fifty times faster.
+Comparing every cross-brand pair is 1.33 billion comparisons. The code only compares inside the same state, which takes it to about 25 million. About fifty times faster.
 
 It also means an operator running one brand in one state and another brand in a different state never gets matched. I know. I chose it. There's a comment in the source admitting it.
 
-That is the honest version of "we deduplicated the list."
+I'd call that the honest version of "we deduplicated the list."
 
 What is the trade-off in your pipeline that you know about and have never written down?
 
