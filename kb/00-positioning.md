@@ -161,6 +161,81 @@ GTM engineer.
 Position-and-market takes (what the role is, what the postings say) are useful
 but not a pillar — at most one a fortnight. Most commoditised topic in the niche.
 
+## The standing POV — validated judgement, at both altitudes
+
+Set by Vatsal 2026-10-24. This is not one post, it is a position the account
+returns to, and it is **as load-bearing as the ICP material**.
+
+### The position
+
+**Never let a model grade its own work. Stand up a separate judge, scoring
+against a rubric a human wrote.**
+
+A model marking its own homework returns the answer it already gave, with a
+confidence number attached that means nothing. The fix is structural rather
+than a better prompt: a second entity, a scorecard it did not write, and a
+rule that the maker cannot be the marker.
+
+### Why it is not a second topic — and why that matters now
+
+The feed looks like it has two halves, the marketing one that argues about
+ICPs and the engineering one that argues about trusting AI. To LinkedIn's
+Interest Graph that reads as **topic scatter**, which `internal/post-performance.md`
+records as the live explanation for out-of-network reach collapsing from 68%
+to 20%.
+
+They are not two positions. They are one claim at two altitudes:
+
+> **Do not trust a judgement nobody validated.**
+
+- **Marketing altitude.** A theoretical ICP: a persona reasoned into existence
+  and never checked against who actually bought. That is post 2, and it cost
+  five months of sequences.
+- **Engineering altitude.** A model scoring its own output, or an annotator
+  grading his own labels. That is post 12's caveat and proof-inventory row 39.
+
+Same failure. The connecting thread has to be **said out loud in the posts**,
+because the classifier cannot infer a link that is not in the copy. Naming it
+is a positioning win and a distribution fix in the same sentence.
+
+### The artefacts — three, one position
+
+The reason this is the account's post rather than a generic AI-safety take:
+
+| Altitude | Artefact | What it enforces |
+|---|---|---|
+| GTM | the 644-row holdout | a scored ICP, not a reasoned one |
+| Content | `internal/claim-register.md` | no number ships unrated |
+| Engineering | **the gauntlet loop** | `design_gauntlet.py` refuses a verdict where `creator_agent == judge_agent` |
+
+The gauntlet loop is the one to promote. It is not a slide, it is a block, and
+it has receipts: the separate judge caught a drawing arguing the inverse of its
+own slide, a false claim inside the maker's own report, and a right verdict
+reached through reasoning that did not hold. Logged in `out/verdict-passA-round*.json`.
+
+### Cadence
+
+`kb/08` already says a mechanism can be re-argued three times a year. Treat this
+one that way: **roughly every six to eight posts, new angle, new artefact.**
+Never back-to-back, and never immediately after a post that used it as a
+caveat — post 12 spends the single-annotator line, so the thesis waits.
+
+### Tagging — worth doing, easy to get wrong
+
+Vatsal: *"won't hurt to also tag people who use it."* Correct, with limits,
+because LinkedIn demotes tagging that reads as reach-farming and a tag implies
+the tagged person endorses the post.
+
+- Tag **only** people who have genuinely used the thing, or whose work is being
+  cited in the post. Never for reach.
+- **Two or three, maximum.** A wall of tags is the clearest spam signal there is.
+- Give the tag a reason the reader can see: *"X has been running this on their
+  own pipeline"* beats a bare name.
+- Never tag someone into a post that criticises their tool, their employer, or
+  their work. That is not engagement, it is an ambush.
+- A tag is a request for someone's attention and their implied endorsement. If
+  it would be odd to send them the post directly, do not tag them.
+
 ## What you do not post
 
 - Clay table screenshots with no measurement attached. That is the saturated genre.
