@@ -167,6 +167,71 @@ tags. If out-of-network share recovers above ~40%, Topic Authority is the
 mechanism. If it stays near 20%, the decline is account-age or the platform
 reset and the topic theory is dead.
 
+## Why the decline, and what working accounts actually do — 2026-10-24
+
+Researched because Vatsal asked plainly and the hypotheses so far were mechanism
+without an answer. All figures 🟡 and attributed; sources in `claim-register.md`.
+
+### The thing I had missed: distribution is decided in the first hour
+
+- **87% of posts die in the first hour.** The 13% that survive generate
+  meaningful engagement in the first ~5 minutes (van der Blom, 1.7m posts).
+- **Comments in the first 5 minutes boost reach ~4.2×.**
+- **An author replying within 30 minutes gets 64% more comments and 2.3× more
+  views** (Closely HQ, 2025).
+- **A save drives ~5× the reach of a like and ~2× a comment** (AuthoredUp, 3m
+  posts). Independent confirmation that saves matter — even though *this
+  account's* save data was too thin to prove it.
+
+This reframes everything. Reach is not awarded for quality over days; it is
+awarded or withheld in the first hour based on engagement velocity. Nine posts
+with 2–4 comments, from the same two or three people, almost certainly arriving
+hours later, fail that test every single time. The ceiling is being set before
+anyone reads the post.
+
+Post 1 is consistent with this: a new poster is a novelty, it drew 16 profile
+views, and whatever early burst it got cleared the velocity bar once. Nothing
+since has.
+
+### The environment is actually in his favour, which hurts the grace-period theory
+
+LinkedIn's **March 2026 feed rebuild** moved to a single LLM-powered ranking
+model that scores posts by percentile, and it **gave a reach lift to members
+with fewer connections**. Small accounts have a structural edge now, not a
+penalty. Around **1–2% of members post weekly**, so the stage is near-empty.
+
+That makes "the honeymoon ended" a weaker explanation than it looked. The
+platform is not throttling him for being small. It is declining to distribute
+posts that fail the early-engagement test.
+
+### What accounts that actually grow do — the consistent pattern
+
+Across every credible source, the same four things, and only one of them is
+posting:
+
+1. **They comment daily, on other people's posts.** Justin Welsh (700K): "I
+   comment 100% every day." The mechanism is explicit — *your next client meets
+   you in someone else's comment section first.* Every comment carries your
+   headline into a room you are not in. A thoughtful early comment on a large
+   account can generate **50–200 profile visits**. The advice is to build a list
+   of 20–30 creators whose audience is your buyers, and comment early on them.
+2. **Their profile converts.** 60% of profile visitors check Featured, and an
+   optimised profile converts **40–60% of visitors into followers.** This
+   account converts **9%** — 5 followers from 54 views. That is the single
+   worst number in the entire dataset and it is a one-time fix.
+3. **They reply to their own comments inside 30 minutes.** 64% more comments,
+   2.3× views. Free, and tied directly to the first-hour mechanism.
+4. **They post 3–5 times a week, on one topic.** Not more. Daily costs ~26%
+   average reach per post.
+
+### What this means for the content work
+
+Documents and carousels get **+39% reach and +30% engagement** (AuthoredUp, 3m
+posts), so the deck pipeline is not wasted. But no amount of craft in a caption
+changes a first-hour verdict reached before anyone has read it.
+
+**The content is not the bottleneck. The first hour is, and the profile is.**
+
 ## PRE-REGISTERED TEST — written 2026-10-23, before post 10 exists
 
 Rule 6 of this file says write the hypothesis down before the numbers arrive.
