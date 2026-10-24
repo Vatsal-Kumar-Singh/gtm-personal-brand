@@ -28,6 +28,11 @@ in public.
 | **Topic Authority** drives distribution, built from topic consistency, engagement quality and semantic clarity | 🟡 | Same source. LinkedIn has not published this mechanism; the name comes from the research, not from LinkedIn |
 | Platform reach has permanently reset to a lower baseline; average engagement up ~18% over six months | 🟡 | Same source |
 | 2–4 posts/week is the reach sweet spot; daily posting costs ~26% average reach per post | 🟡 | Same source |
+| **Documents/carousels get +39% reach and +30% engagement vs the average post** | 🟡 | AuthoredUp, 3m-post study 2025-26. Vendor research. Attribute, never assert |
+| A save drives ~5x the reach of a like and ~2x a comment | 🟡 | AuthoredUp, same study |
+| 87% of posts die in the first hour; comments in the first 5 min lift reach ~4.2x | 🟡 | van der Blom, 1.7m posts. The mechanism is plausible and the exact figures are the researcher's |
+| Replying to comments within 30 min: +64% comments, 2.3x views | 🟡 | Closely HQ 2025 |
+| Optimised profiles convert 40-60% of visitors to followers | 🟡 | Vendor-sourced. **This account converts 9%** (5 of 54), which is the comparison that matters |
 | Content *about* LinkedIn leads all topic categories on reach and engagement multipliers | 🟡 | Same source. Noted and deliberately not acted on — off-wedge for this account |
 | Hashtag following retired 2024; Topic Authority reads full copy | 🟡 | Widely reported; LinkedIn has not published the mechanism |
 | First 60–90 min decides distribution; <500 impressions in hour 1 rarely recovers | 🟡 | Vendor-reported, mechanism plausible, exact threshold unevidenced |
@@ -83,6 +88,7 @@ These are yours, measured, reproducible. They are the reason the account works.
 | Claim | Rating | Caveat that must travel with it |
 |---|---|---|
 | 644 engagers → 34 in-ICP prospects, from 50 posts | ✅ | One company's LinkedIn, one ICP definition |
+| **610 rejected** — the same run stated as the no's rather than the yes's | ✅ derived, 644 − 34 | Same caveat as the row above. Registered 2026-10-24 because post 12 leads on it: an ICP's job is the rejections, and the flattering number is the 34 |
 | IN precision 0.971, recall 0.943, overall 0.986 | ✅ | On a 644-row holdout **you labeled yourself** — say so; single-annotator labels are the known weakness |
 | Calibration ECE 0.267 | ✅ | This is *poor* calibration. Publishing it is the point |
 | 76 tests; evals 25/25, 7/7 must-pass | ✅ | Tests you wrote for edge cases you chose |

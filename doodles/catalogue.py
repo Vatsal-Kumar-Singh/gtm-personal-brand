@@ -999,7 +999,7 @@ def name_in_the_filing(w=660):
               # the pointing arm reaches for the ringed line, not the page
               '<path d="M556 146 L406 168"/>'
               '<path d="M428 154 L402 169 L428 182" stroke-width="4"/>')
-    return svg(doc + stamp + hit + person, w, 0.52, "-3 -8 662 331")
+    return svg(doc + stamp + hit + person, w, 0.52, "-5 -10 665 333")
 
 
 @doodle("needle_in_paper",

@@ -1,0 +1,136 @@
+# Post 12 — carousel, six slides. The back half of post 11.
+#
+# The spine is one delta across two POSTS, not two slides: post 11 opened on a
+# panel whose gauges had no needles, and this one opens on the same panel with
+# the needles fitted. Both come out of the same `_panel()` helper with a
+# boolean, so the machine is provably unchanged and only its legibility moved.
+
+post: 12
+title: Six months later I rebuilt it and measured everything
+
+# Jacket colour comes from the Act, not from here — content/series.yml.
+act: 2
+
+length_waived: >-
+  Six slides, against the 8-12 gtm-post §6 asks for and against the calendar's
+  own "Carousel 10". Two reasons, both deliberate. The post has exactly six
+  beats and padding to ten would mean inventing some. And
+  internal/post-performance.md carries a pre-registered test that holds format
+  constant against post 11, which was six slides — changing the count would
+  muddy the one measurement set up to be read. Vatsal, 2026-10-24: short and
+  sweet, no slides as fluff.
+
+treatments:
+  - Needles fitted — the same panel as post 11, now readable
+  - The scoreboard — every number on one slide, caveats underneath
+  - Before and after — split frames, unmeasured against measured
+  - One gauge — calibration error as the only drawing in the deck
+chosen: Needles fitted
+chosen_note: >-
+  Chosen because it is the only option that argues across posts rather than
+  inside one. A reader who saw post 11 meets the identical machine with its
+  needles in, and the claim lands before a word is read: nothing was replaced,
+  it was made legible. The scoreboard version puts six numbers on one slide and
+  buries 0.267, which is the number the post exists to publish.
+
+slides:
+  - kind: cover
+    title:
+      - Six months later.
+      - Same machine.
+    strap: I rebuilt it and measured everything.
+    doodles: [panel_with_needles]
+    widths: [620]
+    why: >-
+      The same panel from post 11, same RUNNING lamp, and this time every gauge
+      carries a needle. The cover says six months later, same machine, and that
+      it was rebuilt and measured. Both drawings come from one helper with a
+      boolean, so the three needles are the only marks that differ between the
+      two posts — which is the claim the words make and the drawing proves: the
+      system was not replaced, it was made readable.
+
+  - kind: page
+    heading: 644 in.<br><u>34</u> out.
+    lines:
+      - The job was scoring LinkedIn engagers
+      - against an ICP definition.
+      - <i>Which means the real job was saying no 610 times.</i>
+    place: centre
+    doodle: funnel
+    width: 300
+    why: >-
+      Wide in, narrow out — the shape of an honest number. The slide puts 644
+      engagers in and 34 prospects out, and names the rejections rather than
+      the acceptances. A funnel is the only drawing here that makes the
+      proportion visible without writing it twice, and it is deliberately
+      undecorated: the slide is not claiming the attrition is good or bad, only
+      that saying no 610 times is what the system was built to do.
+
+  - kind: page
+    heading: The numbers are real.<br>They are also <u>softer</u>.
+    lines:
+      - Precision 0.971, recall 0.943, accuracy 0.986.
+      - I labelled the 644-row holdout myself.
+      - <i>A single annotator grading his own classifier</i>
+      - <i>is the known weakness of the whole exercise.</i>
+    place: centre
+    doodle: magnifier_row
+    width: 280
+    why: >-
+      Checking one row against the record. The slide gives three strong scores
+      and then names who produced the labels they were scored against. The
+      drawing is that act — one person, one row at a time — and it is the
+      caveat rather than the result, which is the right thing to draw on a
+      slide whose point is that the grader and the graded were the same person.
+
+  - kind: page
+    heading: The number I would<br>actually <u>point at</u>
+    lines:
+      - Calibration error, 0.267. Genuinely bad.
+      - When it said it was eighty percent sure, it wasn't.
+      - <i>I could have left this out and nobody</i>
+      - <i>would have asked me for it.</i>
+    place: centre
+    doodle: gauge_overconfident
+    width: 300
+    why: >-
+      One gauge, its needle well up the dial, and a short red tick lower down
+      marking where the reading should have been. The slide says the model
+      claimed eighty percent and was not. The gap between the black needle and
+      the red tick is the calibration error drawn to scale, and the red
+      annotates the face it judges rather than drawing a second needle — a red
+      needle would read as a competing measurement instead of as the truth the
+      first one missed.
+
+  - kind: page
+    heading: 99% never reaches<br>a <u>model</u>
+    lines:
+      - Rows resolve deterministically.
+      - Only the last 1% goes to an LLM judge.
+      - <i>Which is why the run cost nothing in model spend,</i>
+      - <i>and about six dollars in Apify credits.</i>
+    place: centre
+    doodle: approval_tiers
+    width: 300
+    why: >-
+      Three tiers of automation, sorted by who has to sign each one off. The
+      slide splits the run into the 99% that resolves on rules and the 1% that
+      reaches a judge. Tiering by who decides is exactly that split: the
+      drawing is about delegation rather than accuracy, which is the point —
+      the cost number falls out of where the decisions were routed, not out of
+      the model being cheap.
+
+  - kind: cover
+    title:
+      - A decision you
+      - cannot measure
+    strap: is just a preference you have automated.
+    doodles: [panel_with_needles]
+    widths: [560]
+    why: >-
+      The same panel one more time, needles in, lamp lit. The end card says a
+      decision you cannot measure is a preference you have automated. Closing
+      on the readable machine is the argument's resolution: post 11 ended on
+      this panel with nothing on its dials and a question about what the reader
+      had shipped unmeasured, and this one ends on the same frame with the
+      instruments working.

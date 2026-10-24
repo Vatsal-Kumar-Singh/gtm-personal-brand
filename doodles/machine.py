@@ -785,7 +785,7 @@ def which_car_before(w=640):
 
 # --- post 11: the panel with nothing on it -------------------------------
 
-def _panel(hand: bool = False) -> str:
+def _panel(hand: bool = False, needles: bool = False) -> str:
     """A running machine whose dials are empty. One definition, two drawings,
     so the only difference between the cover and slide 2 is the hand."""
     case = _box(40, 40, 400, 190, 10, 6)
@@ -803,8 +803,11 @@ def _panel(hand: bool = False) -> str:
             f'L{cx + 42 * math.cos(math.radians(-168 + i * 26)):.0f} '
             f'{116 + 42 * math.sin(math.radians(-168 + i * 26)):.0f}" '
             f'stroke-width="3"/>' for i in range(7))
+        + (f'<path d="M{cx} 116 L{cx + 34 * math.cos(math.radians(a)):.0f} '
+           f'{116 + 34 * math.sin(math.radians(a)):.0f}" stroke-width="5"/>'
+           if needles else "")
         + f'<circle cx="{cx}" cy="116" r="5" fill="{INK}" stroke="none"/>'
-        for cx in (112, 240, 368))
+        for cx, a in ((112, -142), (240, -74), (368, -36)))
     lamp = (f'<circle cx="80" cy="196" r="13" fill="{INK}" stroke="none"/>'
             + _txt(170, 204, "RUNNING", 22, anchor="start"))
     arm = ('<path d="M476 48 L404 98" stroke-width="5"/>'
@@ -827,7 +830,7 @@ def panel_no_needles(w=460):
     """Same device as `walds_bomber`: the absence is the mark. A blank box
     would read as broken; a dial with ticks and no needle reads as unmeasured,
     which is a different and much more specific accusation."""
-    return svg(_panel(False), w, 0.56, "26 26 428 240")
+    return svg(_panel(False), w, 0.56, "21 20 438 246")
 
 
 @doodle("panel_last_hand",
@@ -842,7 +845,7 @@ def panel_last_hand(w=460):
     has changed is that somebody reached in. Which is the post's argument: the
     behaviour is now defined by whoever last touched it, and the instruments
     still say nothing about what they did."""
-    return svg(_panel(True), w, 0.511, "26 26 470 240")
+    return svg(_panel(True), w, 0.511, "15 19 484 247")
 
 
 @doodle("do_not_touch_sign",
@@ -865,4 +868,50 @@ def do_not_touch_sign(w=300):
             f'stroke-width="3"/>'
             f'<path d="M224 38 L282 48 L276 74 L218 64 Z" fill="{PAPER}" '
             f'stroke-width="3"/>')
-    return svg(card + tape, w, 0.62, "12 22 278 172")
+    return svg(card + tape, w, 0.62, "10 21 283 176")
+
+
+@doodle("panel_with_needles",
+        "The same panel, same RUNNING lamp, and this time every gauge has a "
+        "needle on it. The machine has not changed. It can now be read.",
+        ("object", "diagram", "signal"), ratio=0.561,
+        ref="same reference as panel_no_needles (searched 'gauge dial "
+            "instrument panel doodle', 2026-10-14). This is that drawing plus "
+            "three needles, from the same helper.")
+def panel_with_needles(w=460):
+    """The back half of post 11's delta, six slides and one post later. Drawn
+    from the identical `_panel()` helper, so the only marks that differ across
+    the two posts are the three needles — which is the whole claim: the system
+    was not replaced, it was made legible."""
+    return svg(_panel(False, True), w, 0.561, "21 21 438 245")
+
+
+@doodle("gauge_overconfident",
+        "One gauge with its needle well up the dial, and a short red tick "
+        "lower down marking where the reading should have been.",
+        ("object", "diagram", "failure"), ratio=0.933, accent=True,
+        ref="searched 'gauge dial doodle', 2026-10-14, same family as the "
+            "panel. The red tick is an annotation ON the dial face it judges, "
+            "never a second needle — a red needle would read as a competing "
+            "measurement rather than as the truth the first one missed.")
+def gauge_overconfident(w=260):
+    """Calibration error, drawn. The needle is the confidence the model
+    reported; the red tick is what was actually true. The gap between them is
+    the number, and nothing else in the frame should distract from it."""
+    import math as _m
+    cx, cy, r = 130, 150, 92
+    face = (f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke-width="6"/>'
+            + "".join(f'<path d="M{cx + (r - 16) * _m.cos(_m.radians(-170 + i * 28)):.0f} '
+                      f'{cy + (r - 16) * _m.sin(_m.radians(-170 + i * 28)):.0f} '
+                      f'L{cx + (r - 2) * _m.cos(_m.radians(-170 + i * 28)):.0f} '
+                      f'{cy + (r - 2) * _m.sin(_m.radians(-170 + i * 28)):.0f}" '
+                      f'stroke-width="3"/>' for i in range(7)))
+    said = (f'<path d="M{cx} {cy} L{cx + 70 * _m.cos(_m.radians(-38)):.0f} '
+            f'{cy + 70 * _m.sin(_m.radians(-38)):.0f}" stroke-width="6"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="7" fill="{INK}" stroke="none"/>')
+    truth = (f'<path d="M{cx + (r - 24) * _m.cos(_m.radians(-96)):.0f} '
+             f'{cy + (r - 24) * _m.sin(_m.radians(-96)):.0f} '
+             f'L{cx + (r + 8) * _m.cos(_m.radians(-96)):.0f} '
+             f'{cy + (r + 8) * _m.sin(_m.radians(-96)):.0f}" '
+             f'stroke="{ACCENT}" stroke-width="6"/>')
+    return svg(face + said + truth, w, 0.933, "12 32 238 222")

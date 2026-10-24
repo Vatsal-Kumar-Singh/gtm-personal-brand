@@ -247,7 +247,7 @@ def blind_elephant(w=620):
            + _blind_man(672, 330, -1, (604, 262)))   # the trunk
     return svg(body + ear + eye + trunk + legs + men
                + '<path d="M24 330 L740 330" stroke-width="4"/>',
-               w, 0.418, "-25 23 809 338")
+               w, 0.418, "-27 21 814 340")
 
 
 # --- good idea, nobody can execute it --------------------------------------

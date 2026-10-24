@@ -609,7 +609,7 @@ def straw_bundle(w=300):
                      f'stroke-width="4"/>' for k in range(3)))
     return svg(f'<g transform="rotate(-9 150 80)">'
                + "".join(straws) + strays + tie + '</g>',
-               w, 0.56, "-6 -9 316 177")
+               w, 0.56, "-7 -10 317 178")
 
 
 @doodle("hammer_screwdriver_cross",
