@@ -232,6 +232,28 @@ changes a first-hour verdict reached before anyone has read it.
 
 **The content is not the bottleneck. The first hour is, and the profile is.**
 
+## Post 12 — early read, 2026-10-27
+
+Shipped with #GTMEngineering alone, on-cluster, six slides, format held against
+post 11. The pre-registered test.
+
+**36 hours in: 600+ impressions, 7 engagements.**
+
+Post 11 took 343 impressions in total. This is already ~1.75x that, inside two
+days, which is the first time the run has gone up rather than down.
+
+**The test cannot be read yet.** The threshold was written on out-of-network
+share and out-of-network ABSOLUTE, and neither is in hand. 600 impressions at
+20% out-of-network is 120 strangers; at 45% it is 270, and those point at
+opposite conclusions. **Ask for the in/out split before concluding anything.**
+
+Engagement rate is 1.17%, the lowest in the run — which is expected rather than
+alarming, since ER runs inversely to reach across all nine prior posts. Do not
+read it as the post being weak.
+
+Nothing here is confirmed until the split arrives and the post stops
+accumulating. Recorded now so the number is not reconstructed from memory later.
+
 ## PRE-REGISTERED TEST — written 2026-10-23, before post 10 exists
 
 Rule 6 of this file says write the hypothesis down before the numbers arrive.
