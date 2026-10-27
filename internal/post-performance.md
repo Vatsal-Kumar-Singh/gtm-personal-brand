@@ -272,21 +272,62 @@ own account-age reading both go with it.
 an on-cluster post the way the Interest Graph model says it should: in-network
 barely moved while out-of-network multiplied.
 
-### The confound I cannot clear, and will not paper over
+### CORRECTION, same day — this was not a one-variable test
 
-Post 12 changed **two** things at once, both mine: it was reframed onto the GTM
-cluster *and* it shipped with #GTMEngineering alone rather than the five
-generic cross-cluster tags I had added. Those were supposed to be one variable
-and they are two. Nine points cannot separate them, and this post cannot
-either.
+Vatsal disclosed after the result was written that two further things changed,
+and the earlier version of this section named only one confound. It was wrong
+to call Topic Authority "the surviving explanation". **Four things changed at
+once:**
 
-Both point the same way and both are cheap to keep doing, so the practical
-answer is unaffected. But if someone later asks which of the two did the work,
-the honest answer is that this run does not know.
+1. **Topic.** Reframed from AI engineering onto the GTM cluster.
+2. **Hashtags.** Shipped with #GTMEngineering alone instead of five generic
+   cross-cluster tags.
+3. **The profile.** New headline, banner, photo, and Services added.
+4. **A ten-day gap** between post 11 and post 12.
 
-**One post is suggestive. The pre-registration said two consecutive on-cluster
-posts holding above 40% would be convincing.** That still stands — post 13 is
-the second one.
+That is not a test. It is four simultaneous interventions and one outcome.
+
+**Why the profile change may matter more than the post.** The headline is a
+direct input to topic classification — it is what the system reads about *who
+you are*, and it travels into every comment you leave, not just this post. The
+2026 research carries a case of a consultant changing only headline and About
+and seeing reach climb 226% and engagement 327% (🟡, vendor-sourced). On the
+evidence available, **the profile edit is at least as plausible a cause as the
+post's framing**, and possibly more so, because it affects everything at once
+rather than one post.
+
+Note these are not independent hypotheses: headline and topic framing are the
+*same mechanism* — both are topic signals to the classifier. Topic Authority
+could still be the explanation while the post itself contributed little.
+
+**The ten-day gap cuts both ways.** Below the 2–4/week the research calls
+optimal, and the same research warns that going quiet and returning without
+re-anchoring gets you deprioritised. He did re-anchor, with a new headline and
+an on-cluster post, so gap-then-re-anchor is a live fourth candidate and
+cannot be separated from the other three.
+
+### What survives the correction
+
+**The decline theory is still dead.** That conclusion does not depend on
+knowing which intervention worked. Post order was the strongest correlation in
+the data at r = −0.899 and predicted roughly 300 impressions at ~20%
+out-of-network; the post returned 651 at 73%. A theory predicting continued
+decline does not survive a 6.9× rise in the thing it explains, whatever caused
+the rise.
+
+**What does NOT survive: any claim about which lever did it.** One outcome
+cannot resolve four interventions. The practical position is that all four are
+cheap, all four point the same way, and none should be reverted to find out.
+
+### How to actually learn from the next one
+
+Post 13 is the second on-cluster post, with the same hashtag, the same new
+profile, and a normal gap. If it also lands above 40% out-of-network, that
+rules out the one-off and narrows the field — the profile and topic signals
+persist while the novelty of the change does not.
+
+**Change nothing else on post 13.** Not the profile, not the cadence, not the
+format. The value of the next data point is entirely in it being boring.
 
 ### The new problem, visible for the first time
 
