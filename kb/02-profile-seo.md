@@ -191,3 +191,58 @@ Either is coherent. Running both is the scatter the Interest Graph punishes.
 Posts should echo the headline's vocabulary, because the classifier reads both
 and the headline is the stable half. Current live terms worth recurring in copy:
 **SEO, AEO, GEO, LinkedIn, outbound email, pipeline, automation, B2B.**
+
+
+## Headline v3, proposed 2026-10-27 — one fix left
+
+> Growing B2B Companies with SEO/AEO/GEO, Linkedin, Outbound Email by
+> Automating Revenue Generation. $500K+ in Pipeline generated across Product
+> and SaaS companies. Forward Deployed Full-Stack GTM Engineer
+
+203 characters, inside LinkedIn's 220. **"GTM Engineer" is back**, which closes
+the topic split flagged against v2 — headline, hashtag and content cluster now
+agree again.
+
+### Still open: $500K+ is the sum the register forbids
+
+The register carries two separate motions:
+
+- **~$300K** pipeline from cold **outbound** (franchise motion) — *"say close
+  to $300K, never $300K"*
+- **$255K** intent-qualified pipeline via **GEO**, $50K converted to SQL
+
+300 + 255 = 555. The register's own instruction on these two: *"they may both
+be cited, but never summed into a single headline figure without saying which
+is which."* A single "$500K+" is that sum, and the "+" asserts a floor on top
+of two numbers the register already marks as soft.
+
+It is also attributed to *"Product and SaaS companies"*, where the larger half
+came from a franchise/QSR motion.
+
+This is the most-scrutinised sentence on the account. A buyer who asks "where
+did the $500K come from?" should get an answer that matches the headline
+exactly, and right now it would need unpicking into two motions and two
+markets.
+
+### Second issue: GTM Engineer sits outside the search window
+
+Only the **first ~45 characters surface in LinkedIn search** (🟡, consistent
+across LinkedIn-SEO sources). The window currently reads:
+
+> `Growing B2B Companies with SEO/AEO/GEO, Linke`
+
+"Forward Deployed Full-Stack GTM Engineer" sits at character ~165 and does
+almost no search work there. If it is the identity — and the hashtag, the
+cluster and this repo all say it is — it belongs at the front.
+
+### Proposed v4
+
+> Forward Deployed Full-Stack GTM Engineer | Growing B2B companies with
+> SEO/AEO/GEO, LinkedIn and outbound email. Close to $300K pipeline from
+> outbound, $255K via GEO.
+
+165 characters. GTM Engineer inside the search window, both motions cited and
+separated exactly as the register requires, no sum, no asserted floor, and the
+market claim dropped rather than mis-stated. Same strength — two real numbers
+read as more credible than one rounded one.
+
