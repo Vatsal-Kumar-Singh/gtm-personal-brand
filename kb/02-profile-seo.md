@@ -118,3 +118,76 @@ lives in `drafts/profile-about.md`.
 - GTME Pulse, GTM Engineer Job Market 2026 (3,342 postings) — https://gtmepulse.com/insights/job-market-2026/
 - LinkedInRank, LinkedIn SEO Checklist 2026 — https://linkedinrank.com/blogs/linkedin-seo-checklist-2026
 - Melanie Goodman, LinkedIn SEO 2026 — https://melaniegoodmanlinkedinconsultant.substack.com/p/linkedin-seo-strategy-2026
+
+
+## Live headline — recorded 2026-10-23, and two flags
+
+**Current:**
+
+> Growing B2B Companies with SEO/AEO/GEO, Linkedin, Outbound Email by
+> Automating Revenue Generation. $300K+ in Pipeline generated across Product
+> and SaaS companies.
+
+**Previous:**
+
+> Forward Deployed FullStack GTM Engineer : Content + Outbound + Linkedin +
+> CRM + Automation = Revenue Generation
+
+Changed immediately before post 12, which is one of the four simultaneous
+interventions logged in `internal/post-performance.md`. The new one is better
+copy — outcome-led, specific, and it carries a number, where the old one was
+identity-led and ended on an equation nobody reads.
+
+### Flag 1 — the number is stronger than the register allows
+
+`internal/claim-register.md` on this exact figure:
+
+- *"Say **close to $300K**, never **$300K**."* The headline says **$300K+**,
+  which is stronger again — "+" asserts a floor where the register records an
+  approximation that could sit under.
+- The ~$300K is the **franchise/outbound** motion. The headline attributes it
+  to *"Product and SaaS companies"*, which is a different market description
+  from the work it came from.
+- The register also holds a separate **$255K GEO** line and says the two
+  *"may both be cited, but never summed into a single headline figure without
+  saying which is which."* If the $300K+ is the two added together, that is the
+  exact thing the register forbids. If it is not, the market wording still does
+  not match the motion.
+
+This is the most-read sentence on the account — every profile click from every
+post and every comment lands on it. A number that cannot be defended there is
+worth more damage than one in a post.
+
+**Defensible rewrites, same strength, no register conflict:**
+
+> Growing B2B companies with SEO/AEO/GEO, LinkedIn and outbound email by
+> automating revenue generation. Close to $300K in pipeline from cold outbound
+> alone.
+
+or, if both motions are wanted:
+
+> …Close to $300K in pipeline from cold outbound, plus $255K intent-qualified
+> via GEO.
+
+### Flag 2 — "GTM Engineer" is gone from the headline
+
+The old headline led with it. The new one does not contain the phrase at all,
+while the content cluster, the hashtag (#GTMEngineering) and this entire repo
+are built on it.
+
+Headline and posts are both topic signals and they now disagree. `kb/11` and
+the 2026 research both put topic consistency at the centre of distribution, so
+this split is worth closing deliberately in one direction or the other:
+
+- **Keep GTM Engineer as the identity** → work the phrase back into the
+  headline, since it is what the hashtag and every post reinforce.
+- **Move to the SEO/AEO/GEO + outbound framing** → then the content calendar
+  should re-cut toward that cluster, and #GTMEngineering is the wrong tag.
+
+Either is coherent. Running both is the scatter the Interest Graph punishes.
+
+### For drafting
+
+Posts should echo the headline's vocabulary, because the classifier reads both
+and the headline is the stable half. Current live terms worth recurring in copy:
+**SEO, AEO, GEO, LinkedIn, outbound email, pipeline, automation, B2B.**
