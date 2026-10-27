@@ -232,7 +232,80 @@ changes a first-hour verdict reached before anyone has read it.
 
 **The content is not the bottleneck. The first hour is, and the profile is.**
 
-## Post 12 — early read, 2026-10-27
+## TEST RESULT — post 12, read 2026-10-27
+
+**651 impressions · 27% in-network · 73% out-of-network · 411 reached**
+7 engagements (5 reactions, 0 comments, 2 saves, 0 sends) · 5 profile views · 0 followers
+
+### Against the thresholds written before the post existed
+
+| | pre-registered | actual |
+|---|---|---|
+| out-of-network share | above ~40% = topic is the lever | **73%** |
+| out-of-network absolute | under ~150 = did not travel | **475** |
+
+Both cleared, not marginally. **73% is the highest out-of-network share in the
+entire run**, above post 1's 68%, and 475 absolute is second only to post 1's
+1,427.
+
+Against the post immediately before it — same project, same author, framed as
+AI engineering instead of GTM:
+
+| | post 11 | post 12 |
+|---|---|---|
+| impressions | 343 | 651 |
+| out-of-network | 20% | **73%** |
+| out-of-network absolute | 69 | **475** |
+
+**Stranger reach went up 6.9×.**
+
+### What this falsifies
+
+**The decline theory is dead, not merely unsupported.** Post order was the
+strongest and most stable correlation in the data at r = −0.899, and it
+predicted roughly 300 impressions at ~20% out-of-network. The post returned
+651 at 73%. A theory that predicts a continued fall does not survive a 6.9×
+rise in the thing it was explaining. Vatsal's grace-period hypothesis and my
+own account-age reading both go with it.
+
+**Topic Authority is the surviving explanation.** The classifier responded to
+an on-cluster post the way the Interest Graph model says it should: in-network
+barely moved while out-of-network multiplied.
+
+### The confound I cannot clear, and will not paper over
+
+Post 12 changed **two** things at once, both mine: it was reframed onto the GTM
+cluster *and* it shipped with #GTMEngineering alone rather than the five
+generic cross-cluster tags I had added. Those were supposed to be one variable
+and they are two. Nine points cannot separate them, and this post cannot
+either.
+
+Both point the same way and both are cheap to keep doing, so the practical
+answer is unaffected. But if someone later asks which of the two did the work,
+the honest answer is that this run does not know.
+
+**One post is suggestive. The pre-registration said two consecutive on-cluster
+posts holding above 40% would be convincing.** That still stands — post 13 is
+the second one.
+
+### The new problem, visible for the first time
+
+Reach is no longer the bottleneck. Conversion is.
+
+- **475 strangers reached. 0 followers.**
+- 5 profile views from 475 out-of-network impressions — a 1.05% click rate.
+- 0 comments, 0 reposts, 0 sends.
+
+The engagement rate of 1.08% is the lowest in the run, which is expected given
+ER runs inversely to reach and is not the story. The story is that the account
+finally reached a new audience at scale and converted none of it. Every
+previous post could blame distribution. This one cannot.
+
+**That moves the profile fix from "worth doing" to the single highest-value
+action available**, and it is a one-afternoon job that compounds under every
+post after it.
+
+## Post 12 — early read, superseded
 
 Shipped with #GTMEngineering alone, on-cluster, six slides, format held against
 post 11. The pre-registered test.
