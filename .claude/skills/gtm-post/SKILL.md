@@ -86,6 +86,37 @@ announcement of the lever. Openings that fit this account — a bare number with
 its unit, a concession, a cost, a named mistake, a refusal — are listed with
 examples in `kb/03-content-system.md` §2.
 
+## 4a. Name the channel in the hook
+
+Set by Vatsal 2026-10-27. **Every post states which channel it is about, inside
+the first two lines**, where someone decides whether to expand.
+
+The channels, taken from the live headline so profile and posts agree:
+
+**SEO / AEO / GEO · LinkedIn · Outbound email · CRM and automation**
+
+Do not write it as a label. `Channel: outbound email` reads as metadata and
+wastes the most valuable line on the page. **Put the channel word inside the
+hook**, which fixes two things at once:
+
+- the reader knows in one line whether this is for them
+- the classifier reads the channel vocabulary in the copy, which is where topic
+  signal actually lives — not in the hashtag
+
+```
+✗ "Everyone parses the answer text for URLs."
+      — true, sharp, and the reader has no idea what this is about
+
+✓ "Your GEO tracking is reading the wrong object."
+      — same claim, same length, channel named, and it is a better hook
+        because it tells someone whose job this is that it is their problem
+```
+
+A hook that names the channel is almost always the stronger hook, because
+"wrong object" is abstract until you know which object. If naming the channel
+makes the line worse, the hook was leaning on mystery, and mystery does not
+survive the 140 characters that show before "see more".
+
 ## 4b. Bylines go through the register first
 
 **Before the draft ships, run the `human-voice` skill.** The captions were

@@ -50,19 +50,18 @@ for Vatsal, not something to assume.
 
 ## FINAL — ship this one
 
-Everyone parses the answer text for URLs. The citations aren't in the answer
-text.
+Your GEO tracking is reading the wrong object.
 
-If you're tracking which sources an AI engine cites for your category, and
-you're doing it by running a regex over the words the model wrote, you're
-reading the wrong object.
+If you're logging which sources an AI engine cites for your category, and
+you're doing it with a regex over the words the model wrote, you're parsing
+prose when the answer came with a manifest attached.
 
 The response comes back with an annotations block attached. That block is the
 model's own list of what it drew on, with the URL on each one. It isn't a
 convenience, it's the actual record, and reading it is lossless by construction
 because it's the thing the citation came from in the first place.
 
-The regex is lossy for a boring structural reason. A model will talk about a
+The reason I stopped using the regex is boring and structural. A model will talk about a
 source without ever writing the link in the prose. It'll say "according to one
 industry benchmark" and cite the page in the annotations and never put the URL
 in a sentence. Your regex sees nothing, your log records nothing, and you
